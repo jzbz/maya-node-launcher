@@ -1,6 +1,6 @@
 global:
-  tag: stagenet-1.100.0
-  hash: e5985516c492f29e0e50af03427feefa2a9c248f7967af0b0a3c2450ea0026df
+  tag: stagenet-1.91.0
+  hash: 54edc085aa86b4bc2f9073ec7cd9e6e0cdb545074ada3036b22124425077c5f0
 
 midgard:
   image:
@@ -8,28 +8,28 @@ midgard:
     hash: 041825f08eaf8cb6830991819b0b21bc6430abbe36905a61fbac5eb80e740f92
 
 binance-daemon:
-  enabled: true
+  enabled: false
 
 bitcoin-daemon:
   enabled: true
 
 litecoin-daemon:
-  enabled: true
+  enabled: false
 
 bitcoin-cash-daemon:
-  enabled: true
+  enabled: false
 
 ethereum-daemon:
   enabled: true
 
 dogecoin-daemon:
-  enabled: true
+  enabled: false
 
 gaia-daemon:
-  enabled: true
+  enabled: false
 
 avalanche-daemon:
-  enabled: true
+  enabled: false
 
 binance-smart-daemon:
   enabled: false

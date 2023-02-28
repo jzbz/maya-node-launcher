@@ -63,7 +63,7 @@ spec:
             exec:
               command:
                 - litecoin-cli
-                - -rpcuser=thorchain
+                - -rpcuser=mayachain
                 - -rpcpassword=password
               {{- if eq (include "litecoin-daemon.net" .) "mocknet" }}
                 - -regtest
@@ -75,7 +75,7 @@ spec:
             exec:
               command:
                 - litecoin-cli
-                - -rpcuser=thorchain
+                - -rpcuser=mayachain
                 - -rpcpassword=password
               {{- if eq (include "litecoin-daemon.net" .) "mocknet" }}
                 - -regtest
@@ -87,7 +87,7 @@ spec:
             exec:
               command:
                 - litecoin-cli
-                - -rpcuser=thorchain
+                - -rpcuser=mayachain
                 - -rpcpassword=password
               {{- if eq (include "litecoin-daemon.net" .) "mocknet" }}
                 - -regtest

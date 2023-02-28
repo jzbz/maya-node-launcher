@@ -7,7 +7,7 @@ net: mainnet
 replicaCount: 1
 
 image:
-  name: registry.gitlab.com/thorchain/devops/node-launcher
+  name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "binance-smart-daemon-1.1.18_hf"
   hash: "9f2098e274efb06757e56702b604975e952be245d412955ac360bb722116f5f1"
 

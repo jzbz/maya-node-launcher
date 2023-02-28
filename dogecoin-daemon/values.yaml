@@ -7,7 +7,7 @@ replicaCount: 1
 net: mainnet
 
 image:
-  name: registry.gitlab.com/thorchain/devops/node-launcher
+  name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "dogecoin-daemon-1.14.6"
   hash: "9224a06d97bbb00dd25c4c33e88631301f25a75977f02b093fb077ad22290bb2"
 

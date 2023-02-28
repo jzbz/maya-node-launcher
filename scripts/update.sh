@@ -14,7 +14,7 @@ source ./scripts/install.sh
 
 echo
 echo "=> Waiting for THORNode daemon to be ready"
-kubectl rollout status -w deployment/thornode -n "$NAME" --timeout=5m
+kubectl rollout status -w deployment/mayanode -n "$NAME" --timeout=5m
 
 if [ "$TYPE" != "fullnode" ]; then
   echo

@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-REGISTRY="registry.gitlab.com/thorchain/devops/node-launcher"
+REGISTRY="registry.gitlab.com/mayachain/devops/node-launcher"
 
 docker login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
 

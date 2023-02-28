@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "thornode.fullname" . }}-scripts
+  name: {{ include "mayanode.fullname" . }}-scripts
 data:
   retry.sh: |
     #!/bin/sh
@@ -131,24 +131,24 @@ data:
       exit 0
     fi
 
-    # retrieve thornode version
-    THORNODE_IMAGE=$(kubectl get deploy thornode -o jsonpath="{.spec.template.spec.containers[0].image}")
+    # retrieve mayanode version
+    THORNODE_IMAGE=$(kubectl get deploy mayanode -o jsonpath="{.spec.template.spec.containers[0].image}")
 
     # sanity checks
     if [ -z "$THORNODE_IMAGE" ]; then
-      echo "unable to retrieve thornode image versions"
+      echo "unable to retrieve mayanode image versions"
       exit 1
     fi
 
     # abort if we are already up to date
     THORNODE_VERSION=$(echo $THORNODE_IMAGE | awk -F- '{print $3}')
     if [[ "$THORNODE_VERSION" == "$NET_VERSION" ]]; then
-      echo "current thornode version $THORNODE_VERSION is up to date"
+      echo "current mayanode version $THORNODE_VERSION is up to date"
       exit 0
     fi
 
-    # patch the thornode version
+    # patch the mayanode version
     NEW_IMAGE=$(echo $(echo $THORNODE_IMAGE | awk 'BEGIN {FS=OFS="-"} {$NF=""}1')$NET_VERSION)
-    echo "updating thornode version $THORNODE_VERSION -> $NET_VERSION"
+    echo "updating mayanode version $THORNODE_VERSION -> $NET_VERSION"
     echo "new image $NEW_IMAGE"
-    kubectl set image deployment/thornode {{ .Chart.Name }}=$NEW_IMAGE
+    kubectl set image deployment/mayanode {{ .Chart.Name }}=$NEW_IMAGE

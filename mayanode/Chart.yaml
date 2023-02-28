@@ -1,6 +1,6 @@
 apiVersion: v2
-name: thornode
-description: THORNode daemon application
+name: mayanode
+description: MAYANode daemon application
 type: application
 version: 0.1.0
 

@@ -28,15 +28,15 @@ kubectl -n "$NAME" delete deployment gateway
 kubectl -n "$NAME" delete service gateway
 kubectl -n "$NAME" delete configmap gateway-external-ip
 
-# delete thornode resources
-echo -e "$beige=> Recycling THORNode - deleting thornode resources...$reset"
-kubectl -n "$NAME" delete deployment thornode
-kubectl -n "$NAME" delete configmap thornode-external-ip
-kubectl -n "$NAME" delete secret thornode-password
-kubectl -n "$NAME" delete secret thornode-mnemonic
+# delete mayanode resources
+echo -e "$beige=> Recycling THORNode - deleting mayanode resources...$reset"
+kubectl -n "$NAME" delete deployment mayanode
+kubectl -n "$NAME" delete configmap mayanode-external-ip
+kubectl -n "$NAME" delete secret mayanode-password
+kubectl -n "$NAME" delete secret mayanode-mnemonic
 
-# delete all key material from thornode while preserving chain data
-echo -e "$beige=> Recycling THORNode - deleting thornode derived keys...$reset"
+# delete all key material from mayanode while preserving chain data
+echo -e "$beige=> Recycling THORNode - deleting mayanode derived keys...$reset"
 IMAGE=alpine:latest@sha256:4edbd2beb5f78b1014028f4fbb99f3237d9561100b6881aabbf5acce2c4f9454
 SPEC=$(
   cat <<EOF
@@ -48,26 +48,26 @@ SPEC=$(
         "command": [
           "rm",
           "-rf",
-          "/root/.thornode/THORChain-ED25519",
-          "/root/.thornode/data/priv_validator_state.json",
-          "/root/.thornode/keyring-file/",
-          "/root/.thornode/config/node_key.json",
-          "/root/.thornode/config/priv_validator_key.json",
-          "/root/.thornode/config/genesis.json"
+          "/root/.mayanode/THORChain-ED25519",
+          "/root/.mayanode/data/priv_validator_state.json",
+          "/root/.mayanode/keyring-file/",
+          "/root/.mayanode/config/node_key.json",
+          "/root/.mayanode/config/priv_validator_key.json",
+          "/root/.mayanode/config/genesis.json"
         ],
-        "name": "reset-thornode-keys",
+        "name": "reset-mayanode-keys",
         "stdin": true,
         "tty": true,
         "image": "$IMAGE",
         "volumeMounts": [{"mountPath": "/root", "name":"data"}]
       }
     ],
-    "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "thornode"}}]
+    "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "mayanode"}}]
   }
 }
 EOF
 )
-kubectl -n "$NAME" run -it --rm reset-thornode-keys --restart=Never --image="$IMAGE" --overrides="$SPEC"
+kubectl -n "$NAME" run -it --rm reset-mayanode-keys --restart=Never --image="$IMAGE" --overrides="$SPEC"
 
 # delete bifrost resources
 echo -e "$beige=> Recycling THORNode - deleting bifrost resources...$reset"

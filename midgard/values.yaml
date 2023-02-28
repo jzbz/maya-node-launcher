@@ -2,11 +2,11 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-thorApi: thornode:1317
+thorApi: mayanode:1317
 thorDaemon:
-  mainnet: thornode:27147
-  testnet: thornode:26657
-  stagenet: thornode:27147
+  mainnet: mayanode:27147
+  testnet: mayanode:26657
+  stagenet: mayanode:27147
 
 postgres:
   port: 5432
@@ -26,7 +26,7 @@ replicaCount: 1
 logLevel: info
 
 image:
-  name: registry.gitlab.com/thorchain/midgard
+  name: registry.gitlab.com/mayachain/midgard
   tag: "" # When tag is empty it defaults to the chart appVersion.
   hash: 3c04d4ac8c89365db707b2adfd479a5a00634626080cad65a8227c6f67320d5c
 

@@ -9,7 +9,7 @@ if ! node_exists; then
 fi
 
 echo "=> Select a THORNode service to restore a backup from"
-menu thornode thornode bifrost
+menu mayanode mayanode bifrost
 SERVICE=$MENU_SELECTED
 
 if ! kubectl -n "$NAME" get pvc "$SERVICE" >/dev/null 2>&1; then
@@ -47,7 +47,7 @@ if [ "$SERVICE" = "bifrost" ]; then
           \"name\": \"$SERVICE\",
           \"image\": \"busybox:1.33\",
           \"volumeMounts\": [
-            {\"mountPath\": \"/root/.thornode\", \"name\": \"data\", \"subPath\": \"thornode\"},
+            {\"mountPath\": \"/root/.mayanode\", \"name\": \"data\", \"subPath\": \"mayanode\"},
             {\"mountPath\": \"/var/data/bifrost\", \"name\": \"data\", \"subPath\": \"data\"}
           ]
         }
@@ -91,9 +91,9 @@ fi
 
 FILE_BASE=$(basename "$FILE")
 FILE_DIR=$(dirname "$FILE")
-tar -C "$FILE_DIR" -cf - "$FILE_BASE" | kubectl exec -i -n "$NAME" "$POD" -c "$SERVICE" -- tar xf - -C /root/.thornode
+tar -C "$FILE_DIR" -cf - "$FILE_BASE" | kubectl exec -i -n "$NAME" "$POD" -c "$SERVICE" -- tar xf - -C /root/.mayanode
 
-kubectl exec -it -n "$NAME" "$POD" -c "$SERVICE" -- sh -c "cd /root/.thornode && tar xf \"$FILE_BASE\""
+kubectl exec -it -n "$NAME" "$POD" -c "$SERVICE" -- sh -c "cd /root/.mayanode && tar xf \"$FILE_BASE\""
 
 if (kubectl get pod -n "$NAME" -l "app.kubernetes.io/name=$SERVICE" 2>&1 | grep "No resources found") >/dev/null 2>&1; then
   kubectl delete pod --now=true -n "$NAME" "backup-$SERVICE"

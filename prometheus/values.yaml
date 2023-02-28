@@ -171,7 +171,7 @@ grafana:
     enabled: true
     size: 10Gi
 
-  adminPassword: thorchain
+  adminPassword: mayachain
 
   datasources:
     datasources.yaml:
@@ -195,7 +195,7 @@ grafana:
             path: /var/lib/grafana/dashboards/default
   dashboards:
     default:
-      thorchain:
+      mayachain:
         json: |
           {
             "annotations": {
@@ -1403,7 +1403,7 @@ grafana:
                   "lineColor": "#ef843c",
                   "show": false
                 },
-                "tableColumn": "tendermint_mempool_recheck_times{chain_id=\"thorchain\", endpoint=\"prometheus\", instance=\"10.0.2.67:26660\", job=\"thornode\", namespace=\"genesis\", pod=\"thornode-55f544d977-wchd8\", service=\"thornode\"}",
+                "tableColumn": "tendermint_mempool_recheck_times{chain_id=\"thorchain\", endpoint=\"prometheus\", instance=\"10.0.2.67:26660\", job=\"mayanode\", namespace=\"genesis\", pod=\"mayanode-55f544d977-wchd8\", service=\"mayanode\"}",
                 "targets": [
                   {
                     "expr": "tendermint_mempool_recheck_times{chain_id=\"$chain_id\", instance=~\"$instance\"}",
@@ -1744,7 +1744,7 @@ grafana:
               ]
             },
             "timezone": "",
-            "title": "THORNode / THORChain",
+            "title": "MAYANode / MAYAChain",
             "uid": "W9vKt2GGz",
             "version": 2
           }
@@ -2557,7 +2557,7 @@ grafana:
                   "lineColor": "#ef843c",
                   "show": false
                 },
-                "tableColumn": "tendermint_mempool_failed_txs{chain_id=\"thorchain\", endpoint=\"prometheus\", instance=\"10.0.61.212:26660\", job=\"thornode\", namespace=\"thornode\", pod=\"thornode-7f87778897-8kvtz\", service=\"thornode\"}",
+                "tableColumn": "tendermint_mempool_failed_txs{chain_id=\"thorchain\", endpoint=\"prometheus\", instance=\"10.0.61.212:26660\", job=\"mayanode\", namespace=\"mayanode\", pod=\"mayanode-7f87778897-8kvtz\", service=\"mayanode\"}",
                 "targets": [
                   {
                     "expr": "tendermint_mempool_failed_txs{chain_id=\"$chain_id\", instance=~\"$instance\"}",
@@ -2652,7 +2652,7 @@ grafana:
                   "lineColor": "#ef843c",
                   "show": false
                 },
-                "tableColumn": "tendermint_mempool_recheck_times{chain_id=\"Binance-Chain-Nile\", endpoint=\"prometheus\", instance=\"10.0.17.250:28660\", job=\"binance-daemon\", namespace=\"thornode\", pod=\"binance-daemon-787d88ff46-475dv\", service=\"binance-daemon\"}",
+                "tableColumn": "tendermint_mempool_recheck_times{chain_id=\"Binance-Chain-Nile\", endpoint=\"prometheus\", instance=\"10.0.17.250:28660\", job=\"binance-daemon\", namespace=\"mayanode\", pod=\"binance-daemon-787d88ff46-475dv\", service=\"binance-daemon\"}",
                 "targets": [
                   {
                     "expr": "tendermint_mempool_recheck_times{chain_id=\"$chain_id\", instance=~\"$instance\"}",
@@ -2996,11 +2996,11 @@ grafana:
               ]
             },
             "timezone": "",
-            "title": "THORNode / Binance Chain",
+            "title": "MAYANode / Binance Chain",
             "uid": "UJyurCTWz",
             "version": 11
           }
-      bifrost_thornode_logs:
+      bifrost_mayanode_logs:
         json: |
           {
             "annotations": {
@@ -3087,11 +3087,11 @@ grafana:
                 },
                 "targets": [
                   {
-                    "expr": "{container=\"thornode\"} |~ \"(?i)$search_text\" ",
+                    "expr": "{container=\"mayanode\"} |~ \"(?i)$search_text\" ",
                     "refId": "A"
                   }
                 ],
-                "title": "Thornode logs",
+                "title": "Mayanode logs",
                 "type": "logs"
               }
             ],
@@ -3130,7 +3130,7 @@ grafana:
             },
             "timepicker": {},
             "timezone": "",
-            "title": "THORNode / Thornode and Bifrost logs",
+            "title": "MAYANode / MayaNode and Bifrost logs",
             "uid": "uddVVg27k",
             "version": 1,
             "weekStart": ""
@@ -3665,7 +3665,7 @@ grafana:
             },
             "timepicker": {},
             "timezone": "",
-            "title": "THORNode / Node Slash",
+            "title": "MAYANode / Node Slash",
             "uid": "5XvM_nWVkx",
             "version": 2,
             "weekStart": ""

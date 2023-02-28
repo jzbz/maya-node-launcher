@@ -5,8 +5,8 @@ dependencies:
 - name: gateway
   repository: file://../gateway
   version: 0.1.0
-- name: thornode
-  repository: file://../thornode
+- name: mayanode
+  repository: file://../mayanode
   version: 0.1.0
 - name: bifrost
   repository: file://../bifrost

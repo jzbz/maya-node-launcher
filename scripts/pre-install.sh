@@ -4,13 +4,13 @@ source ./scripts/core.sh
 
 case $NET in
   mainnet)
-    EXTRA_ARGS="-f ./thornode-stack/chaosnet.yaml"
+    EXTRA_ARGS="-f ./mayanode-stack/chaosnet.yaml"
     ;;
   stagenet)
-    EXTRA_ARGS="-f ./thornode-stack/stagenet.yaml"
+    EXTRA_ARGS="-f ./mayanode-stack/stagenet.yaml"
     ;;
   testnet)
-    EXTRA_ARGS="-f ./thornode-stack/testnet.yaml"
+    EXTRA_ARGS="-f ./mayanode-stack/testnet.yaml"
     ;;
 esac
 

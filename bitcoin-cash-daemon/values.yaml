@@ -7,7 +7,7 @@ replicaCount: 1
 net: mainnet
 
 image:
-  name: registry.gitlab.com/thorchain/devops/node-launcher
+  name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "bitcoin-cash-daemon-26.0.0"
   hash: "bd5956b0f41eb4ae6780c2cfda3b2e71c239963ff8e4e01b9387a380fbfccaf1"
 

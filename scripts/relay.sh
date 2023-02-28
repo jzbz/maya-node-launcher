@@ -6,4 +6,4 @@ get_node_info_short
 get_discord_channel
 get_discord_message
 
-kubectl exec -it -n "$NAME" -c thornode deploy/thornode -- /kube-scripts/retry.sh /kube-scripts/relay.sh "$DISCORD_CHANNEL" "$DISCORD_MESSAGE"
+kubectl exec -it -n "$NAME" -c mayanode deploy/mayanode -- /kube-scripts/retry.sh /kube-scripts/relay.sh "$DISCORD_CHANNEL" "$DISCORD_MESSAGE"

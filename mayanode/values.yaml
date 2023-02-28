@@ -7,10 +7,10 @@ type: validator
 
 autoupdate:
   enabled: false
-  nodes: https://thornode.ninerealms.com/thorchain/nodes
+  nodes: https://mayanode.mayachain.info/thorchain/nodes
 
 signer:
-  name: thorchain
+  name: mayachain
   password: password
   mnemonicSecret: ""
   passwordSecret: ""
@@ -24,14 +24,13 @@ statesync:
   snapshotInterval: 0
 
 # provide custom environment variables to override config defaults:
-# https://gitlab.com/thorchain/thornode/-/blob/develop/config/default.yaml
+# https://gitlab.com/mayachain/thornode/-/blob/develop/config/default.yaml
 env: {}
 
 debug: false
 chainID:
-  testnet: thorchain-testnet-v2
-  mainnet: thorchain-mainnet-v1
-  stagenet: thorchain-stagenet-v2
+  mainnet: mayachain-mainnet-v1
+  stagenet: mayachain-stagenet-v1
 
 haltHeight:
 
@@ -40,7 +39,7 @@ replicaCount: 1
 strategyType: Recreate
 
 image:
-  repository: registry.gitlab.com/thorchain/thornode
+  repository: registry.gitlab.com/mayachain/thornode
   pullPolicy: IfNotPresent
   tag: testnet
   hash: "" # Not used for mocknet/testnet
@@ -84,10 +83,12 @@ serviceAccount:
 
 priorityClassName: ""
 
-podSecurityContext: {}
+podSecurityContext:
+  {}
   # fsGroup: 2000
 
-securityContext: {}
+securityContext:
+  {}
   # capabilities:
   #   drop:
   #   - ALL

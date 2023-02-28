@@ -5,9 +5,9 @@ check() {
   VALUES_FILE="$1"
   EXPECTED_NETWORK="$2"
 
-  IMAGE=$(yq -r '"registry.gitlab.com/thorchain/thornode:"+.global.tag+"@sha256:"+.global.hash' "$VALUES_FILE")
+  IMAGE=$(yq -r '"registry.gitlab.com/mayachain/thornode:"+.global.tag+"@sha256:"+.global.hash' "$VALUES_FILE")
   VERSION=$(yq -r '.global.tag|split("-")[-1]' "$VALUES_FILE")
-  IMAGE_VERSION_LONG=$(docker run --rm "$IMAGE" thornode version --long)
+  IMAGE_VERSION_LONG=$(docker run --rm "$IMAGE" mayanode version --long)
 
   IMAGE_VERSION=$(echo "$IMAGE_VERSION_LONG" | yq -r '.version')
   if [ "$IMAGE_VERSION" != "$VERSION" ]; then
@@ -34,7 +34,7 @@ check() {
     fi
   else
     # check that the version on the repo commit matches
-    REPO_VERSION=$(curl -s "https://gitlab.com/thorchain/thornode/-/raw/$IMAGE_COMMIT/version")
+    REPO_VERSION=$(curl -s "https://gitlab.com/mayachain/thornode/-/raw/$IMAGE_COMMIT/version")
     if [ "$IMAGE_VERSION" != "$REPO_VERSION" ]; then
       echo "Error: $IMAGE"
       echo "Image Commit: $IMAGE_COMMIT"
@@ -49,5 +49,5 @@ check() {
   echo
 }
 
-check thornode-stack/chaosnet.yaml chaosnet-multichain
-check thornode-stack/stagenet.yaml stagenet
+check mayanode-stack/chaosnet.yaml chaosnet-multichain
+check mayanode-stack/stagenet.yaml stagenet

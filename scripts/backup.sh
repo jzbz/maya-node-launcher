@@ -10,7 +10,7 @@ fi
 
 if [ "$SERVICE" = "" ]; then
   echo "=> Select a THORNode service to backup"
-  menu thornode thornode bifrost
+  menu mayanode mayanode bifrost
   SERVICE=$MENU_SELECTED
 fi
 

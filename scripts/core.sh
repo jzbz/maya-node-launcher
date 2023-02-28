@@ -65,13 +65,13 @@ get_node_name() {
   [ "$NAME" != "" ] && return
   case $NET in
     "mainnet")
-      NAME=thornode
+      NAME=mayanode
       ;;
     "stagenet")
-      NAME=thornode-stagenet
+      NAME=mayanode-stagenet
       ;;
     "testnet")
-      NAME=thornode-testnet
+      NAME=mayanode-testnet
       ;;
   esac
   read -r -p "=> Enter THORNode name [$NAME]: " name
@@ -129,7 +129,7 @@ get_node_info_short() {
 get_node_service() {
   [ "$SERVICE" != "" ] && return
   echo "=> Select THORNode service"
-  menu thornode thornode bifrost midgard gateway binance-daemon dogecoin-daemon gaia-daemon avalanche-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
+  menu mayanode mayanode bifrost midgard gateway binance-daemon dogecoin-daemon gaia-daemon avalanche-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
   SERVICE=$MENU_SELECTED
   echo
 }
@@ -143,7 +143,7 @@ create_namespace() {
 }
 
 node_exists() {
-  kubectl get -n "$NAME" deploy/thornode >/dev/null 2>&1
+  kubectl get -n "$NAME" deploy/mayanode >/dev/null 2>&1
 }
 
 snapshot_available() {
@@ -221,7 +221,7 @@ make_backup() {
             \"name\": \"$service\",
             \"image\": \"busybox:1.33\",
             \"volumeMounts\": [
-              {\"mountPath\": \"/root/.thornode\", \"name\": \"data\", \"subPath\": \"thornode\"},
+              {\"mountPath\": \"/root/.mayanode\", \"name\": \"data\", \"subPath\": \"mayanode\"},
               {\"mountPath\": \"/var/data/bifrost\", \"name\": \"data\", \"subPath\": \"data\"}
             ]
           }
@@ -270,11 +270,11 @@ make_backup() {
   day=$(date +%Y-%m-%d)
   mkdir -p "backups/$NAME/$service/$day"
   if [ "$service" = "bifrost" ]; then
-    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz \"$service-$seconds.tar.gz\" localstate-*.json"
+    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz \"$service-$seconds.tar.gz\" localstate-*.json"
   else
-    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz \"$service-$seconds.tar.gz\" config/"
+    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz \"$service-$seconds.tar.gz\" config/"
   fi
-  kubectl exec -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz - \"$service-$seconds.tar.gz\"" | tar xfz - -C "$PWD/backups/$NAME/$service/$day"
+  kubectl exec -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz - \"$service-$seconds.tar.gz\"" | tar xfz - -C "$PWD/backups/$NAME/$service/$day"
 
   if (kubectl get pod -n "$NAME" -l "app.kubernetes.io/name=$service" 2>&1 | grep "No resources found") >/dev/null 2>&1; then
     kubectl delete pod --now=true -n "$NAME" "backup-$service"
@@ -283,24 +283,24 @@ make_backup() {
   echo "Backup available in path ./backups/$NAME/$service/$day"
 }
 
-get_thornode_image() {
-  [ -z "$EXTRA_ARGS" ] && die "Cannot determine thornode image"
+get_mayanode_image() {
+  [ -z "$EXTRA_ARGS" ] && die "Cannot determine mayanode image"
   # shellcheck disable=SC2086
-  helm template ./thornode-stack $EXTRA_ARGS 2>&1 | grep 'image:.*thorchain/thornode' | head -n1 | awk '{print $2}'
+  helm template ./mayanode-stack $EXTRA_ARGS 2>&1 | grep 'image:.*mayachain/thornode' | head -n1 | awk '{print $2}'
 }
 
 create_mnemonic() {
   local mnemonic
   local image
   # Do nothing if mnemonic already exists.
-  kubectl -n "$NAME" get secrets/thornode-mnemonic >/dev/null 2>&1 && return
-  image=$(get_thornode_image)
+  kubectl -n "$NAME" get secrets/mayanode-mnemonic >/dev/null 2>&1 && return
+  image=$(get_mayanode_image)
   echo "=> Generating THORNode Mnemonic phrase using image $image"
   kubectl -n "$NAME" run mnemonic --image="$image" --restart=Never --command -- /bin/sh -c 'tail -F /dev/null'
   kubectl wait --for=condition=ready pods mnemonic -n "$NAME" --timeout=5m >/dev/null 2>&1
   mnemonic=$(kubectl exec -n "$NAME" -it mnemonic -- generate | grep MASTER_MNEMONIC | cut -d '=' -f 2 | tr -d '\r')
   [ "$mnemonic" = "" ] && die "Mnemonic generation failed. Please try again."
-  kubectl -n "$NAME" create secret generic thornode-mnemonic --from-literal=mnemonic="$mnemonic"
+  kubectl -n "$NAME" create secret generic mayanode-mnemonic --from-literal=mnemonic="$mnemonic"
   kubectl -n "$NAME" delete pod --now=true mnemonic
   echo
 }
@@ -309,20 +309,20 @@ create_password() {
   [ "$NET" = "testnet" ] && return
   local pwd
   local pwdconf
-  if ! kubectl get -n "$NAME" secrets/thornode-password >/dev/null 2>&1; then
+  if ! kubectl get -n "$NAME" secrets/mayanode-password >/dev/null 2>&1; then
     echo "=> Creating THORNode Password"
     read -r -s -p "Enter password: " pwd
     echo
     read -r -s -p "Confirm password: " pwdconf
     echo
     [ "$pwd" != "$pwdconf" ] && die "Passwords mismatch"
-    kubectl -n "$NAME" create secret generic thornode-password --from-literal=password="$pwd"
+    kubectl -n "$NAME" create secret generic mayanode-password --from-literal=password="$pwd"
     echo
   fi
 }
 
 display_mnemonic() {
-  kubectl get -n "$NAME" secrets/thornode-mnemonic --template="{{.data.mnemonic}}" | base64 --decode
+  kubectl get -n "$NAME" secrets/mayanode-mnemonic --template="{{.data.mnemonic}}" | base64 --decode
   echo
 }
 
@@ -331,11 +331,11 @@ display_pods() {
 }
 
 display_password() {
-  kubectl get -n "$NAME" secrets/thornode-password --template="{{.data.password}}" | base64 --decode
+  kubectl get -n "$NAME" secrets/mayanode-password --template="{{.data.password}}" | base64 --decode
 }
 
 display_status() {
-  APP=thornode
+  APP=mayanode
   if [ "$TYPE" = "validator" ]; then
     APP=bifrost
   fi
@@ -356,7 +356,7 @@ display_status() {
 
         # all reminder votes the node is missing
         local missing_votes
-        missing_votes=$(kubectl exec -it -n "$NAME" deploy/thornode -c thornode -- curl -s http://localhost:1317/thorchain/mimir/nodes_all |
+        missing_votes=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/thorchain/mimir/nodes_all |
           jq -r "[$VOTE_REMINDERS] - [.mimirs[] | select(.signer==\"$NODE_ADDRESS\") | .key] | .[]")
 
         if [ -n "$missing_votes" ]; then
@@ -380,22 +380,22 @@ display_status() {
 
 deploy_genesis() {
   local args
-  [ "$NET" = "mainnet" ] && args="--set global.passwordSecret=thornode-password"
-  [ "$NET" = "stagenet" ] && args="--set global.passwordSecret=thornode-password"
+  [ "$NET" = "mainnet" ] && args="--set global.passwordSecret=mayanode-password"
+  [ "$NET" = "stagenet" ] && args="--set global.passwordSecret=mayanode-password"
   # shellcheck disable=SC2086
-  helm diff upgrade -C 3 --install "$NAME" ./thornode-stack -n "$NAME" \
+  helm diff upgrade -C 3 --install "$NAME" ./mayanode-stack -n "$NAME" \
     $args $EXTRA_ARGS \
-    --set global.mnemonicSecret=thornode-mnemonic \
+    --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
-    --set thornode.type="genesis"
+    --set mayanode.type="genesis"
   echo -e "=> Changes for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   # shellcheck disable=SC2086
-  helm upgrade --install "$NAME" ./thornode-stack -n "$NAME" \
+  helm upgrade --install "$NAME" ./mayanode-stack -n "$NAME" \
     --create-namespace $args $EXTRA_ARGS \
-    --set global.mnemonicSecret=thornode-mnemonic \
+    --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
-    --set thornode.type="genesis"
+    --set mayanode.type="genesis"
 
   echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
@@ -404,22 +404,22 @@ deploy_genesis() {
 
 deploy_validator() {
   local args
-  [ "$NET" = "mainnet" ] && args="--set global.passwordSecret=thornode-password"
-  [ "$NET" = "stagenet" ] && args="--set global.passwordSecret=thornode-password"
+  [ "$NET" = "mainnet" ] && args="--set global.passwordSecret=mayanode-password"
+  [ "$NET" = "stagenet" ] && args="--set global.passwordSecret=mayanode-password"
   # shellcheck disable=SC2086
-  helm diff upgrade -C 3 --install "$NAME" ./thornode-stack -n "$NAME" \
+  helm diff upgrade -C 3 --install "$NAME" ./mayanode-stack -n "$NAME" \
     $args $EXTRA_ARGS \
-    --set global.mnemonicSecret=thornode-mnemonic \
+    --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
-    --set thornode.type="validator"
+    --set mayanode.type="validator"
   echo -e "=> Changes for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   # shellcheck disable=SC2086
-  helm upgrade --install "$NAME" ./thornode-stack -n "$NAME" \
+  helm upgrade --install "$NAME" ./mayanode-stack -n "$NAME" \
     --create-namespace $args $EXTRA_ARGS \
-    --set global.mnemonicSecret=thornode-mnemonic \
+    --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
-    --set thornode.type="validator"
+    --set mayanode.type="validator"
 
   [ "$TYPE" = "daemons" ] && return
 
@@ -430,29 +430,29 @@ deploy_validator() {
 
 deploy_fullnode() {
   # shellcheck disable=SC2086
-  helm diff upgrade -C 3 --install "$NAME" ./thornode-stack -n "$NAME" \
+  helm diff upgrade -C 3 --install "$NAME" ./mayanode-stack -n "$NAME" \
     $args $EXTRA_ARGS \
-    --set global.mnemonicSecret=thornode-mnemonic \
+    --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
     --set midgard.enabled=true,bifrost.enabled=false,binance-daemon.enabled=false \
     --set bitcoin-daemon.enabled=false,bitcoin-cash-daemon.enabled=false \
     --set litecoin-daemon.enabled=false,ethereum-daemon.enabled=false \
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
     --set avalanche-daemon.enabled=false \
-    --set thornode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
+    --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
   echo -e "=> Changes for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   # shellcheck disable=SC2086
-  helm upgrade --install "$NAME" ./thornode-stack -n "$NAME" \
+  helm upgrade --install "$NAME" ./mayanode-stack -n "$NAME" \
     --create-namespace $EXTRA_ARGS \
-    --set global.mnemonicSecret=thornode-mnemonic \
+    --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
     --set midgard.enabled=true,bifrost.enabled=false,binance-daemon.enabled=false \
     --set bitcoin-daemon.enabled=false,bitcoin-cash-daemon.enabled=false \
     --set litecoin-daemon.enabled=false,ethereum-daemon.enabled=false \
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
     --set avalanche-daemon.enabled=false \
-    --set thornode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
+    --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
 
   echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm

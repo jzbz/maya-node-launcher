@@ -1,5 +1,5 @@
 apiVersion: v2
-name: thornode-stack
+name: mayanode-stack
 description: Deploys a THORNode stack with options to enable or disable some services
 type: application
 version: 0.2.0
@@ -16,10 +16,10 @@ dependencies:
     version: 0.1.0
     condition: gateway.enabled
 
-  - name: thornode
-    repository: file://../thornode
+  - name: mayanode
+    repository: file://../mayanode
     version: 0.1.0
-    condition: thornode.enabled
+    condition: mayanode.enabled
 
   - name: bifrost
     repository: file://../bifrost

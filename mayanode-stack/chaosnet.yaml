@@ -1,8 +1,8 @@
 global:
-  tag: chaosnet-multichain-1.105.0
+  tag: mainnet-1.96.1
   hash: 291276a2b6a53a71c7152bc8490ab02ff5c397fbaa7db2fee6361329953980c7
 
-thornode:
+mayanode:
   haltHeight:
   statesync:
     auto: false
@@ -10,21 +10,21 @@ thornode:
 
 midgard:
   blockstore:
-    enabled: true
-    remote: https://storage.googleapis.com/public-snapshots-ninerealms/midgard-blockstore/mainnet/v2/
+    enabled: false
+    remote: ""
     size: 20Gi
 
 binance-daemon:
-  enabled: true
+  enabled: false
 
 bitcoin-daemon:
   enabled: true
 
 litecoin-daemon:
-  enabled: true
+  enabled: false
 
 bitcoin-cash-daemon:
-  enabled: true
+  enabled: false
 
 ethereum-daemon:
   enabled: true
@@ -36,7 +36,7 @@ gaia-daemon:
   enabled: true
 
 avalanche-daemon:
-  enabled: true
+  enabled: false
 
 binance-smart-daemon:
   enabled: false

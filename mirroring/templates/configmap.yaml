@@ -5,14 +5,11 @@ metadata:
   name: mirror-app
 data:
   repos: |
-    https://gitlab.com/thorchain/thornode
-    https://gitlab.com/thorchain/devops/node-launcher
-    https://gitlab.com/thorchain/devops/cluster-launcher
-    https://gitlab.com/thorchain/ethereum/eth-router
-    https://gitlab.com/thorchain/heimdall
-    https://gitlab.com/thorchain/midgard
-    https://gitlab.com/thorchain/tss/go-tss
-    https://github.com/thorchain/asgardex-electron
+    https://gitlab.com/mayachain/thornode
+    https://gitlab.com/mayachain/devops/node-launcher
+    https://gitlab.com/mayachain/devops/cluster-launcher
+    https://gitlab.com/mayachain/ethereum/eth-router
+    https://gitlab.com/mayachain/midgard
 
   entrypoint.sh: |
     #!/usr/bin/env bash

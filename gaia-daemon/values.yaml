@@ -7,7 +7,7 @@ net: mainnet
 replicaCount: 1
 
 image:
-  name: registry.gitlab.com/thorchain/devops/node-launcher
+  name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: gaia-daemon-8.0.1
   hash: "6d9e4097406a301bf3368aece4b8063da91c76540241b79fec14e4c4278240d0"
 

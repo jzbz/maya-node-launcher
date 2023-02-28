@@ -17,8 +17,8 @@ global:
 gateway:
   fullnameOverride: gateway
 
-thornode:
-  fullnameOverride: thornode
+mayanode:
+  fullnameOverride: mayanode
 
 bifrost:
   fullnameOverride: bifrost

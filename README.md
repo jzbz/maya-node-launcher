@@ -6,7 +6,7 @@ Charts to deploy THORNode stack and tools.
 It is recommended to use the Makefile commands available in this repo
 to start the charts with predefined configuration for most environments.
 
-Once you have your THORNode up and running, please follow instructions [here](https://gitlab.com/thorchain/thornode) for the next steps.
+Once you have your THORNode up and running, please follow instructions [here](https://gitlab.com/thorchain/mayanode) for the next steps.
 
 ## Requirements
 
@@ -59,8 +59,8 @@ some services will have metrics configuration that would fail and stop the THORN
 
 You have multiple choices available to deploy different configurations of THORNode.
 You can deploy a mainnet or testnet node.
-The commands deploy the umbrella chart `thornode-stack` in the background in the Kubernetes
-namespace `thornode` (or `thornode-testnet` for testnet) by default.
+The commands deploy the umbrella chart `mayanode-stack` in the background in the Kubernetes
+namespace `mayanode` (or `mayanode-testnet` for testnet) by default.
 
 ```bash
 make install
@@ -89,7 +89,7 @@ make status
 
 # shell
 
-Opens a shell into your `thornode` deployment service selected:
+Opens a shell into your `mayanode` deployment service selected:
 
 ```bash
 make shell
@@ -114,7 +114,7 @@ make logs
 # set-node-keys
 
 Send a `set-node-keys` to your node, which will set your node keys automatically for you
-by retrieving them directly from the `thornode` deployment.
+by retrieving them directly from the `mayanode` deployment.
 
 ```bash
 make set-node-keys
@@ -284,7 +284,7 @@ See previous section to access the Grafana admin interface through the command `
 Within the Grafana admin interface, to access the logs, find the `Explore` view from the left menu sidebar.
 Once in the `Explore` view, select Loki as the source, then select the service you want to show the logs by creating a query.
 The easiest way is to open the "Log browser" menu, then select the "job" label and then as value, select the service you want.
-For example you can select `thornode/bifrost` to show the logs of the Bifrost service within the default `thornode` namespace
+For example you can select `mayanode/bifrost` to show the logs of the Bifrost service within the default `mayanode` namespace
 when deploying a mainnet validator THORNode.
 
 ### Destroy Loki logs management stack
@@ -330,7 +330,7 @@ A guide for setting up Prometheus alerts can be found in [Alerting.md](./docs/Al
 
 ### THORNode full stack umbrella chart
 
-- thornode-stack: Umbrella chart packaging all services needed to run
+- mayanode-stack: Umbrella chart packaging all services needed to run
   a fullnode or validator THORNode.
 
 This should be the only chart used to run THORNode stack unless
@@ -338,7 +338,7 @@ you know what you are doing and want to run each chart separately (not recommend
 
 ### THORNode services:
 
-- thornode: THORNode daemon & API
+- mayanode: THORNode daemon & API
 - gateway: Gateway proxy to get a single IP address for multiple deployments
 - bifrost: Bifrost service
 - midgard: Midgard API service
