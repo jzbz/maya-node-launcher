@@ -11,6 +11,6 @@ confirm
 
 kubectl exec -it -n "$NAME" -c mayanode deploy/mayanode -- /kube-scripts/resume.sh
 sleep 5
-echo THORChain resumed
+echo MAYAChain resumed
 
 display_status

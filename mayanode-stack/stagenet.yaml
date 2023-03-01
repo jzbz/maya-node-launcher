@@ -1,13 +1,13 @@
 global:
   tag: stagenet-1.96.1
-  hash: 9fe2123fe54b917047728687c3cb3f31799d98d9fc34b405afd6561eba238236
+  hash: "c6ef2194ecd365e3c04f5f6c289e266bd50864028d7ee14f3acc170428bb5d60"
 
 midgard:
   image:
     tag: develop
-    hash: 9ddb021d53380963b238a8255debcc685da3fa09045b78fb765f7466272dbfc0
+    hash: "9ddb021d53380963b238a8255debcc685da3fa09045b78fb765f7466272dbfc0"
 
-thorchain-daemon:
+thornode-daemon:
   enabled: true
 
 binance-daemon:

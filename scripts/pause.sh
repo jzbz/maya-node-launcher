@@ -11,6 +11,6 @@ confirm
 
 kubectl exec -it -n "$NAME" -c mayanode deploy/mayanode -- /kube-scripts/pause.sh
 sleep 5
-echo THORChain paused
+echo MAYAChain paused
 
 display_status

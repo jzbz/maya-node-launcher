@@ -9,7 +9,7 @@ replicaCount: 1
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "avalanche-daemon-1.9.9"
-  hash: 773a0fc22747a57f22bf5f516cd4ac904129bfd0ababa270e1aa2c7ae2bac422
+  hash: "25c7405a872c64d6a4b2e2e867e614fee10a49fc2bfa8a57042f3924835f1778"
 
 imagePullSecrets: []
 nameOverride: ""

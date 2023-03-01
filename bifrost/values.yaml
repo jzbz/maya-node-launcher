@@ -6,7 +6,7 @@ net: testnet
 
 signer:
   name: mayachain
-  password: password
+  password: 1passw0rd1
   mnemonicSecret: ""
   passwordSecret: ""
 
@@ -19,18 +19,24 @@ debug: false
 # https://gitlab.com/mayachain/thornode/-/blob/develop/config/default.yaml
 env: {}
 
-thorApi: mayanode:1317
+mayaApi: mayanode:1317
 chainID:
   mainnet: mayachain-mainnet-v1
-  stagenet: mayachain-stagenet-v1
+  stagenet: mayachain-stagenet-v2
 
-thorDaemon:
+mayaDaemon:
   mainnet: mayanode:27147
   testnet: mayanode:26657
   stagenet: mayanode:27147
 
-binanceDaemon:
+thorDaemon:
   enabled: true
+  mainnet: thornode-daemon:27147
+  testnet: thornode-daemon:26657
+  stagenet: thornode-daemon:27147
+
+binanceDaemon:
+  enabled: false
   mainnet: http://binance-daemon:27147
   testnet: http://binance-daemon:26657
   stagenet: http://binance-daemon:27147
@@ -43,21 +49,21 @@ bitcoinDaemon:
   stagenet: bitcoin-daemon:8332
 
 litecoinDaemon:
-  enabled: true
+  enabled: false
   mainnet: litecoin-daemon:9332
   testnet: litecoin-daemon:19332
   mocknet: litecoin-daemon:19443
   stagenet: litecoin-daemon:9332
 
 bitcoinCashDaemon:
-  enabled: true
+  enabled: false
   mainnet: bitcoin-cash-daemon:8332
   testnet: bitcoin-cash-daemon:18332
   mocknet: bitcoin-cash-daemon:18443
   stagenet: bitcoin-cash-daemon:8332
 
 dogecoinDaemon:
-  enabled: true
+  enabled: false
   mainnet: dogecoin-daemon:22555
   testnet: dogecoin-daemon:44555
   mocknet: dogecoin-daemon:18443
@@ -70,13 +76,8 @@ ethereumDaemon:
   mocknet: http://ethereum-daemon:8545
   stagenet: http://ethereum-daemon:8545
 
-terraDaemon:
-  enabled: false
-  mainnet: http://terra-daemon:26657
-  stagenet: http://terra-daemon:26657
-
 gaiaDaemon:
-  enabled: true
+  enabled: false
   mainnet:
     rpc: http://gaia-daemon:26657
     grpc: gaia-daemon:9090
@@ -97,7 +98,7 @@ replicaCount: 1
 strategyType: Recreate
 
 image:
-  repository: registry.gitlab.com/mayachain/mayanode
+  repository: registry.gitlab.com/mayachain/thornode
   pullPolicy: IfNotPresent
   tag: testnet
   hash: "" # Not used for mocknet/testnet
@@ -132,10 +133,12 @@ serviceAccount:
 
 priorityClassName: ""
 
-podSecurityContext: {}
+podSecurityContext:
+  {}
   # fsGroup: 2000
 
-securityContext: {}
+securityContext:
+  {}
   # capabilities:
   #   drop:
   #   - ALL

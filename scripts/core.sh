@@ -129,7 +129,7 @@ get_node_info_short() {
 get_node_service() {
   [ "$SERVICE" != "" ] && return
   echo "=> Select MAYANode service"
-  menu mayanode mayanode bifrost midgard gateway binance-daemon dogecoin-daemon gaia-daemon avalanche-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
+  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon dogecoin-daemon gaia-daemon avalanche-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
   SERVICE=$MENU_SELECTED
   echo
 }
@@ -336,7 +336,7 @@ display_password() {
 
 display_status() {
   APP=mayanode
-  if [ "$TYPE" = "validator" ]; then
+  if [ "$TYPE" = "validator" ] || [ "$TYPE" = "genesis" ]; then
     APP=bifrost
   fi
 

@@ -9,7 +9,7 @@ net: mainnet
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "litecoin-daemon-0.18.1"
-  hash: "18c39a716ee6f3f670d00589648f6f82b55e732365ca2f97883d23dca2afc33b"
+  hash: "4768dc1d3fbe78ea7e88f7d79f457bcb7cfde00f176dba9a59eef371aee957ea"
 
 imagePullSecrets: []
 nameOverride: ""

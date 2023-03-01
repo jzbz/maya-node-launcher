@@ -6,7 +6,7 @@ Charts to deploy MAYANode stack and tools.
 It is recommended to use the Makefile commands available in this repo
 to start the charts with predefined configuration for most environments.
 
-Once you have your MAYANode up and running, please follow instructions [here](https://gitlab.com/thorchain/mayanode) for the next steps.
+Once you have your MAYANode up and running, please follow instructions [here](https://gitlab.com/mayachain/thornode) for the next steps.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ Once you have your MAYANode up and running, please follow instructions [here](ht
 
 ## Running Kubernetes cluster
 
-To get a Kubernetes cluster running, you can use the Terraform scripts [here](https://gitlab.com/thorchain/devops/cluster-launcher).
+To get a Kubernetes cluster running, you can use the Terraform scripts [here](https://gitlab.com/mayachain/devops/cluster-launcher).
 
 ## Install Helm 3
 
@@ -140,7 +140,7 @@ make set-version
 
 # pause
 
-Send a `pause-chain` to your node, which will globally halt THORChain for 300 blocks. This is only to be used by node operators in the event of an emergency, such as a suspected attack on the network. This can only be done once by each node operator per churn. Nodes found abusing this command may be banned by other node operators. Use with extreme caution!
+Send a `pause-chain` to your node, which will globally halt MAYAChain for 300 blocks. This is only to be used by node operators in the event of an emergency, such as a suspected attack on the network. This can only be done once by each node operator per churn. Nodes found abusing this command may be banned by other node operators. Use with extreme caution!
 
 ```bash
 make pause

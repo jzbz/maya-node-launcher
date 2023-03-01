@@ -48,7 +48,7 @@ SPEC=$(
         "command": [
           "rm",
           "-rf",
-          "/root/.thornode/THORChain-ED25519",
+          "/root/.thornode/MAYAChain-ED25519",
           "/root/.thornode/data/priv_validator_state.json",
           "/root/.thornode/keyring-file/",
           "/root/.thornode/config/node_key.json",

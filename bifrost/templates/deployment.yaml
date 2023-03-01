@@ -52,7 +52,7 @@ spec:
           privileged: true
       - name: init-thorchain
         image: busybox:{{ .Values.global.images.busybox.tag }}@sha256:{{ .Values.global.images.busybox.hash }}
-        command: ['sh', '-c', 'until nc -zv {{ .Values.thorApi }}; do echo waiting for mayanode; sleep 2; done']
+        command: ['sh', '-c', 'until nc -zv {{ .Values.mayaApi }}; do echo waiting for mayanode; sleep 2; done']
       containers:
         - name: {{ .Chart.Name }}
           securityContext:
@@ -87,8 +87,10 @@ spec:
             - name: NET
               value: {{ include "bifrost.net" . }}
             - name: CHAIN_API
-              value: {{ .Values.thorApi }}
+              value: {{ .Values.mayaApi }}
             - name: CHAIN_RPC
+              value: {{ include "bifrost.mayaDaemon" . }}
+            - name: THOR_HOST
               value: {{ include "bifrost.thorDaemon" . }}
             - name: BINANCE_HOST
               value: {{ include "bifrost.binanceDaemon" . }}
@@ -110,10 +112,6 @@ spec:
               value: {{ include "bifrost.dogecoinDaemon" . }}
             - name: DOGE_START_BLOCK_HEIGHT
               value: "{{ .Values.dogecoinStartBlockHeight }}"
-            - name: TERRA_HOST
-              value: {{ include "bifrost.terraDaemon" . }}
-            - name: TERRA_START_BLOCK_HEIGHT
-              value: "{{ .Values.terraStartBlockHeight }}"
             - name: GAIA_HOST
               value: {{ include "bifrost.gaiaDaemon" . }}
             - name: GAIA_GRPC_HOST
@@ -132,10 +130,6 @@ spec:
             {{- end}}
             {{- if not .Values.dogecoinDaemon.enabled }}
             - name: DOGE_DISABLED
-              value: "true"
-            {{- end}}
-            {{- if not .Values.terraDaemon.enabled }}
-            - name: TERRA_DISABLED
               value: "true"
             {{- end}}
             {{- if not .Values.gaiaDaemon.enabled }}

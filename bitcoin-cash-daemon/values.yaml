@@ -9,7 +9,7 @@ net: mainnet
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "bitcoin-cash-daemon-26.0.0"
-  hash: "bd5956b0f41eb4ae6780c2cfda3b2e71c239963ff8e4e01b9387a380fbfccaf1"
+  hash: "352d2c069029ff293355f0506f450f7d034d9be01ee84c44633dac28a4592534"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -34,7 +34,8 @@ serviceAccount:
 podSecurityContext:
   fsGroup: 1000
 
-securityContext: {}
+securityContext:
+  {}
   # capabilities:
   #   drop:
   #   - ALL
@@ -60,10 +61,12 @@ service:
 
 ingress:
   enabled: false
-  annotations: {}
+  annotations:
+    {}
     # kubernetes.io/ingress.class: nginx
     # cert-manager.io/cluster-issuer: letsencrypt-production
-  hosts: []
+  hosts:
+    []
     # - host: midgard.example.com
     #   paths:
     #   - path: /
@@ -73,7 +76,8 @@ ingress:
     #         name: gateway
     #         port:
     #           name: midgard
-  tls: []
+  tls:
+    []
     # - secretName: midgard-tls
     #   hosts:
     #     - midgard.example.com

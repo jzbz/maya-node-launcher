@@ -86,6 +86,19 @@ Image
 {{- end -}}
 
 {{/*
+Maya daemon
+*/}}
+{{- define "bifrost.mayaDaemon" -}}
+{{- if eq (include "bifrost.net" .) "mainnet" -}}
+    {{ .Values.mayaDaemon.mainnet }}
+{{- else if eq (include "bifrost.net" .) "stagenet" -}}
+    {{ .Values.mayaDaemon.stagenet }}
+{{- else -}}
+    {{ .Values.mayaDaemon.testnet }}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Thor daemon
 */}}
 {{- define "bifrost.thorDaemon" -}}

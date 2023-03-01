@@ -15,7 +15,7 @@ data:
     {
       "listen_port": {{ .Values.service.port }},
       "thorchain": {
-        "tendermint_url": "http://{{ include "midgard.thorDaemon" . }}/websocket",
+        "tendermint_url": "http://{{ include "midgard.mayaDaemon" . }}/websocket",
         "thornode_url": "http://{{ .Values.thorApi }}/thorchain",
         "last_chain_backoff": "7s",
         "proxied_whitelisted_endpoints": [

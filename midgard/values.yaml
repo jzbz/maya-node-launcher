@@ -3,7 +3,7 @@
 # Declare variables to be passed into your templates.
 
 thorApi: mayanode:1317
-thorDaemon:
+mayaDaemon:
   mainnet: mayanode:27147
   testnet: mayanode:26657
   stagenet: mayanode:27147

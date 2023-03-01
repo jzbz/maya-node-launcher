@@ -77,12 +77,12 @@ Net
 {{/*
 Thor daemon
 */}}
-{{- define "midgard.thorDaemon" -}}
+{{- define "midgard.mayaDaemon" -}}
 {{- if eq (include "midgard.net" .) "mainnet" -}}
-    {{ .Values.thorDaemon.mainnet }}
+    {{ .Values.mayaDaemon.mainnet }}
 {{- else if eq (include "midgard.net" .) "stagenet" -}}
-    {{ .Values.thorDaemon.stagenet }}
+    {{ .Values.mayaDaemon.stagenet }}
 {{- else -}}
-    {{ .Values.thorDaemon.testnet }}
+    {{ .Values.mayaDaemon.testnet }}
 {{- end -}}
 {{- end -}}

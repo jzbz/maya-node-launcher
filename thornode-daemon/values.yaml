@@ -12,7 +12,7 @@ autoupdate:
 signer:
   name: thorchain
   password: password
-  mnemonicSecret: "thornode-mnemonic"
+  mnemonicSecret: "mayanode-mnemonic"
   passwordSecret: ""
 
 peer:

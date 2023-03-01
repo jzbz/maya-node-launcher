@@ -31,7 +31,7 @@ env: {}
 debug: false
 chainID:
   mainnet: mayachain-mainnet-v1
-  stagenet: mayachain-stagenet-v1
+  stagenet: mayachain-stagenet-v2
 
 haltHeight:
 
