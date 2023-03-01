@@ -17,12 +17,12 @@ esac
 get_node_info
 
 if node_exists; then
-  warn "Found an existing THORNode, make sure this is the node you want to update"
+  warn "Found an existing MAYANode, make sure this is the node you want to update"
   display_status
   echo
 fi
 
-echo -e "=> Deploying a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+echo -e "=> Deploying a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
 confirm
 
 create_namespace

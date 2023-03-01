@@ -55,7 +55,7 @@ get_node_net() {
 
 get_node_type() {
   [ "$TYPE" != "" ] && return
-  echo "=> Select THORNode type"
+  echo "=> Select MAYANode type"
   menu validator genesis validator fullnode daemons
   TYPE=$MENU_SELECTED
   echo
@@ -74,14 +74,14 @@ get_node_name() {
       NAME=mayanode-testnet
       ;;
   esac
-  read -r -p "=> Enter THORNode name [$NAME]: " name
+  read -r -p "=> Enter MAYANode name [$NAME]: " name
   NAME=${name:-$NAME}
   echo
 }
 
 get_discord_channel() {
   [ "$DISCORD_CHANNEL" != "" ] && unset DISCORD_CHANNEL
-  echo "=> Select THORNode relay channel: "
+  echo "=> Select MAYANode relay channel: "
   menu mainnet mainnet devops
   DISCORD_CHANNEL=$MENU_SELECTED
   echo
@@ -89,28 +89,28 @@ get_discord_channel() {
 
 get_discord_message() {
   [ "$DISCORD_MESSAGE" != "" ] && unset DISCORD_MESSAGE
-  read -r -p "=> Enter THORNode relay messge: " discord_message
+  read -r -p "=> Enter MAYANode relay messge: " discord_message
   DISCORD_MESSAGE=${discord_message:-$DISCORD_MESSAGE}
   echo
 }
 
 get_mimir_key() {
   [ "$MIMIR_KEY" != "" ] && unset MIMIR_KEY
-  read -r -p "=> Enter THORNode Mimir key: " mimir_key
+  read -r -p "=> Enter MAYANode Mimir key: " mimir_key
   MIMIR_KEY=${mimir_key:-$MIMIR_KEY}
   echo
 }
 
 get_mimir_value() {
   [ "$MIMIR_VALUE" != "" ] && unset MIMIR_VALUE
-  read -r -p "=> Enter THORNode Mimir value: " mimir_value
+  read -r -p "=> Enter MAYANode Mimir value: " mimir_value
   MIMIR_VALUE=${mimir_value:-$MIMIR_VALUE}
   echo
 }
 
 get_node_address() {
   [ "$NODE_ADDRESS" != "" ] && unset NODE_ADDRESS
-  read -r -p "=> Enter THORNode address to ban: " node_address
+  read -r -p "=> Enter MAYANode address to ban: " node_address
   NODE_ADDRESS=${node_address:-$NODE_ADDRESS}
   echo
 }
@@ -128,7 +128,7 @@ get_node_info_short() {
 
 get_node_service() {
   [ "$SERVICE" != "" ] && return
-  echo "=> Select THORNode service"
+  echo "=> Select MAYANode service"
   menu mayanode mayanode bifrost midgard gateway binance-daemon dogecoin-daemon gaia-daemon avalanche-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
   SERVICE=$MENU_SELECTED
   echo
@@ -136,7 +136,7 @@ get_node_service() {
 
 create_namespace() {
   if ! kubectl get ns "$NAME" >/dev/null 2>&1; then
-    echo "=> Creating THORNode Namespace"
+    echo "=> Creating MAYANode Namespace"
     kubectl create ns "$NAME"
     echo
   fi
@@ -173,7 +173,7 @@ make_snapshot() {
   fi
 
   echo
-  echo "=> Snapshotting service $boldgreen$service$reset of a THORNode named $boldgreen$NAME$reset"
+  echo "=> Snapshotting service $boldgreen$service$reset of a MAYANode named $boldgreen$NAME$reset"
   if [ -z "$TC_NO_CONFIRM" ]; then
     echo -n "$boldyellow:: Are you sure? Confirm [y/n]: $reset" && read -r ans && [ "${ans:-N}" != y ] && return
   fi
@@ -221,7 +221,7 @@ make_backup() {
             \"name\": \"$service\",
             \"image\": \"busybox:1.33\",
             \"volumeMounts\": [
-              {\"mountPath\": \"/root/.mayanode\", \"name\": \"data\", \"subPath\": \"mayanode\"},
+              {\"mountPath\": \"/root/.thornode\", \"name\": \"data\", \"subPath\": \"mayanode\"},
               {\"mountPath\": \"/var/data/bifrost\", \"name\": \"data\", \"subPath\": \"data\"}
             ]
           }
@@ -253,7 +253,7 @@ make_backup() {
   fi
 
   echo
-  echo "=> Backing up service $boldgreen$service$reset from THORNode in $boldgreen$NAME$reset"
+  echo "=> Backing up service $boldgreen$service$reset from MAYANode in $boldgreen$NAME$reset"
   confirm
 
   local pod
@@ -270,11 +270,11 @@ make_backup() {
   day=$(date +%Y-%m-%d)
   mkdir -p "backups/$NAME/$service/$day"
   if [ "$service" = "bifrost" ]; then
-    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz \"$service-$seconds.tar.gz\" localstate-*.json"
+    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz \"$service-$seconds.tar.gz\" localstate-*.json"
   else
-    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz \"$service-$seconds.tar.gz\" config/"
+    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz \"$service-$seconds.tar.gz\" config/"
   fi
-  kubectl exec -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz - \"$service-$seconds.tar.gz\"" | tar xfz - -C "$PWD/backups/$NAME/$service/$day"
+  kubectl exec -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz - \"$service-$seconds.tar.gz\"" | tar xfz - -C "$PWD/backups/$NAME/$service/$day"
 
   if (kubectl get pod -n "$NAME" -l "app.kubernetes.io/name=$service" 2>&1 | grep "No resources found") >/dev/null 2>&1; then
     kubectl delete pod --now=true -n "$NAME" "backup-$service"
@@ -295,7 +295,7 @@ create_mnemonic() {
   # Do nothing if mnemonic already exists.
   kubectl -n "$NAME" get secrets/mayanode-mnemonic >/dev/null 2>&1 && return
   image=$(get_mayanode_image)
-  echo "=> Generating THORNode Mnemonic phrase using image $image"
+  echo "=> Generating MAYANode Mnemonic phrase using image $image"
   kubectl -n "$NAME" run mnemonic --image="$image" --restart=Never --command -- /bin/sh -c 'tail -F /dev/null'
   kubectl wait --for=condition=ready pods mnemonic -n "$NAME" --timeout=5m >/dev/null 2>&1
   mnemonic=$(kubectl exec -n "$NAME" -it mnemonic -- generate | grep MASTER_MNEMONIC | cut -d '=' -f 2 | tr -d '\r')
@@ -310,7 +310,7 @@ create_password() {
   local pwd
   local pwdconf
   if ! kubectl get -n "$NAME" secrets/mayanode-password >/dev/null 2>&1; then
-    echo "=> Creating THORNode Password"
+    echo "=> Creating MAYANode Password"
     read -r -s -p "Enter password: " pwd
     echo
     read -r -s -p "Confirm password: " pwdconf
@@ -348,7 +348,7 @@ display_status() {
     NODE_ADDRESS=$(awk '$1 ~ /ADDRESS/ {match($2, /[a-z0-9]+/); print substr($2, RSTART, RLENGTH)}' <<<"$output")
 
     if grep -E "^STATUS\s+Active" <<<"$output" >/dev/null; then
-      echo -e "\n=> Detected ${red}active$reset validator THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+      echo -e "\n=> Detected ${red}active$reset validator MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
 
       # prompt for missing mimir votes if mainnet
       if [ "$NET" = "mainnet" ]; then
@@ -373,7 +373,7 @@ display_status() {
     fi
 
   else
-    echo "THORNode pod is not currently running, status is unavailable"
+    echo "MAYANode pod is not currently running, status is unavailable"
   fi
   return
 }
@@ -388,7 +388,7 @@ deploy_genesis() {
     --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
     --set mayanode.type="genesis"
-  echo -e "=> Changes for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+  echo -e "=> Changes for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   # shellcheck disable=SC2086
   helm upgrade --install "$NAME" ./mayanode-stack -n "$NAME" \
@@ -397,7 +397,7 @@ deploy_genesis() {
     --set global.net="$NET" \
     --set mayanode.type="genesis"
 
-  echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+  echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   kubectl -n "$NAME" rollout restart deploy gateway
 }
@@ -412,7 +412,7 @@ deploy_validator() {
     --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
     --set mayanode.type="validator"
-  echo -e "=> Changes for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+  echo -e "=> Changes for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   # shellcheck disable=SC2086
   helm upgrade --install "$NAME" ./mayanode-stack -n "$NAME" \
@@ -423,7 +423,7 @@ deploy_validator() {
 
   [ "$TYPE" = "daemons" ] && return
 
-  echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+  echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   kubectl -n "$NAME" rollout restart deploy gateway
 }
@@ -440,7 +440,7 @@ deploy_fullnode() {
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
     --set avalanche-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
-  echo -e "=> Changes for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+  echo -e "=> Changes for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   # shellcheck disable=SC2086
   helm upgrade --install "$NAME" ./mayanode-stack -n "$NAME" \
@@ -454,7 +454,7 @@ deploy_fullnode() {
     --set avalanche-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
 
-  echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset THORNode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
+  echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
   kubectl -n "$NAME" rollout restart deploy gateway
 }

@@ -1,6 +1,6 @@
 apiVersion: v2
 name: mayanode-stack
-description: Deploys a THORNode stack with options to enable or disable some services
+description: Deploys a MAYANode stack with options to enable or disable some services
 type: application
 version: 0.2.0
 
@@ -30,6 +30,11 @@ dependencies:
     repository: file://../midgard
     version: 0.1.0
     condition: midgard.enabled
+
+  - name: thornode-daemon
+    repository: file://../thornode-daemon
+    version: 0.1.0
+    condition: thornode-daemon.enabled
 
   - name: binance-daemon
     repository: file://../binance-daemon

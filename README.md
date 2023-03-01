@@ -2,11 +2,11 @@ Helm Charts
 
 ========
 
-Charts to deploy THORNode stack and tools.
+Charts to deploy MAYANode stack and tools.
 It is recommended to use the Makefile commands available in this repo
 to start the charts with predefined configuration for most environments.
 
-Once you have your THORNode up and running, please follow instructions [here](https://gitlab.com/thorchain/mayanode) for the next steps.
+Once you have your MAYANode up and running, please follow instructions [here](https://gitlab.com/thorchain/mayanode) for the next steps.
 
 ## Requirements
 
@@ -52,12 +52,12 @@ make destroy-tools
 
 You can install those tools separately using the sections below.
 
-## Deploy THORNode
+## Deploy MAYANode
 
-It is important to deploy the tools first before deploying the THORNode services as
-some services will have metrics configuration that would fail and stop the THORNode deployment.
+It is important to deploy the tools first before deploying the MAYANode services as
+some services will have metrics configuration that would fail and stop the MAYANode deployment.
 
-You have multiple choices available to deploy different configurations of THORNode.
+You have multiple choices available to deploy different configurations of MAYANode.
 You can deploy a mainnet or testnet node.
 The commands deploy the umbrella chart `mayanode-stack` in the background in the Kubernetes
 namespace `mayanode` (or `mayanode-testnet` for testnet) by default.
@@ -66,9 +66,9 @@ namespace `mayanode` (or `mayanode-testnet` for testnet) by default.
 make install
 ```
 
-## THORNode commands
+## MAYANode commands
 
-The Makefile provide different commands to help you operate your THORNode.
+The Makefile provide different commands to help you operate your MAYANode.
 
 # help
 
@@ -97,7 +97,7 @@ make shell
 
 # restart
 
-Restart a THORNode deployment service selected:
+Restart a MAYANode deployment service selected:
 
 ```bash
 make restart
@@ -105,7 +105,7 @@ make restart
 
 # logs
 
-Display stream of logs of a THORNode deployment selected:
+Display stream of logs of a MAYANode deployment selected:
 
 ```bash
 make logs
@@ -171,7 +171,7 @@ Please do not spam the Discord channels. Attempts to collude or otherwise abuse 
 make relay
 ```
 
-## Destroy THORNode
+## Destroy MAYANode
 
 To fully destroy the running node and all services, run that command:
 
@@ -285,7 +285,7 @@ Within the Grafana admin interface, to access the logs, find the `Explore` view 
 Once in the `Explore` view, select Loki as the source, then select the service you want to show the logs by creating a query.
 The easiest way is to open the "Log browser" menu, then select the "job" label and then as value, select the service you want.
 For example you can select `mayanode/bifrost` to show the logs of the Bifrost service within the default `mayanode` namespace
-when deploying a mainnet validator THORNode.
+when deploying a mainnet validator MAYANode.
 
 ### Destroy Loki logs management stack
 
@@ -328,17 +328,17 @@ A guide for setting up Prometheus alerts can be found in [Alerting.md](./docs/Al
 
 ## Charts available:
 
-### THORNode full stack umbrella chart
+### MAYANode full stack umbrella chart
 
 - mayanode-stack: Umbrella chart packaging all services needed to run
-  a fullnode or validator THORNode.
+  a fullnode or validator MAYANode.
 
-This should be the only chart used to run THORNode stack unless
+This should be the only chart used to run MAYANode stack unless
 you know what you are doing and want to run each chart separately (not recommended).
 
-### THORNode services:
+### MAYANode services:
 
-- mayanode: THORNode daemon & API
+- mayanode: MAYANode daemon & API
 - gateway: Gateway proxy to get a single IP address for multiple deployments
 - bifrost: Bifrost service
 - midgard: Midgard API service

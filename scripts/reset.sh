@@ -3,18 +3,18 @@
 source ./scripts/core.sh
 
 get_node_info_short
-echo "=> Select a THORNode service to reset"
+echo "=> Select a MAYANode service to reset"
 menu midgard midgard binance-daemon mayanode gaia-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon
 SERVICE=$MENU_SELECTED
 
 if node_exists; then
   echo
-  warn "Found an existing THORNode, make sure this is the node you want to update:"
+  warn "Found an existing MAYANode, make sure this is the node you want to update:"
   display_status
   echo
 fi
 
-echo "=> Resetting service $boldyellow$SERVICE$reset of a THORNode named $boldyellow$NAME$reset"
+echo "=> Resetting service $boldyellow$SERVICE$reset of a MAYANode named $boldyellow$NAME$reset"
 echo
 warn "Destructive command, be careful, your service data volume data will be wiped out and restarted to sync from scratch"
 confirm
@@ -31,7 +31,7 @@ case $SERVICE in
   mayanode)
     kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
     kubectl wait --for=delete pods -l app.kubernetes.io/name=mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
-    kubectl run -n "$NAME" -it recover-thord --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "cd /root/.mayanode/data && rm -rf bak && mkdir -p bak && mv application.db blockstore.db cs.wal evidence.db state.db tx_index.db bak/"], "name": "recover-thord", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "mayanode"}}]}}'
+    kubectl run -n "$NAME" -it recover-thord --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "cd /root/.thornode/data && rm -rf bak && mkdir -p bak && mv application.db blockstore.db cs.wal evidence.db state.db tx_index.db bak/"], "name": "recover-thord", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "mayanode"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/mayanode --timeout=5m
     ;;
 

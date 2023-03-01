@@ -17,6 +17,7 @@ signer:
 
 peer:
 peerApi:
+ethRouterContract:
 
 # See docs/Thornode-Snapshot-Recovery-and-Storage-Management.md for details.
 statesync:

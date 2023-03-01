@@ -14,6 +14,9 @@ dependencies:
 - name: midgard
   repository: file://../midgard
   version: 0.1.0
+- name: thornode-daemon
+  repository: file://../thornode-daemon
+  version: 0.1.0
 - name: binance-daemon
   repository: file://../binance-daemon
   version: 0.1.0
@@ -41,5 +44,5 @@ dependencies:
 - name: binance-smart-daemon
   repository: file://../binance-smart-daemon
   version: 0.1.0
-digest: sha256:d65e1b10f1809df72195ae8f41dbf849e66fad9228139b6bad78acebe53067bd
-generated: "2023-02-10T10:06:35.835068108-05:00"
+digest: sha256:4656bf1ba1bcc07d71822f071c6e6cf59fa94118b85dbd345229ac2779de8813
+generated: "2023-03-01T02:09:38.702468168-06:00"

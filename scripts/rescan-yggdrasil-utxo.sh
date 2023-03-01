@@ -7,7 +7,7 @@ set -eo pipefail
 export TYPE=validator
 get_node_info_short
 if ! node_exists; then
-  die "No existing THORNode found, make sure this is the correct name"
+  die "No existing MAYANode found, make sure this is the correct name"
 fi
 display_status
 

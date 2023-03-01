@@ -10,7 +10,7 @@ fi
 
 get_node_info_short
 if [ "$SERVICE" == "" ]; then
-  echo "=> Select a THORNode service to snapshot"
+  echo "=> Select a MAYANode service to snapshot"
   menu mayanode mayanode bifrost midgard binance-daemon bitcoin-daemon bitcoin-cash-daemon dogecoin-daemon ethereum-daemon litecoin-daemon gaia-daemon avalanche-daemon
   SERVICE=$MENU_SELECTED
 fi

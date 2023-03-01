@@ -56,6 +56,27 @@ data:
 
     printf "%s\n%s\n%s\n" "$SIGNER_NAME" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | thornode query thorchain discord-relay "$1" "$2" --node "tcp://localhost:$THORNODE_SERVICE_PORT_RPC"
 
+  entrypoint.sh: |
+    #!/bin/sh
+
+    # allow duplicate peers ip behind load balancer
+    sed -i -e "s/allow_duplicate_ip = false/allow_duplicate_ip = true/g" ~/.thornode/config/config.toml
+
+    # update max file open limit
+    ulimit -n 65535
+
+    ARGS="--log_format json --p2p.laddr tcp://0.0.0.0:{{ include "mayanode.p2p" . }} --rpc.laddr tcp://0.0.0.0:{{ include "mayanode.rpc" . }}"
+    [ "$DEBUG" = "true" ] && ARGS="$ARGS --trace --log_level debug" || ARGS="$ARGS --log_level info"
+
+    if [ "$HARDFORK_BLOCK_HEIGHT" != "" ]; then
+      # don't even start if height is equal or higher than halt block height
+      [ "$(jq </root/.thornode/data/priv_validator_state.json -r .height)" -lt "$HARDFORK_BLOCK_HEIGHT" ] || exit 1
+
+      ARGS="$ARGS --halt-height $HARDFORK_BLOCK_HEIGHT"
+    fi
+    # shellcheck disable=SC2086
+    printf "%s\n%s\n" "$SIGNER_NAME" "$SIGNER_PASSWD" | thornode start $ARGS
+
   mimir.sh: |
     #!/bin/sh
 
@@ -83,7 +104,7 @@ data:
     CONFIGMAP=$3
 
     if [ "$HOST_NETWORK" = "true" ]; then
-      external_ip=$(curl -s http://whatismyip.akamai.com)
+      external_ip=192.168.49.2
     else
       type=$(kubectl get svc "$SERVICE" -o jsonpath='{.spec.type}')
       external_ip=""

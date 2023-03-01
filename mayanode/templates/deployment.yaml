@@ -32,9 +32,9 @@ spec:
       - name: init-external-ip
         image: alpine/k8s:{{ .Values.global.images.alpineK8s.tag }}@sha256:{{ .Values.global.images.alpineK8s.hash }}
         {{- if .Values.global.gateway.enabled }}
-        command: ['/scripts/external-ip.sh', 'false', '{{ .Values.global.gateway.name }}', '{{ include "mayanode.fullname" . }}-external-ip']
+        command: ['/scripts/external-ip.sh', 'true', '{{ .Values.global.gateway.name }}', '{{ include "mayanode.fullname" . }}-external-ip']
         {{- else }}
-        command: ['/scripts/external-ip.sh', 'false', '{{ include "mayanode.fullname" . }}', '{{ include "mayanode.fullname" . }}-external-ip']
+        command: ['/scripts/external-ip.sh', 'true', '{{ include "mayanode.fullname" . }}', '{{ include "mayanode.fullname" . }}-external-ip']
         {{- end }}
         volumeMounts:
         - name: scripts
@@ -61,14 +61,72 @@ spec:
         image: busybox:{{ .Values.global.images.busybox.tag }}@sha256:{{ .Values.global.images.busybox.hash }}
         command: ['sh', '-c', "until nc -zv {{ .Values.peerApi }}:1317; do echo waiting for peer mayanode; sleep 2; done"]
       {{- end }}
+      - name: init-thornode
+        image: {{ include "mayanode.image" . }}
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        {{- if eq .Values.type "genesis" }}
+        command: ["/scripts/genesis.sh"]
+        {{- else }}
+        command: ["/scripts/validator.sh"]
+        {{- end }}
+        volumeMounts:
+          - name: data
+            mountPath: /root/
+        env:
+          - name: EXTERNAL_IP
+            valueFrom:
+              configMapKeyRef:
+                name: {{ include "mayanode.fullname" . }}-external-ip
+                key: externalIP
+          - name: PEER
+            value: {{ default .Values.peer .Values.global.peer }}
+          - name: VALIDATOR
+            {{- if eq .Values.type "fullnode" }}
+            value: "false"
+            {{- else }}
+            value: "true"
+            {{- end }}
+          - name: SEEDS
+            value: {{ default .Values.seeds .Values.global.seeds }}
+          - name: PEER_API
+            value: {{ .Values.peerApi }}
+          - name: BINANCE
+            value: {{ default .Values.binanceDaemon .Values.global.binanceDaemon }}
+          - name: SEED
+            valueFrom:
+              fieldRef:
+                {{- if .Values.hostNetwork }}
+                fieldPath: spec.nodeName
+                {{- else}}
+                fieldPath: metadata.name
+                {{- end }}
+          - name: NET
+            value: {{ include "mayanode.net" . }}
+          - name: SIGNER_NAME
+            value: {{ .Values.signer.name }}
+          - name: SIGNER_PASSWD
+            {{- if default .Values.signer.passwordSecret .Values.global.passwordSecret }}
+            valueFrom:
+              secretKeyRef:
+                name: {{ default .Values.signer.passwordSecret .Values.global.passwordSecret }}
+                key: password
+            {{- else}}
+            value: {{ .Values.signer.password }}
+            {{- end }}
+          - name: SIGNER_SEED_PHRASE
+            valueFrom:
+              secretKeyRef:
+                name: {{ default .Values.signer.mnemonicSecret .Values.global.mnemonicSecret }}
+                key: mnemonic
+          - name: CHAIN_ID
+            value: {{ include "mayanode.chainID" . }}
       containers:
         - name: {{ .Chart.Name }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: {{ include "mayanode.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          command:
-            -  /scripts/{{ .Values.type }}.sh
+          command: ["/kube-scripts/entrypoint.sh"]
           volumeMounts:
             - name: data
               mountPath: /root/
@@ -86,6 +144,8 @@ spec:
               {{- else }}
               value: "true"
               {{- end }}
+            - name: SEEDS
+              value: {{ default .Values.seeds .Values.global.seeds }}
             - name: PEER
               value: {{ default .Values.peer .Values.global.peer }}
             - name: PEER_API

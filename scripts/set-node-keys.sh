@@ -6,7 +6,7 @@ source ./scripts/core.sh
 
 get_node_info_short
 
-echo "=> Setting THORNode keys"
+echo "=> Setting MAYANode keys"
 kubectl exec -it -n "$NAME" -c mayanode deploy/mayanode -- /kube-scripts/set-node-keys.sh
 sleep 5
-echo THORNode Keys updated
+echo MAYANode Keys updated

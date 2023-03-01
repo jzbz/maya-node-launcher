@@ -20,15 +20,15 @@ fi
 get_node_info_short
 
 if ! node_exists; then
-  die "No existing THORNode found, make sure this is the correct name"
+  die "No existing MAYANode found, make sure this is the correct name"
 fi
 
-echo "=> Hard forking THORNode chain state at block height $boldyellow$HARDFORK_BLOCK_HEIGHT$reset from $boldgreen$NAME$reset"
+echo "=> Hard forking MAYANode chain state at block height $boldyellow$HARDFORK_BLOCK_HEIGHT$reset from $boldgreen$NAME$reset"
 confirm
 
 if [ -z "$IMAGE" ]; then
   IMAGE=$(kubectl -n "$NAME" get deploy/mayanode -o jsonpath='{$.spec.template.spec.containers[:1].image}')
-  echo "IMAGE was unset - using current THORNode image for export: $IMAGE"
+  echo "IMAGE was unset - using current MAYANode image for export: $IMAGE"
 fi
 
 SPEC="

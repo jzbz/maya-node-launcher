@@ -27,6 +27,9 @@ midgard:
   enabled: false
   fullnameOverride: midgard
 
+thorchain-daemon:
+  fullnameOverride: thorchain-daemon
+
 binance-daemon:
   fullnameOverride: binance-daemon
 

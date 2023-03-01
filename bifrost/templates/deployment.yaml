@@ -32,9 +32,9 @@ spec:
       - name: init-external-ip
         image: alpine/k8s:{{ .Values.global.images.alpineK8s.tag }}@sha256:{{ .Values.global.images.alpineK8s.hash }}
         {{- if .Values.global.gateway.enabled }}
-        command: ['/scripts/external-ip.sh', 'false', '{{ .Values.global.gateway.name }}', '{{ include "bifrost.fullname" . }}-external-ip']
+        command: ['/scripts/external-ip.sh', 'true', '{{ .Values.global.gateway.name }}', '{{ include "bifrost.fullname" . }}-external-ip']
         {{- else }}
-        command: ['/scripts/external-ip.sh', 'false', '{{ include "bifrost.fullname" . }}', '{{ include "bifrost.fullname" . }}-external-ip']
+        command: ['/scripts/external-ip.sh', 'true', '{{ include "bifrost.fullname" . }}', '{{ include "bifrost.fullname" . }}-external-ip']
         {{- end }}
         volumeMounts:
         - name: scripts
@@ -69,7 +69,7 @@ spec:
             - mountPath: /var/data/bifrost
               name: data
               subPath: data
-            - mountPath: /root/.mayanode
+            - mountPath: /root/.thornode
               name: data
               subPath: mayanode
             - mountPath: /etc/bifrost
