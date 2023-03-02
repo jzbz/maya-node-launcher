@@ -32,9 +32,9 @@ spec:
         - name: init-database
           image: busybox:{{ .Values.global.images.busybox.tag }}@sha256:{{ .Values.global.images.busybox.hash }}
           command: ['sh', '-c', "export INDEX=${HOSTNAME##*-}; until nc -zv {{ include "midgard.fullname" . }}-timescaledb-$INDEX.{{ include "midgard.fullname" . }}-timescaledb:{{ .Values.postgres.port }}; do echo waiting for timescale database; sleep 2; done"]
-        - name: init-thor
+        - name: init-maya
           image: busybox:{{ .Values.global.images.busybox.tag }}@sha256:{{ .Values.global.images.busybox.hash }}
-          command: ['sh', '-c', "until nc -zv {{ .Values.thorApi }}; do echo waiting for thornode; sleep 2; done"]
+          command: ['sh', '-c', "until nc -zv {{ .Values.mayaApi }}; do echo waiting for mayanode; sleep 2; done"]
       containers:
         - name: {{ .Chart.Name }}
           securityContext:

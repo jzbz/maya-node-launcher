@@ -8,8 +8,8 @@ stages:
 
 variables:
   SCAN_KUBERNETES_MANIFESTS: "true"
-  KUBESEC_HELM_CHARTS_PATH: ./thornode-stack
-  KUBESEC_HELM_OPTIONS: --dependency-update --values thornode-stack/values.yaml --values thornode-stack/chaosnet.yaml
+  KUBESEC_HELM_CHARTS_PATH: ./mayanode-stack
+  KUBESEC_HELM_OPTIONS: --dependency-update --values mayanode-stack/values.yaml --values mayanode-stack/chaosnet.yaml
 
 ########################################################################################
 # Gitlab Jobs
@@ -30,7 +30,7 @@ secret_detection:
 ########################################################################################
 
 lint:
-  image: registry.gitlab.com/thorchain/devops/node-launcher@sha256:2b2d9db334392528e56bfbd83395ee5e8ca4a5017acab155c257364c07faa576
+  image: registry.gitlab.com/mayachain/devops/node-launcher@sha256:2b2d9db334392528e56bfbd83395ee5e8ca4a5017acab155c257364c07faa576
   stage: validate
   script:
     - ./scripts/lint.sh

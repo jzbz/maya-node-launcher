@@ -193,7 +193,7 @@ destroy-dashboard: ## Uninstall Kubernetes dashboard
 
 grafana: ## Access Grafana UI through port-forward locally
 	@echo User: admin
-	@echo Password: thorchain
+	@echo Password: mayachain
 	@echo Open your browser at http://localhost:3000
 	@kubectl -n prometheus-system port-forward service/prometheus-grafana 3000:80
 

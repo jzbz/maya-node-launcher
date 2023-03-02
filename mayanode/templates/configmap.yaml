@@ -104,7 +104,7 @@ data:
     CONFIGMAP=$3
 
     if [ "$HOST_NETWORK" = "true" ]; then
-      external_ip=192.168.49.2
+      external_ip=$(curl -s http://whatismyip.akamai.com)
     else
       type=$(kubectl get svc "$SERVICE" -o jsonpath='{.spec.type}')
       external_ip=""

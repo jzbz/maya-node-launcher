@@ -16,7 +16,7 @@ data:
       "listen_port": {{ .Values.service.port }},
       "thorchain": {
         "tendermint_url": "http://{{ include "midgard.mayaDaemon" . }}/websocket",
-        "thornode_url": "http://{{ .Values.thorApi }}/thorchain",
+        "thornode_url": "http://{{ .Values.mayaApi }}/thorchain",
         "last_chain_backoff": "7s",
         "proxied_whitelisted_endpoints": [
           "inbound_addresses",
@@ -40,8 +40,6 @@ data:
       "usdpools": [
         "ETH.USDT-0XDAC17F958D2EE523A2206206994597C13D831EC7",
         "ETH.USDC-0XA0B86991C6218B36C1D19D4A2E9EB0CE3606EB48",
-        "ETH.USDT-0XA3910454BF2CB59B8B3A401589A3BACC5CA42306",
-        "ETH.USDT-0X62E273709DA575835C7F6AEF4A31140CA5B1D190",
       ]
     }
 

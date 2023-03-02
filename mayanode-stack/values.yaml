@@ -31,29 +31,35 @@ thornode-daemon:
   fullnameOverride: thornode-daemon
 
 binance-daemon:
+  enabled: false
   fullnameOverride: binance-daemon
 
 bitcoin-daemon:
   fullnameOverride: bitcoin-daemon
 
 litecoin-daemon:
+  enabled: false
   fullnameOverride: litecoin-daemon
 
 bitcoin-cash-daemon:
+  enabled: false
   fullnameOverride: bitcoin-cash-daemon
 
 ethereum-daemon:
   fullnameOverride: ethereum-daemon
 
 dogecoin-daemon:
+  enabled: false
   fullnameOverride: dogecoin-daemon
 
 gaia-daemon:
-  fullnameOverride: gaia-daemon
   enabled: false
+  fullnameOverride: gaia-daemon
 
 avalanche-daemon:
+  enabled: false
   fullnameOverride: avalanche-daemon
 
 binance-smart-daemon:
+  enabled: false
   fullnameOverride: binance-smart-daemon

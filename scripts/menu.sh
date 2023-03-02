@@ -78,7 +78,7 @@ menu() {
     case "$key1" in
       "$ESCAPE_SEQ")
         read -rsn 1 -t 1 key2
-        if [[ "$key2" == "[" ]]; then
+        if [[ $key2 == "[" ]]; then
           read -rsn 1 -t 1 key3
           case "$key3" in
             "$ARROW_UP")

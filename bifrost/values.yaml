@@ -6,7 +6,7 @@ net: testnet
 
 signer:
   name: mayachain
-  password: 1passw0rd1
+  password: password
   mnemonicSecret: ""
   passwordSecret: ""
 
@@ -29,11 +29,18 @@ mayaDaemon:
   testnet: mayanode:26657
   stagenet: mayanode:27147
 
+thorApi: http://thornode-daemon:1317
 thorDaemon:
   enabled: true
-  mainnet: thornode-daemon:27147
-  testnet: thornode-daemon:26657
-  stagenet: thornode-daemon:27147
+  mainnet:
+    rpc: http://thornode-daemon:27147
+    grpc: thornode-daemon:9090
+    grpcTLS: false
+  stagenet:
+    rpc: http://thornode-daemon:27147
+    grpc: thornode-daemon:9090
+    grpcTLS: false
+  testnet: {}
 
 binanceDaemon:
   enabled: false
@@ -89,7 +96,7 @@ gaiaDaemon:
   testnet: {}
 
 avaxDaemon:
-  enabled: true
+  enabled: false
   mainnet: http://avalanche-daemon:9650/ext/bc/C/rpc
   stagenet: http://avalanche-daemon:9650/ext/bc/C/rpc
 

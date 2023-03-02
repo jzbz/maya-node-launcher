@@ -49,5 +49,5 @@ check() {
   echo
 }
 
-check mayanode-stack/chaosnet.yaml chaosnet-multichain
+# check mayanode-stack/chaosnet.yaml chaosnet-multichain
 check mayanode-stack/stagenet.yaml stagenet

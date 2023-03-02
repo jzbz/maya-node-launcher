@@ -99,16 +99,19 @@ Maya daemon
 {{- end -}}
 
 {{/*
-Thor daemon
+Thor
 */}}
-{{- define "bifrost.thorDaemon" -}}
-{{- if eq (include "bifrost.net" .) "mainnet" -}}
-    {{ .Values.thorDaemon.mainnet }}
-{{- else if eq (include "bifrost.net" .) "stagenet" -}}
-    {{ .Values.thorDaemon.stagenet }}
-{{- else -}}
-    {{ .Values.thorDaemon.testnet }}
+{{- define "bifrost.thorApi" -}}
+{{ .Values.thorApi }}
 {{- end -}}
+{{- define "bifrost.thorDaemon" -}}
+{{- index (index .Values.thorDaemon (include "bifrost.net" .)) "rpc" -}}
+{{- end -}}
+{{- define "bifrost.thorDaemonGRPC" -}}
+{{- index (index .Values.thorDaemon (include "bifrost.net" .)) "grpc" -}}
+{{- end -}}
+{{- define "bifrost.thorDaemonGRPCTLS" -}}
+{{- index (index .Values.thorDaemon (include "bifrost.net" .)) "grpcTLS" -}}
 {{- end -}}
 
 {{/*

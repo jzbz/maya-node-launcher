@@ -90,8 +90,14 @@ spec:
               value: {{ .Values.mayaApi }}
             - name: CHAIN_RPC
               value: {{ include "bifrost.mayaDaemon" . }}
+            - name: THOR_API
+              value: {{ include "bifrost.thorApi" . }}
             - name: THOR_HOST
               value: {{ include "bifrost.thorDaemon" . }}
+            - name: THOR_GRPC_HOST
+              value: {{ include "bifrost.thorDaemonGRPC" . }}
+            - name: THOR_GRPC_TLS
+              value: "{{ include "bifrost.thorDaemonGRPCTLS" . }}"
             - name: BINANCE_HOST
               value: {{ include "bifrost.binanceDaemon" . }}
             - name: BINANCE_START_BLOCK_HEIGHT
@@ -124,6 +130,14 @@ spec:
               value: {{ include "bifrost.avaxDaemon" . }}
             - name: AVAX_START_BLOCK_HEIGHT
               value: "{{ .Values.avaxStartBlockHeight }}"
+            {{- if not .Values.binanceDaemon.enabled }}
+            - name: BNB_DISABLED
+              value: "true"
+            {{- end}}
+            {{- if not .Values.bitcoinCashDaemon.enabled }}
+            - name: BCH_DISABLED
+              value: "true"
+            {{- end}}
             {{- if not .Values.litecoinDaemon.enabled }}
             - name: LTC_DISABLED
               value: "true"

@@ -2,7 +2,7 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-thorApi: mayanode:1317
+mayaApi: mayanode:1317
 mayaDaemon:
   mainnet: mayanode:27147
   testnet: mayanode:26657
@@ -27,8 +27,8 @@ logLevel: info
 
 image:
   name: registry.gitlab.com/mayachain/midgard
-  tag: "" # When tag is empty it defaults to the chart appVersion.
-  hash: 3c04d4ac8c89365db707b2adfd479a5a00634626080cad65a8227c6f67320d5c
+  tag: develop
+  hash: 9ddb021d53380963b238a8255debcc685da3fa09045b78fb765f7466272dbfc0
 
 timescaleDbImage:
   repository: timescale/timescaledb
@@ -59,10 +59,12 @@ serviceAccount:
   # If not set and create is true, a name is generated using the fullname template
   name:
 
-podSecurityContext: {}
+podSecurityContext:
+  {}
   # fsGroup: 2000
 
-securityContext: {}
+securityContext:
+  {}
   # capabilities:
   #   drop:
   #   - ALL
@@ -72,7 +74,8 @@ securityContext: {}
 
 ingress:
   enabled: false
-  annotations: {}
+  annotations:
+    {}
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   hosts:
