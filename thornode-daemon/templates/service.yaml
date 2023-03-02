@@ -11,6 +11,10 @@ spec:
       port: {{ .Values.service.port.api }}
       targetPort: api
       protocol: TCP
+    - name: grpc
+      port: {{ .Values.service.port.grpc }}
+      targetPort: grpc
+      protocol: TCP
     - name: p2p
       port: {{ include "thornode-daemon.p2p" . }}
       targetPort: p2p

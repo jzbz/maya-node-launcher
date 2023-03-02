@@ -120,6 +120,9 @@ spec:
             - name: api
               containerPort: {{ .Values.service.port.api }}
               protocol: TCP
+            - name: grpc
+              containerPort: {{ .Values.service.port.grpc }}
+              protocol: TCP
             - name: p2p
               containerPort: {{ include "thornode-daemon.p2p" . }}
               protocol: TCP

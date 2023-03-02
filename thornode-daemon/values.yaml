@@ -53,6 +53,7 @@ service:
   type: ClusterIP
   port:
     api: 1317
+    grpc: 9090
     testnet:
       p2p: 26656
       rpc: 26657
