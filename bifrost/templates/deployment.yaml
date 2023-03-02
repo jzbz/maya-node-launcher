@@ -61,17 +61,17 @@ spec:
       {{- if .Values.bitcoinDaemon.enabled }}
       - name: init-bitcoin
         image: appropriate/curl
-        command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://thorchain:pas sword@{{ include "bifrost.bitcoinDaemon" . }} > /dev/null; do echo waiting for bitcoin; sleep 2; done']
+        command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://mayachain:password@{{ include "bifrost.bitcoinDaemon" . }} > /dev/null; do echo waiting for bitcoin; sleep 2; done']
       {{- end }}
       {{- if .Values.litecoinDaemon.enabled }}
       - name: init-litecoin
         image: appropriate/curl
-        command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://thorchain:pas sword@{{ include "bifrost.litecoinDaemon" . }} > /dev/null; do echo waiting for litecoin; sleep 2; done']
+        command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://mayachain:password@{{ include "bifrost.litecoinDaemon" . }} > /dev/null; do echo waiting for litecoin; sleep 2; done']
       {{- end }}
       {{- if .Values.bitcoinCashDaemon.enabled }}
       - name: init-bitcoin-cash
         image: appropriate/curl
-        command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://thorchain:pas sword@{{ include "bifrost.bitcoinCashDaemon" . }} > /dev/null; do echo waiting for bitcoin cash; sleep 2; done']
+        command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://mayachain:password@{{ include "bifrost.bitcoinCashDaemon" . }} > /dev/null; do echo waiting for bitcoin cash; sleep 2; done']
       {{- end }}
       {{- if .Values.ethereumDaemon.enabled }}
       - name: init-ethereum
