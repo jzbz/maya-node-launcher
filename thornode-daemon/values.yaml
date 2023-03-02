@@ -31,9 +31,9 @@ debug: true
 chainID:
   testnet: thorchain-testnet-v2
   mainnet: thorchain-mainnet-v1
-  stagenet: thorchain-stagenet-v2
+  stagenet: thorchain-mainnet-v1
 
-haltHeight: 627201
+haltHeight: "4786560"
 
 replicaCount: 1
 
@@ -42,8 +42,8 @@ strategyType: Recreate
 image:
   repository: registry.gitlab.com/thorchain/thornode
   pullPolicy: IfNotPresent
-  tag: stagenet-1.105.0
-  hash: "9d74745cedd94e9dba593bd9a54dd93ed16269823807ffddeacf77b5040d1664" # Not used for mocknet/testnet
+  tag: chaosnet-multichain-1.106.0
+  hash: "b23faf3f52bf45a5523c3aa8ceb10e80682634035ab3782e1a4e78b11b7752c1" # Not used for mocknet/testnet
 
 imagePullSecrets: []
 nameOverride: ""

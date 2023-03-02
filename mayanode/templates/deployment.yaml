@@ -88,6 +88,8 @@ spec:
             {{- end }}
           - name: SEEDS
             value: {{ default .Values.seeds .Values.global.seeds }}
+          - name: CONTRACT
+            value: {{ default .Values.ethRouterContract }}
           - name: PEER_API
             value: {{ .Values.peerApi }}
           - name: BINANCE

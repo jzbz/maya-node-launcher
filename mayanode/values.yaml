@@ -17,7 +17,7 @@ signer:
 
 peer:
 peerApi:
-ethRouterContract:
+ethRouterContract: 0xe9495f24fF1E8DD8E803B6717Fb9264683CdD7bC
 
 # See docs/Thornode-Snapshot-Recovery-and-Storage-Management.md for details.
 statesync:
@@ -31,7 +31,7 @@ env: {}
 debug: false
 chainID:
   mainnet: mayachain-mainnet-v1
-  stagenet: mayachain-stagenet-v2
+  stagenet: mayachain-stagenet-v3
 
 haltHeight:
 

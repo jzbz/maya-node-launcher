@@ -22,7 +22,7 @@ env: {}
 mayaApi: mayanode:1317
 chainID:
   mainnet: mayachain-mainnet-v1
-  stagenet: mayachain-stagenet-v2
+  stagenet: mayachain-stagenet-v3
 
 mayaDaemon:
   mainnet: mayanode:27147
@@ -30,6 +30,7 @@ mayaDaemon:
   stagenet: mayanode:27147
 
 thorApi: thornode-daemon:1317
+thorStartBlockHeight: "9740001"
 thorDaemon:
   enabled: true
   mainnet:

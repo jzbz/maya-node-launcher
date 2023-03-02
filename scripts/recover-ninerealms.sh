@@ -11,10 +11,10 @@ NET="mainnet"
 get_node_info_short
 
 if ! node_exists; then
-  die "No existing MAYANode found, make sure this is the correct name"
+  die "No existing thornode-daemon found, make sure this is the correct name"
 fi
 
-PREFIX="mayanode"
+PREFIX="thornode"
 echo "=> Select recover type"
 menu pruned pruned archive
 if [ "$MENU_SELECTED" = "pruned" ]; then
@@ -31,13 +31,13 @@ echo "=> Select block height to recover"
 menu "$LATEST_HEIGHT" ${HEIGHTS[@]}
 HEIGHT=$MENU_SELECTED
 
-echo "=> Recovering height Nine Realms snapshot at height $HEIGHT in MAYANode in $boldgreen$NAME$reset"
+echo "=> Recovering height Nine Realms snapshot at height $HEIGHT in thornode-daemon in $boldgreen$NAME$reset"
 confirm
 
-# stop mayanode
-echo "stopping mayanode..."
-kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
-kubectl wait --for=delete pods -l app.kubernetes.io/name=mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
+# stop thornode-daemon
+echo "stopping thornode-daemon..."
+kubectl scale -n "$NAME" --replicas=0 deploy/thornode-daemon --timeout=5m
+kubectl wait --for=delete pods -l app.kubernetes.io/name=thornode-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
 
 # create recover pod
 echo "creating recover pod"
@@ -45,7 +45,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: Pod
 metadata:
-  name: recover-mayanode
+  name: recover-thornode-daemon
   namespace: $NAME
 spec:
   containers:
@@ -61,33 +61,33 @@ spec:
   volumes:
   - name: data
     persistentVolumeClaim:
-      claimName: mayanode
+      claimName: thornode-daemon
 EOF
 
 # reset node state
 echo "waiting for recover pod to be ready..."
-kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1
+kubectl wait --for=condition=ready pods/recover-thornode-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1
 
 # note to user on resume
 echo "${boldyellow}If the snapshot fails to sync resume by re-running the make target.$reset"
 
 # unset gcloud account to access public bucket in GKE clusters with workload identity
-kubectl exec -n "$NAME" -it recover-mayanode -- /bin/sh -c 'gcloud config set account none'
+kubectl exec -n "$NAME" -it recover-thornode-daemon -- /bin/sh -c 'gcloud config set account none'
 
 # recover nine realms snapshot
 echo "pulling nine realms snapshot..."
-kubectl exec -n "$NAME" -it recover-mayanode -- gsutil -m rsync -r -d \
+kubectl exec -n "$NAME" -it recover-thornode-daemon -- gsutil -m rsync -r -d \
   "gs://public-snapshots-ninerealms/$PREFIX/$HEIGHT/" /root/.thornode/data/
 
 echo "repeat sync pass in case of errors..."
-kubectl exec -n "$NAME" -it recover-mayanode -- gsutil rsync -r -d \
+kubectl exec -n "$NAME" -it recover-thornode-daemon -- gsutil rsync -r -d \
   "gs://public-snapshots-ninerealms/$PREFIX/$HEIGHT/" /root/.thornode/data/
 
-echo "=> ${boldgreen}Proceeding to clean up recovery pod and restart mayanode$reset"
+echo "=> ${boldgreen}Proceeding to clean up recovery pod and restart thornode-daemon$reset"
 confirm
 
 echo "cleaning up recover pod"
-kubectl -n "$NAME" delete pod/recover-mayanode
+kubectl -n "$NAME" delete pod/recover-thornode-daemon
 
-# start mayanode
-kubectl scale -n "$NAME" --replicas=1 deploy/mayanode --timeout=5m
+# start thornode-daemon
+kubectl scale -n "$NAME" --replicas=1 deploy/thornode-daemon --timeout=5m
