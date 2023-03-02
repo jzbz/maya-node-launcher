@@ -29,15 +29,15 @@ mayaDaemon:
   testnet: mayanode:26657
   stagenet: mayanode:27147
 
-thorApi: http://thornode-daemon:1317
+thorApi: thornode-daemon:1317
 thorDaemon:
   enabled: true
   mainnet:
-    rpc: http://thornode-daemon:27147
+    rpc: thornode-daemon:27147
     grpc: thornode-daemon:9090
     grpcTLS: false
   stagenet:
-    rpc: http://thornode-daemon:27147
+    rpc: thornode-daemon:27147
     grpc: thornode-daemon:9090
     grpcTLS: false
   testnet: {}
