@@ -151,4 +151,4 @@ data:
     NEW_IMAGE=$(echo $(echo $THORNODE_IMAGE | awk 'BEGIN {FS=OFS="-"} {$NF=""}1')$NET_VERSION)
     echo "updating thornode version $THORNODE_VERSION -> $NET_VERSION"
     echo "new image $NEW_IMAGE"
-    kubectl set image deployment/thornode {{ .Chart.Name }}=$NEW_IMAGE
+    kubectl set image deployment/{{ .Chart.Name }} {{ .Chart.Name }}=$NEW_IMAGE
