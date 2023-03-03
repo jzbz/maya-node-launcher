@@ -32,7 +32,7 @@ mayaDaemon:
 thorApi: thornode-daemon:1317
 # thorStartBlockHeight: ""
 thorDaemon:
-  enabled: true
+  enabled: false
   mainnet:
     rpc: http://thornode-daemon:27147
     grpc: thornode-daemon:9090
