@@ -82,7 +82,7 @@ get_node_name() {
 get_discord_channel() {
   [ "$DISCORD_CHANNEL" != "" ] && unset DISCORD_CHANNEL
   echo "=> Select MAYANode relay channel: "
-  menu mainnet mainnet devops
+  menu mainnet mainnet devops stagenet
   DISCORD_CHANNEL=$MENU_SELECTED
   echo
 }
