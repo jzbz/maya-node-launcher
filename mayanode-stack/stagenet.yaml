@@ -1,6 +1,6 @@
 global:
   tag: stagenet-1.96.1
-  hash: "9503ce7031cf5a001481cb55f3dab0348ccd4bd8866033146fdcdc6888b9ae5e"
+  hash: "b9f7a3ee007575326087c427fee9d88cde4b53b06f63a8cd09be2bad35199dab"
 
 midgard:
   image:
