@@ -54,7 +54,7 @@ data:
   relay.sh: |
     #!/bin/sh
 
-    printf "%s\n%s\n%s\n" "$SIGNER_NAME" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | thornode query thorchain discord-relay "$1" "$2" --node "tcp://localhost:$THORNODE_SERVICE_PORT_RPC"
+    printf "%s\n%s\n%s\n" "$SIGNER_NAME" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | mayanode query mayachain discord-relay "$1" "$2" --node "tcp://localhost:$MAYANODE_SERVICE_PORT_RPC"
 
   entrypoint.sh: |
     #!/bin/sh
