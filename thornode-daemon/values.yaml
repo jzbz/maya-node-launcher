@@ -9,6 +9,8 @@ autoupdate:
   enabled: true
   nodes: https://thornode.ninerealms.com/thorchain/nodes
 
+recover: true
+
 signer:
   name: thorchain
   password: password

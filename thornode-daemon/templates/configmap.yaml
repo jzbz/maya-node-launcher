@@ -152,3 +152,24 @@ data:
     echo "updating thornode version $THORNODE_VERSION -> $NET_VERSION"
     echo "new image $NEW_IMAGE"
     kubectl set image deployment/{{ .Chart.Name }} {{ .Chart.Name }}=$NEW_IMAGE
+
+
+  ninerealms.sh: |
+    #!/bin/bash
+    apt-get install jq -y
+    PREFIX="thornode/pruned"
+    HEIGHTS=$(
+      curl -s "https://storage.googleapis.com/storage/v1/b/public-snapshots-ninerealms/o?delimiter=%2F&prefix=$PREFIX/" |
+        jq -r ".prefixes | map(match(\"$PREFIX/([0-9]+)/\").captures[0].string) | map(tonumber) | sort | reverse | map(tostring) | join(\" \")"
+    )
+
+    HEIGHT=$(echo "$HEIGHTS" | awk '{print $1}')
+    echo "$HEIGHT"
+    
+    mkdir -p /root/.thornode/data/
+
+    gsutil -m rsync -r -d "gs://public-snapshots-ninerealms/$PREFIX/$HEIGHT/" /root/.thornode/data/
+    gsutil rsync -r -d "gs://public-snapshots-ninerealms/$PREFIX/$HEIGHT/" /root/.thornode/data/
+
+  
+
