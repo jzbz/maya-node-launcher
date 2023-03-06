@@ -1,6 +1,6 @@
 global:
   tag: stagenet-1.96.1
-  hash: "069e86e1f7b2b9b7106a8bef9265378d9ada2e9fcdec815367064f92dc0373dd"
+  hash: "f8964f2d09a92d1150bbbf1837668cbd8e75f1c4613d7cf68a80271bafac543d"
 
 midgard:
   image:
@@ -8,7 +8,7 @@ midgard:
     hash: "9ddb021d53380963b238a8255debcc685da3fa09045b78fb765f7466272dbfc0"
 
 thornode-daemon:
-  enabled: true
+  enabled: false
 
 binance-daemon:
   enabled: false
@@ -38,6 +38,12 @@ binance-smart-daemon:
   enabled: false
 
 bifrost:
+  thorApi: thornode-daemon.daemons.svc.cluster.local:1317
+  thorDaemon:
+    stagenet:
+      rpc: http://thornode-daemon.daemons.svc.cluster.local:27147
+      grpc: thornode-daemon.daemons.svc.cluster.local:9090
+      grpcTLS: false
   bitcoinDaemon:
     stagenet: bitcoin-daemon.daemons.svc.cluster.local:8332
   ethereumDaemon:
