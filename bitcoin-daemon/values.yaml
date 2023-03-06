@@ -9,7 +9,7 @@ net: mainnet
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "bitcoin-daemon-24.0.1"
-  hash: "e67498d34f39fca2050ef2ecefcba324f4acaf7b9ab2491748565d9a7fcfc876"
+  hash: "cf8b0e27e7b281cfd4629c5cb4c4530b1599f378e134d2e44c8fa2e87d7afea4"
 
 imagePullSecrets: []
 nameOverride: ""

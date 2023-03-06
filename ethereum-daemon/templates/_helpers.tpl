@@ -61,13 +61,6 @@ Create the name of the service account to use
 {{- end -}}
 
 {{/*
-Tag
-*/}}
-{{- define "daemon.tag" -}}
-    {{ .Values.image.eth.tag | default .Chart.AppVersion }}
-{{- end -}}
-
-{{/*
 Net
 */}}
 {{- define "ethereum-daemon.net" -}}
