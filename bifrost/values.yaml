@@ -13,7 +13,7 @@ signer:
 # use in multi nodes envs
 peer:
 
-debug: false
+debug: true
 
 # provide custom environment variables to override config defaults:
 # https://gitlab.com/mayachain/thornode/-/blob/develop/config/default.yaml
