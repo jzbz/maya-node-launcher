@@ -81,6 +81,8 @@ spec:
                 configMapKeyRef:
                   name: {{ include "mayanode.fullname" . }}-external-ip
                   key: externalIP
+            - name: CONTRACT
+              value: {{ .Values.ethRouterContract }}
             - name: VALIDATOR
               {{- if eq .Values.type "fullnode" }}
               value: "false"
