@@ -177,6 +177,8 @@ spec:
               value: "{{ .Values.statesync.snapshotInterval }}"
             - name: THOR_TENDERMINT_LOG_FORMAT
               value: "json"
+            - name: THORNODE_SERVICE_PORT_RPC
+              value: "{{ include "mayanode.rpc" . }}"
             - name: SIGNER_SEED_PHRASE
               valueFrom:
                 secretKeyRef:
