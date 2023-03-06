@@ -14,7 +14,7 @@ binance-daemon:
   enabled: false
 
 bitcoin-daemon:
-  enabled: false
+  enabled: true
 
 litecoin-daemon:
   enabled: false
@@ -23,7 +23,7 @@ bitcoin-cash-daemon:
   enabled: false
 
 ethereum-daemon:
-  enabled: false
+  enabled: true
 
 dogecoin-daemon:
   enabled: false
@@ -36,9 +36,3 @@ avalanche-daemon:
 
 binance-smart-daemon:
   enabled: false
-
-bifrost:
-  bitcoinDaemon:
-    stagenet: bitcoin-daemon.daemons.svc.cluster.local:8332
-  ethereumDaemon:
-    stagenet: http://ethereum-daemon.daemons.svc.cluster.local:8545
