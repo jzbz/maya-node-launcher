@@ -22,7 +22,7 @@ env: {}
 mayaApi: mayanode:1317
 chainID:
   mainnet: mayachain-mainnet-v1
-  stagenet: mayachain-stagenet-v3
+  stagenet: mayachain-stagenet-v1
 
 mayaDaemon:
   mainnet: mayanode:27147
