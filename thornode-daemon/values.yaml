@@ -35,7 +35,7 @@ chainID:
   mainnet: thorchain-mainnet-v1
   stagenet: thorchain-mainnet-v1
 
-haltHeight: "4786560"
+haltHeight: "7960001"
 
 replicaCount: 1
 
