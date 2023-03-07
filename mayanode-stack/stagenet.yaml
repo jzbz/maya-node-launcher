@@ -1,6 +1,8 @@
 global:
-  tag: stagenet-1.97.0
-  hash: "de2506209ca1c069bb13061d65e30b9a749632e3f6485817a9ab27342f58dff8"
+  tag: stagenet-1.98.0
+  hash: "6b25b0c1b0f1dfc097783c99280d9291bed548ab99740046d16a77fb3405dc35"
+  # tag: stagenet-1.97.0
+  # hash: "de2506209ca1c069bb13061d65e30b9a749632e3f6485817a9ab27342f58dff8"
   # tag: stagenet-1.96.2
   # hash: "7f57d9ec6bba08a21a235a6af4970bec950b89cc8fa1fc13caf97548d0c1f60b"
   #tag: stagenet-1.96.1
@@ -43,11 +45,10 @@ binance-smart-daemon:
 
 bifrost:
   #  thorApi: thornode-daemon.daemons.svc.cluster.local:1317
-  #  # thorStartBlockHeight: ""
   #  thorDaemon:
   #    enabled: true
   #    stagenet:
-  #      rpc: http://thornode-daemon.daemons.svc.cluster.local:27147
+  #      rpc: thornode-daemon.daemons.svc.cluster.local:27147
   #      grpc: thornode-daemon.daemons.svc.cluster.local:9090
   #      grpcTLS: false
 
