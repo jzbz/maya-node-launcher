@@ -1,6 +1,6 @@
 global:
   tag: mainnet-1.98.0
-  hash: "27e38f02df22309a0bb3f0b0551bf474b647f85101fee071612102f1a9e9fad0"
+  hash: "1f34eae91ca50d478530f954b31b4ff6a6a928261c226e2faff2ffab5bf5c72d"
 
 mayanode:
   haltHeight:
@@ -13,6 +13,9 @@ midgard:
     enabled: false
     remote: ""
     size: 20Gi
+
+thornode-daemon:
+  enabled: false
 
 binance-daemon:
   enabled: false
@@ -45,7 +48,7 @@ bifrost:
   thorApi: thornode-daemon.daemons.svc.cluster.local:1317
   thorDaemon:
     mainnet:
-      rpc: thornode-daemon.daemons.svc.cluster.local:27147
+      rpc: http://thornode-daemon.daemons.svc.cluster.local:27147
       grpc: thornode-daemon.daemons.svc.cluster.local:9090
       grpcTLS: false
 

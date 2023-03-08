@@ -48,7 +48,7 @@ bifrost:
   thorDaemon:
     enabled: true
     stagenet:
-      rpc: thornode-daemon.daemons.svc.cluster.local:27147
+      rpc: http://thornode-daemon.daemons.svc.cluster.local:27147
       grpc: thornode-daemon.daemons.svc.cluster.local:9090
       grpcTLS: false
 
