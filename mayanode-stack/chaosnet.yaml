@@ -1,6 +1,6 @@
 global:
-  tag: mainnet-1.96.1
-  hash: 291276a2b6a53a71c7152bc8490ab02ff5c397fbaa7db2fee6361329953980c7
+  tag: mainnet-1.98.0
+  hash: "68d1e848f3c971f46d7bba6338207935301dc6b01f4a9546e3a7d3f0d80a6bd3"
 
 mayanode:
   haltHeight:
@@ -18,7 +18,7 @@ binance-daemon:
   enabled: false
 
 bitcoin-daemon:
-  enabled: true
+  enabled: false
 
 litecoin-daemon:
   enabled: false
@@ -27,16 +27,29 @@ bitcoin-cash-daemon:
   enabled: false
 
 ethereum-daemon:
-  enabled: true
+  enabled: false
 
 dogecoin-daemon:
-  enabled: true
+  enabled: false
 
 gaia-daemon:
-  enabled: true
+  enabled: false
 
 avalanche-daemon:
   enabled: false
 
 binance-smart-daemon:
   enabled: false
+
+bifrost:
+  thorApi: thornode-daemon.daemons.svc.cluster.local:1317
+  thorDaemon:
+    mainnet:
+      rpc: thornode-daemon.daemons.svc.cluster.local:27147
+      grpc: thornode-daemon.daemons.svc.cluster.local:9090
+      grpcTLS: false
+
+  bitcoinDaemon:
+    mainnet: bitcoin-daemon.daemons.svc.cluster.local:8332
+  ethereumDaemon:
+    mainnet: http://ethereum-daemon.daemons.svc.cluster.local:8545
