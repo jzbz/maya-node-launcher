@@ -5,7 +5,7 @@ check() {
   VALUES_FILE="$1"
   EXPECTED_NETWORK="$2"
 
-  IMAGE=$(yq -r '"registry.gitlab.com/mayachain/thornode:"+.global.tag+"@sha256:"+.global.hash' "$VALUES_FILE")
+  IMAGE=$(yq -r '"registry.gitlab.com/mayachain/mayanode:"+.global.tag+"@sha256:"+.global.hash' "$VALUES_FILE")
   VERSION=$(yq -r '.global.tag|split("-")[-1]' "$VALUES_FILE")
   IMAGE_VERSION_LONG=$(docker run --rm "$IMAGE" mayanode version --long)
 
@@ -34,7 +34,7 @@ check() {
     fi
   else
     # check that the version on the repo commit matches
-    REPO_VERSION=$(curl -s "https://gitlab.com/mayachain/thornode/-/raw/$IMAGE_COMMIT/version")
+    REPO_VERSION=$(curl -s "https://gitlab.com/mayachain/mayanode/-/raw/$IMAGE_COMMIT/version")
     if [ "$IMAGE_VERSION" != "$REPO_VERSION" ]; then
       echo "Error: $IMAGE"
       echo "Image Commit: $IMAGE_COMMIT"

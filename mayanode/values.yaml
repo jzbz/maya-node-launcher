@@ -19,7 +19,7 @@ peer:
 peerApi:
 ethRouterContract: 0xe9495f24fF1E8DD8E803B6717Fb9264683CdD7bC
 
-# See docs/Thornode-Snapshot-Recovery-and-Storage-Management.md for details.
+# See docs/Matanode-Snapshot-Recovery-and-Storage-Management.md for details.
 statesync:
   auto: false
   snapshotInterval: 0
@@ -40,7 +40,7 @@ replicaCount: 1
 strategyType: Recreate
 
 image:
-  repository: registry.gitlab.com/mayachain/thornode
+  repository: registry.gitlab.com/mayachain/mayanode
   pullPolicy: IfNotPresent
   tag: testnet
   hash: "" # Not used for mocknet/testnet
