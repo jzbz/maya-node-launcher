@@ -1,6 +1,6 @@
 # Thornode Snapshot Recovery and Storage Management
 
-There are a number of ways to recover `thornode` from snapshot to sync quickly time and reclaim disk space, these options will be outlined below.
+There are a number of ways to recover `mayanode` from snapshot to sync quickly time and reclaim disk space, these options will be outlined below.
 
 ## 1. Recover Nine Realms StateSync Pruned Snapshot
 
@@ -12,7 +12,7 @@ make recover-ninerealms  # select pruned
 
 ### Managing Disk Utilization
 
-Since Thornode disk utilization will increase over time, at some point the volume will reach capacity. Just as the current practice to reset Binance and Ethereum daemons, the above recover can simply be run on an existing node to avoid manual increases in the PVC size. Active nodes should churn out before this recover, and then churn back in after - alternatively the PVC size can be manually increased until a convenient time to perform the recover and reset utilization.
+Since Mayanode disk utilization will increase over time, at some point the volume will reach capacity. Just as the current practice to reset Binance and Ethereum daemons, the above recover can simply be run on an existing node to avoid manual increases in the PVC size. Active nodes should churn out before this recover, and then churn back in after - alternatively the PVC size can be manually increased until a convenient time to perform the recover and reset utilization.
 
 ### Midgard on StateSync Fullnode
 

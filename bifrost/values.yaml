@@ -16,7 +16,7 @@ peer:
 debug: false
 
 # provide custom environment variables to override config defaults:
-# https://gitlab.com/mayachain/thornode/-/blob/develop/config/default.yaml
+# https://gitlab.com/mayachain/mayanode/-/blob/develop/config/default.yaml
 env: {}
 
 mayaApi: mayanode:1317
@@ -106,7 +106,7 @@ replicaCount: 1
 strategyType: Recreate
 
 image:
-  repository: registry.gitlab.com/mayachain/thornode
+  repository: registry.gitlab.com/mayachain/mayanode
   pullPolicy: IfNotPresent
   tag: testnet
   hash: "" # Not used for mocknet/testnet

@@ -1,4 +1,4 @@
-# Default values for thornode.
+# Default values for mayanode.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
@@ -7,7 +7,7 @@ type: validator
 
 autoupdate:
   enabled: false
-  nodes: https://mayanode.mayachain.info/thorchain/nodes
+  nodes: https://mayanode.mayachain.info/mayachain/nodes
 
 signer:
   name: mayachain
@@ -25,7 +25,7 @@ statesync:
   snapshotInterval: 0
 
 # provide custom environment variables to override config defaults:
-# https://gitlab.com/mayachain/thornode/-/blob/develop/config/default.yaml
+# https://gitlab.com/mayachain/mayanode/-/blob/develop/config/default.yaml
 env: {}
 
 debug: false

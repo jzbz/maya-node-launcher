@@ -63,8 +63,8 @@ avalanche-daemon:
 3. Install each of the validator nodes in their own namespaces
 
 ```yaml
-NAME=thornode-1 TYPE=validator NET=mainnet make install
-NAME=thornode-2 TYPE=validator NET=mainnet make install
+NAME=mayanode-1 TYPE=validator NET=mainnet make install
+NAME=mayanode-2 TYPE=validator NET=mainnet make install
 ```
 
 4. On each release, install both the daemons and the validators separately from the appropriate branch
@@ -74,6 +74,6 @@ NAME=thornode-2 TYPE=validator NET=mainnet make install
 NAME=daemons TYPE=daemons NET=mainnet make install
 
 # from your branch after merging master
-NAME=thornode-1 TYPE=validator NET=mainnet make update
-NAME=thornode-2 TYPE=validator NET=mainnet make update
+NAME=mayanode-1 TYPE=validator NET=mainnet make update
+NAME=mayanode-2 TYPE=validator NET=mainnet make update
 ```

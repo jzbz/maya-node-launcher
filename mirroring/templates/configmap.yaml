@@ -5,7 +5,7 @@ metadata:
   name: mirror-app
 data:
   repos: |
-    https://gitlab.com/mayachain/thornode
+    https://gitlab.com/mayachain/mayanode
     https://gitlab.com/mayachain/devops/node-launcher
     https://gitlab.com/mayachain/devops/cluster-launcher
     https://gitlab.com/mayachain/ethereum/eth-router

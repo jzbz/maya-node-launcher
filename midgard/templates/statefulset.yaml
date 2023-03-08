@@ -57,8 +57,8 @@ spec:
             mountPath: /entrypoint.sh
             subPath: entrypoint.sh
           - name: config
-            mountPath: /resources/hashes/thorchain
-            subPath: thorchain-blockstore-hashes
+            mountPath: /resources/hashes/mayachain
+            subPath: mayachain-blockstore-hashes
           {{- if .Values.blockstore.enabled }}
           - name: blockstore
             mountPath: /blockstore

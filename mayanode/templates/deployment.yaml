@@ -45,7 +45,7 @@ spec:
       - name: halt-height
         image: {{ include "mayanode.image" . }}
         imagePullPolicy: {{ .Values.image.pullPolicy }}
-        command: ['sh', '-c', '[ ! -e /root/.thornode/data/priv_validator_state.json ] || [ $(cat /root/.thornode/data/priv_validator_state.json | jq -r .height) -lt {{ .Values.haltHeight }} ] || sleep infinity']
+        command: ['sh', '-c', '[ ! -e /root/.mayanode/data/priv_validator_state.json ] || [ $(cat /root/.mayanode/data/priv_validator_state.json | jq -r .height) -lt {{ .Values.haltHeight }} ] || sleep infinity']
         volumeMounts:
           - name: data
             mountPath: /root/
@@ -118,13 +118,13 @@ spec:
               {{- end }}
             - name: CHAIN_ID
               value: {{ include "mayanode.chainID" . }}
-            - name: THOR_AUTO_STATE_SYNC_ENABLED
+            - name: MAYA_AUTO_STATE_SYNC_ENABLED
               value: "{{ .Values.statesync.auto }}"
-            - name: THOR_COSMOS_STATE_SYNC_SNAPSHOT_INTERVAL
+            - name: MAYA_COSMOS_STATE_SYNC_SNAPSHOT_INTERVAL
               value: "{{ .Values.statesync.snapshotInterval }}"
-            - name: THOR_TENDERMINT_LOG_FORMAT
+            - name: MAYA_TENDERMINT_LOG_FORMAT
               value: "json"
-            - name: THORNODE_SERVICE_PORT_RPC
+            - name: MAYANODE_SERVICE_PORT_RPC
               value: "{{ include "mayanode.rpc" . }}"
             - name: SIGNER_SEED_PHRASE
               valueFrom:

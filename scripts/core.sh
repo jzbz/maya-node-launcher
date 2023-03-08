@@ -221,7 +221,7 @@ make_backup() {
             \"name\": \"$service\",
             \"image\": \"busybox:1.33\",
             \"volumeMounts\": [
-              {\"mountPath\": \"/root/.thornode\", \"name\": \"data\", \"subPath\": \"mayanode\"},
+              {\"mountPath\": \"/root/.mayanode\", \"name\": \"data\", \"subPath\": \"mayanode\"},
               {\"mountPath\": \"/var/data/bifrost\", \"name\": \"data\", \"subPath\": \"data\"}
             ]
           }
@@ -270,11 +270,11 @@ make_backup() {
   day=$(date +%Y-%m-%d)
   mkdir -p "backups/$NAME/$service/$day"
   if [ "$service" = "bifrost" ]; then
-    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz \"$service-$seconds.tar.gz\" localstate-*.json"
+    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz \"$service-$seconds.tar.gz\" localstate-*.json"
   else
-    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz \"$service-$seconds.tar.gz\" config/"
+    kubectl exec -it -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz \"$service-$seconds.tar.gz\" config/"
   fi
-  kubectl exec -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.thornode && tar cfz - \"$service-$seconds.tar.gz\"" | tar xfz - -C "$PWD/backups/$NAME/$service/$day"
+  kubectl exec -n "$NAME" "$pod" -c "$service" -- sh -c "cd /root/.mayanode && tar cfz - \"$service-$seconds.tar.gz\"" | tar xfz - -C "$PWD/backups/$NAME/$service/$day"
 
   if (kubectl get pod -n "$NAME" -l "app.kubernetes.io/name=$service" 2>&1 | grep "No resources found") >/dev/null 2>&1; then
     kubectl delete pod --now=true -n "$NAME" "backup-$service"
@@ -286,7 +286,7 @@ make_backup() {
 get_mayanode_image() {
   [ -z "$EXTRA_ARGS" ] && die "Cannot determine mayanode image"
   # shellcheck disable=SC2086
-  helm template ./mayanode-stack $EXTRA_ARGS 2>&1 | grep 'image:.*mayachain/thornode' | head -n1 | awk '{print $2}'
+  helm template ./mayanode-stack $EXTRA_ARGS 2>&1 | grep 'image:.*mayachain/mayanode' | head -n1 | awk '{print $2}'
 }
 
 create_mnemonic() {
@@ -356,7 +356,7 @@ display_status() {
 
         # all reminder votes the node is missing
         local missing_votes
-        missing_votes=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/thorchain/mimir/nodes_all |
+        missing_votes=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/mayachain/mimir/nodes_all |
           jq -r "[$VOTE_REMINDERS] - [.mimirs[] | select(.signer==\"$NODE_ADDRESS\") | .key] | .[]")
 
         if [ -n "$missing_votes" ]; then

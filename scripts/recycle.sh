@@ -48,12 +48,12 @@ SPEC=$(
         "command": [
           "rm",
           "-rf",
-          "/root/.thornode/MAYAChain-ED25519",
-          "/root/.thornode/data/priv_validator_state.json",
-          "/root/.thornode/keyring-file/",
-          "/root/.thornode/config/node_key.json",
-          "/root/.thornode/config/priv_validator_key.json",
-          "/root/.thornode/config/genesis.json"
+          "/root/.mayanode/MAYAChain-ED25519",
+          "/root/.mayanode/data/priv_validator_state.json",
+          "/root/.mayanode/keyring-file/",
+          "/root/.mayanode/config/node_key.json",
+          "/root/.mayanode/config/priv_validator_key.json",
+          "/root/.mayanode/config/genesis.json"
         ],
         "name": "reset-mayanode-keys",
         "stdin": true,
