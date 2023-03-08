@@ -88,6 +88,9 @@ Image
 {{/*
 Maya daemon
 */}}
+{{- define "bifrost.mayaApi" -}}
+{{ .Values.mayaApi }}
+{{- end -}}
 {{- define "bifrost.mayaDaemon" -}}
 {{- if eq (include "bifrost.net" .) "mainnet" -}}
     {{ .Values.mayaDaemon.mainnet }}

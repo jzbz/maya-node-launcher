@@ -39,7 +39,7 @@ spec:
         - name: {{ .Chart.Name }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ .Values.image.name }}:{{ include ".Values.image.tag" . }}@sha256:{{ .Values.image.hash }}
+          image: {{ .Values.image.name }}:{{ .Values.image.tag  }}@sha256:{{ .Values.image.hash }}
           imagePullPolicy: IfNotPresent
           command: ['/entrypoint.sh']
           {{- if .Values.blockstore.enabled }}

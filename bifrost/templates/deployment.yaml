@@ -115,15 +115,15 @@ spec:
               value: {{ .Values.mayaApi }}
             - name: CHAIN_RPC
               value: {{ include "bifrost.mayaDaemon" . }}
-            - name: MAYA_API
-              value: {{ include "bifrost.mayaApi" . }}
-            - name: MAYA_HOST
-              value: {{ include "bifrost.mayaDaemon" . }}
-            - name: MAYA_GRPC_HOST
-              value: {{ include "bifrost.mayaDaemonGRPC" . }}
-            - name: MAYA_GRPC_TLS
-              value: "{{ include "bifrost.mayaDaemonGRPCTLS" . }}"
-            - name: MAYA_START_BLOCK_HEIGHT
+            - name: THOR_API
+              value: {{ include "bifrost.thorApi" . }}
+            - name: THOR_HOST
+              value: {{ include "bifrost.thorDaemon" . }}
+            - name: THOR_GRPC_HOST
+              value: {{ include "bifrost.thorDaemonGRPC" . }}
+            - name: THOR_GRPC_TLS
+              value: "{{ include "bifrost.thorDaemonGRPCTLS" . }}"
+            - name: THOR_START_BLOCK_HEIGHT
               value: "{{ .Values.mayaStartBlockHeight }}"
             - name: BINANCE_HOST
               value: {{ include "bifrost.binanceDaemon" . }}
