@@ -14,9 +14,9 @@ data:
   config.json: |
     {
       "listen_port": {{ .Values.service.port }},
-      "mayachain": {
+      "thorchain": {
         "tendermint_url": "http://{{ include "midgard.mayaDaemon" . }}/websocket",
-        "mayanode_url": "http://{{ .Values.mayaApi }}/mayachain",
+        "thornode_url": "http://{{ .Values.mayaApi }}/mayachain",
         "last_chain_backoff": "7s",
         "proxied_whitelisted_endpoints": [
           "inbound_addresses",
