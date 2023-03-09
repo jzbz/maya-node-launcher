@@ -6,7 +6,7 @@ Charts to deploy MAYANode stack and tools.
 It is recommended to use the Makefile commands available in this repo
 to start the charts with predefined configuration for most environments.
 
-Once you have your MAYANode up and running, please follow instructions [here](https://gitlab.com/mayachain/thornode) for the next steps.
+Once you have your MAYANode up and running, please follow instructions [here](https://gitlab.com/mayachain/mayanode) for the next steps.
 
 ## Requirements
 

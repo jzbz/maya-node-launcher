@@ -28,7 +28,7 @@ SPEC="
         \"command\": [
           \"sh\",
           \"-c\",
-          \"thornode unsafe-reset-all\"
+          \"mayanode unsafe-reset-all\"
         ],
         \"name\": \"debug-mayanode\",
         \"stdin\": true,

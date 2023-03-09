@@ -94,7 +94,7 @@ spec:
             - mountPath: /var/data/bifrost
               name: data
               subPath: data
-            - mountPath: /root/.thornode
+            - mountPath: /root/.mayanode
               name: data
               subPath: mayanode
             - mountPath: /etc/bifrost
@@ -124,7 +124,7 @@ spec:
             - name: THOR_GRPC_TLS
               value: "{{ include "bifrost.thorDaemonGRPCTLS" . }}"
             - name: THOR_START_BLOCK_HEIGHT
-              value: "{{ .Values.thorStartBlockHeight }}"
+              value: "{{ .Values.mayaStartBlockHeight }}"
             - name: BINANCE_HOST
               value: {{ include "bifrost.binanceDaemon" . }}
             - name: BINANCE_START_BLOCK_HEIGHT

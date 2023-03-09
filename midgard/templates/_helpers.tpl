@@ -37,7 +37,7 @@ Common labels
 {{- define "midgard.labels" -}}
 helm.sh/chart: {{ include "midgard.chart" . }}
 {{ include "midgard.selectorLabels" . }}
-app.kubernetes.io/version: {{ include "daemon.tag" . | quote }}
+app.kubernetes.io/version: {{ .Values.image.tag | default .Chart.AppVersion }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
 
@@ -58,13 +58,6 @@ Create the name of the service account to use
 {{- else -}}
     {{ default "default" .Values.serviceAccount.name }}
 {{- end -}}
-{{- end -}}
-
-{{/*
-Tag
-*/}}
-{{- define "daemon.tag" -}}
-{{ .Values.image.tag | default .Chart.AppVersion }}
 {{- end -}}
 
 {{/*

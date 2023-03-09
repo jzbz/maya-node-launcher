@@ -35,7 +35,7 @@ lint:
   script:
     - ./scripts/lint.sh
 
-check-thornode-images:
+check-mayanode-images:
   image: docker:20.10.12
   stage: validate
   services:
@@ -44,7 +44,7 @@ check-thornode-images:
     - apk add py3-pip jq curl
     - pip3 install yq
   script:
-    - ./scripts/check-thornode-images.sh
+    - ./scripts/check-mayanode-images.sh
 
 build:
   image: docker:20.10.12

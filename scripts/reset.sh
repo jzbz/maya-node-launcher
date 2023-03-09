@@ -4,7 +4,7 @@ source ./scripts/core.sh
 
 get_node_info_short
 echo "=> Select a MAYANode service to reset"
-menu midgard midgard binance-daemon mayanode gaia-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon
+menu midgard midgard binance-daemon mayanode thornode-daemon gaia-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon
 SERVICE=$MENU_SELECTED
 
 if node_exists; then
@@ -31,8 +31,15 @@ case $SERVICE in
   mayanode)
     kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
     kubectl wait --for=delete pods -l app.kubernetes.io/name=mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
-    kubectl run -n "$NAME" -it recover-thord --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "cd /root/.thornode/data && rm -rf bak && mkdir -p bak && mv application.db blockstore.db cs.wal evidence.db state.db tx_index.db bak/"], "name": "recover-thord", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "mayanode"}}]}}'
+    kubectl run -n "$NAME" -it recover-mayad --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "cd /root/.mayanode/data && rm -rf bak && mkdir -p bak && mv application.db blockstore.db cs.wal evidence.db state.db tx_index.db bak/"], "name": "recover-mayad", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "mayanode"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/mayanode --timeout=5m
+    ;;
+
+  thornode-daemon)
+    kubectl scale -n "$NAME" --replicas=0 deploy/thornode-daemon --timeout=5m
+    kubectl wait --for=delete pods -l app.kubernetes.io/name=thornode-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
+    kubectl run -n "$NAME" -it recover-thord --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "cd /root/.thornode/data && rm -rf bak && mkdir -p bak && mv application.db blockstore.db cs.wal evidence.db state.db tx_index.db bak/"], "name": "recover-thord", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "thornode-daemon"}}]}}'
+    kubectl scale -n "$NAME" --replicas=1 deploy/thornode-daemon --timeout=5m
     ;;
 
   binance-daemon)

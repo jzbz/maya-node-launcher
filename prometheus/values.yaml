@@ -1403,7 +1403,7 @@ grafana:
                   "lineColor": "#ef843c",
                   "show": false
                 },
-                "tableColumn": "tendermint_mempool_recheck_times{chain_id=\"thorchain\", endpoint=\"prometheus\", instance=\"10.0.2.67:26660\", job=\"mayanode\", namespace=\"genesis\", pod=\"mayanode-55f544d977-wchd8\", service=\"mayanode\"}",
+                "tableColumn": "tendermint_mempool_recheck_times{chain_id=\"mayachain\", endpoint=\"prometheus\", instance=\"10.0.2.67:26660\", job=\"mayanode\", namespace=\"genesis\", pod=\"mayanode-55f544d977-wchd8\", service=\"mayanode\"}",
                 "targets": [
                   {
                     "expr": "tendermint_mempool_recheck_times{chain_id=\"$chain_id\", instance=~\"$instance\"}",
@@ -1665,8 +1665,8 @@ grafana:
                   "allValue": null,
                   "current": {
                     "selected": false,
-                    "text": "thorchain",
-                    "value": "thorchain"
+                    "text": "mayachain",
+                    "value": "mayachain"
                   },
                   "datasource": "$DS",
                   "definition": "label_values(tendermint_consensus_height, chain_id)",
@@ -2557,7 +2557,7 @@ grafana:
                   "lineColor": "#ef843c",
                   "show": false
                 },
-                "tableColumn": "tendermint_mempool_failed_txs{chain_id=\"thorchain\", endpoint=\"prometheus\", instance=\"10.0.61.212:26660\", job=\"mayanode\", namespace=\"mayanode\", pod=\"mayanode-7f87778897-8kvtz\", service=\"mayanode\"}",
+                "tableColumn": "tendermint_mempool_failed_txs{chain_id=\"mayachain\", endpoint=\"prometheus\", instance=\"10.0.61.212:26660\", job=\"mayanode\", namespace=\"mayanode\", pod=\"mayanode-7f87778897-8kvtz\", service=\"mayanode\"}",
                 "targets": [
                   {
                     "expr": "tendermint_mempool_failed_txs{chain_id=\"$chain_id\", instance=~\"$instance\"}",
@@ -3224,7 +3224,7 @@ grafana:
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "round(sum(increase(thornode_point_slash{address=~\".*$address.*\"}[$__range]))-sum(increase(thornode_point_slash_refund{address=~\".*$address.*\"}[$__range])),1)>0",
+                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range]))-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range])),1)>0",
                     "format": "table",
                     "hide": false,
                     "instant": true,
@@ -3308,7 +3308,7 @@ grafana:
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "round(sum(increase(thornode_point_slash{address=~\".*$address.*\"}[$__range])) by (chain)-sum(increase(thornode_point_slash_refund{address=~\".*$address.*\"}[$__range])) by (chain),1)>0",
+                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range])) by (chain)-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range])) by (chain),1)>0",
                     "format": "table",
                     "hide": false,
                     "instant": true,
@@ -3392,7 +3392,7 @@ grafana:
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "round(sum(increase(thornode_point_slash{address=~\".*$address.*\"}[$__range])) by (reason)-sum(increase(thornode_point_slash_refund{address=~\".*$address.*\"}[$__range])) by (reason),1)>0",
+                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range])) by (reason)-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range])) by (reason),1)>0",
                     "format": "table",
                     "hide": false,
                     "instant": true,
@@ -3506,7 +3506,7 @@ grafana:
                       "uid": "7CGZFBmVk"
                     },
                     "editorMode": "code",
-                    "expr": "round(sum(increase(thornode_point_slash{address=~\".*$address.*\"}[$__interval])) by (chain) - sum(increase(thornode_point_slash_refund{address=~\".*$address.*\"}[$__interval])) by (chain), 1) > 1",
+                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__interval])) by (chain) - sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__interval])) by (chain), 1) > 1",
                     "interval": "",
                     "legendFormat": "{{chain}}",
                     "range": true,
@@ -3518,8 +3518,8 @@ grafana:
                   {
                     "id": "renameByRegex",
                     "options": {
-                      "regex": "thor.{35}(.*)",
-                      "renamePattern": "thor...$1"
+                      "regex": "maya.{35}(.*)",
+                      "renamePattern": "maya...$1"
                     }
                   }
                 ],
@@ -3612,7 +3612,7 @@ grafana:
                       "uid": "7CGZFBmVk"
                     },
                     "editorMode": "code",
-                    "expr": "round(sum(increase(thornode_point_slash{address=~\".*$address.*\"}[$__interval])) by (reason) - sum(increase(thornode_point_slash_refund{address=~\".*$address.*\"}[$__interval])) by (reason), 1) > 1",
+                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__interval])) by (reason) - sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__interval])) by (reason), 1) > 1",
                     "interval": "",
                     "legendFormat": "{{reason}}",
                     "range": true,
@@ -3624,8 +3624,8 @@ grafana:
                   {
                     "id": "renameByRegex",
                     "options": {
-                      "regex": "thor.{35}(.*)",
-                      "renamePattern": "thor...$1"
+                      "regex": "maya.{35}(.*)",
+                      "renamePattern": "maya...$1"
                     }
                   }
                 ],

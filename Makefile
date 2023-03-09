@@ -73,7 +73,7 @@ reset: ## Reset and resync a service from scratch on your MAYANode. This comman
 	@./scripts/reset.sh
 
 hard-reset-mayanode: ## Hard reset and resync mayanode service from scratch on your MAYANode, leaving no bak/* files.
-	@./scripts/hard-reset-thornode.sh
+	@./scripts/hard-reset-mayanode.sh
 
 backup: ## Backup specific files from either mayanode of bifrost service of a MAYANode.
 	@./scripts/backup.sh
@@ -100,10 +100,10 @@ export-state: ## Export chain state
 	@./scripts/export-state.sh
 
 hard-fork: ## Hard fork chain
-	@HARDFORK_BLOCK_HEIGHT=4786559 NEW_GENESIS_TIME='2022-03-22T01:38:16.219785087Z' CHAIN_ID='thorchain-mainnet-v1' IMAGE='registry.gitlab.com/mayachain/thornode:chaosnet-multichain-0.81.4' ./scripts/hard-fork.sh
+	@HARDFORK_BLOCK_HEIGHT=4786559 NEW_GENESIS_TIME='2022-03-22T01:38:16.219785087Z' CHAIN_ID='mayachain-mainnet-v1' IMAGE='registry.gitlab.com/mayachain/mayanode:chaosnet-multichain-0.81.4' ./scripts/hard-fork.sh
 
 hard-fork-testnet: ## hard fork testnet
-	@HARDFORK_BLOCK_HEIGHT=1821177 NEW_GENESIS_TIME='2022-03-14T19:32:38.219785087Z' CHAIN_ID='thorchain-testnet-v2' IMAGE='registry.gitlab.com/mayachain/thornode:testnet-0.81.2' ./scripts/hard-fork.sh
+	@HARDFORK_BLOCK_HEIGHT=1821177 NEW_GENESIS_TIME='2022-03-14T19:32:38.219785087Z' CHAIN_ID='mayachain-testnet-v2' IMAGE='registry.gitlab.com/mayachain/mayanode:testnet-0.81.2' ./scripts/hard-fork.sh
 
 shell: ## Open a shell for a selected MAYANode service
 	@./scripts/shell.sh

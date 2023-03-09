@@ -26,12 +26,12 @@ case "$DAEMON" in
 esac
 
 # get the node vault address
-NODES=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/thorchain/nodes)
+NODES=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/mayachain/nodes)
 PUB_KEY=$(echo "$NODES" | jq -r ".[] | select(.node_address == \"$NODE_ADDRESS\") | .pub_key_set.secp256k1")
 echo "=> Pub key: $PUB_KEY"
 
 # get the yggdrasil address
-VAULTS=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/thorchain/vaults/yggdrasil)
+VAULTS=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/mayachain/vaults/yggdrasil)
 YGG_ADDR=$(echo "$VAULTS" | jq -r ".[] | select(.pub_key == \"$PUB_KEY\") | .addresses[] | select(.chain == \"$CHAIN\") | .address")
 YGG_BALANCE=$(echo "$VAULTS" | jq -r ".[] | select(.pub_key == \"$PUB_KEY\") | .coins[] | select(.asset == \"$CHAIN.$CHAIN\") | .amount")
 

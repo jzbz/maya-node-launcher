@@ -2,7 +2,7 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-net: stagenet
+net: mainnet
 type: fullnode
 
 autoupdate:
@@ -35,7 +35,7 @@ chainID:
   mainnet: thorchain-mainnet-v1
   stagenet: thorchain-mainnet-v1
 
-haltHeight: "4786560"
+haltHeight: "7960001"
 
 replicaCount: 1
 
@@ -87,10 +87,12 @@ serviceAccount:
 
 priorityClassName: ""
 
-podSecurityContext: {}
+podSecurityContext:
+  {}
   # fsGroup: 2000
 
-securityContext: {}
+securityContext:
+  {}
   # capabilities:
   #   drop:
   #   - ALL
