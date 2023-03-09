@@ -8,13 +8,13 @@ midgard:
     hash: ff484c7f1eec4d250c1bfbc7c98bcfd28bae9d75a7fbbd0f97323bb9cb2d939a
 
 thornode-daemon:
-  enabled: false
+  enabled: true
 
 binance-daemon:
   enabled: false
 
 bitcoin-daemon:
-  enabled: false
+  enabled: true
 
 litecoin-daemon:
   enabled: false
@@ -23,7 +23,7 @@ bitcoin-cash-daemon:
   enabled: false
 
 ethereum-daemon:
-  enabled: false
+  enabled: true
 
 dogecoin-daemon:
   enabled: false
@@ -36,17 +36,3 @@ avalanche-daemon:
 
 binance-smart-daemon:
   enabled: false
-
-bifrost:
-  thorApi: thornode-daemon.daemons.svc.cluster.local:1317
-  thorDaemon:
-    enabled: true
-    stagenet:
-      rpc: http://thornode-daemon.daemons.svc.cluster.local:27147
-      grpc: thornode-daemon.daemons.svc.cluster.local:9090
-      grpcTLS: false
-
-  bitcoinDaemon:
-    stagenet: bitcoin-daemon.daemons.svc.cluster.local:8332
-  ethereumDaemon:
-    stagenet: http://ethereum-daemon.daemons.svc.cluster.local:8545

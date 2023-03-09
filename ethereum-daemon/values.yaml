@@ -16,7 +16,7 @@ image:
     tag: v3.2.0
     hash: 4e2163644bb805dcaf4e67815f9700c421d789c0bb6bea222d87bed1ea85dd08
   scripts:
-    repository: registry.gitlab.com/mayachain/mayanode
+    repository: registry.gitlab.com/mayachain/thornode
     pullPolicy: IfNotPresent
     tag: mocknet
 
