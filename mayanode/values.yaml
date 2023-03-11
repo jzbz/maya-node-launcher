@@ -17,7 +17,6 @@ signer:
 
 peer:
 peerApi:
-ethRouterContract: 0xefcb6efd89013d1a825c4bfc5a781266bcc78021
 
 # See docs/Matanode-Snapshot-Recovery-and-Storage-Management.md for details.
 statesync:
