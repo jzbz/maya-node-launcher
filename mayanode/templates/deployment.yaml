@@ -33,9 +33,9 @@ spec:
       - name: init-external-ip
         image: alpine/k8s:{{ .Values.global.images.alpineK8s.tag }}@sha256:{{ .Values.global.images.alpineK8s.hash }}
         {{- if .Values.global.gateway.enabled }}
-        command: ['/scripts/external-ip.sh', 'true', '{{ .Values.global.gateway.name }}', '{{ include "mayanode.fullname" . }}-external-ip']
+        command: ['/scripts/external-ip.sh', 'false', '{{ .Values.global.gateway.name }}', '{{ include "mayanode.fullname" . }}-external-ip']
         {{- else }}
-        command: ['/scripts/external-ip.sh', 'true', '{{ include "mayanode.fullname" . }}', '{{ include "mayanode.fullname" . }}-external-ip']
+        command: ['/scripts/external-ip.sh', 'false', '{{ include "mayanode.fullname" . }}', '{{ include "mayanode.fullname" . }}-external-ip']
         {{- end }}
         volumeMounts:
         - name: scripts
