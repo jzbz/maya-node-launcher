@@ -133,6 +133,10 @@ spec:
             - --accept-terms-of-use
             - --jwt-secret=/data/jwt.hex
             - --grpc-gateway-host=0.0.0.0  # used by node status
+        {{- if .Values.checkpoint_url }}
+            - --checkpoint-sync-url={{ .Values.checkpoint_url }}
+            - --genesis-beacon-api-url={{ .Values.checkpoint_url }}
+        {{- end }}
         {{- if eq (include "ethereum-daemon.net" .) "testnet" }}
             - --ropsten
             - --genesis-state=/data/beacon/genesis.ssz

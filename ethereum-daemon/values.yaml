@@ -23,6 +23,7 @@ image:
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
+checkpoint_url: http://18.190.13.171:3500
 
 serviceAccount:
   # Specifies whether a service account should be created
