@@ -40,7 +40,7 @@ strategyType: Recreate
 
 image:
   repository: registry.gitlab.com/mayachain/mayanode
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   tag: testnet
   hash: "" # Not used for mocknet/testnet
 
