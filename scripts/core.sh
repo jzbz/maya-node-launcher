@@ -351,20 +351,20 @@ display_status() {
       echo -e "\n=> Detected ${red}active$reset validator MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
 
       # prompt for missing mimir votes if mainnet
-      if [ "$NET" = "mainnet" ]; then
-        echo "=> Checking for missing mimir votes..."
+      # if [ "$NET" = "mainnet" ]; then
+      #   echo "=> Checking for missing mimir votes..."
 
-        # all reminder votes the node is missing
-        local missing_votes
-        missing_votes=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/mayachain/mimir/nodes_all |
-          jq -r "[$VOTE_REMINDERS] - [.mimirs[] | select(.signer==\"$NODE_ADDRESS\") | .key] | .[]")
+      #   # all reminder votes the node is missing
+      #   local missing_votes
+      #   missing_votes=$(kubectl exec -it -n "$NAME" deploy/mayanode -c mayanode -- curl -s http://localhost:1317/mayachain/mimir/nodes_all |
+      #     jq -r "[$VOTE_REMINDERS] - [.mimirs[] | select(.signer==\"$NODE_ADDRESS\") | .key] | .[]")
 
-        if [ -n "$missing_votes" ]; then
-          echo
-          echo "$red=> Please vote for the following unvoted mimir values:$reset"
-          echo "$missing_votes"
-        fi
-      fi
+      #   if [ -n "$missing_votes" ]; then
+      #     echo
+      #     echo "$red=> Please vote for the following unvoted mimir values:$reset"
+      #     echo "$missing_votes"
+      #   fi
+      # fi
 
       # prompt for bifrost keyshare backup
       if [ "$TC_BACKUP" = "true" ]; then
