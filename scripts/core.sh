@@ -367,9 +367,9 @@ display_status() {
       # fi
 
       # prompt for bifrost keyshare backup
-      if [ "$TC_BACKUP" = "true" ]; then
-        make_backup bifrost
-      fi
+      # if [ "$TC_BACKUP" = "true" ]; then
+      #   make_backup bifrost
+      # fi
     fi
 
   else
