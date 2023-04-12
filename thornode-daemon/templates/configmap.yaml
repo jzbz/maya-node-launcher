@@ -132,7 +132,7 @@ data:
     fi
 
     # retrieve thornode version
-    THORNODE_IMAGE=$(kubectl get deploy thornode -o jsonpath="{.spec.template.spec.containers[0].image}")
+    THORNODE_IMAGE=$(kubectl get deploy thornode-daemon -o jsonpath="{.spec.template.spec.containers[0].image}")
 
     # sanity checks
     if [ -z "$THORNODE_IMAGE" ]; then
