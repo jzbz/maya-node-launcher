@@ -30,7 +30,7 @@ secret_detection:
 ########################################################################################
 
 lint:
-  image: registry.gitlab.com/mayachain/devops/node-launcher@sha256:2b2d9db334392528e56bfbd83395ee5e8ca4a5017acab155c257364c07faa576
+  image: registry.gitlab.com/mayachain/devops/node-launcher@sha256:26085efba26aaf1128abeef7e11f4f7279eaaf4f7a4287eb137612cb36ca9c23
   stage: validate
   script:
     - ./scripts/lint.sh
