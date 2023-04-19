@@ -124,7 +124,7 @@ spec:
             - name: THOR_GRPC_TLS
               value: "{{ include "bifrost.thorDaemonGRPCTLS" . }}"
             - name: THOR_START_BLOCK_HEIGHT
-              value: "{{ .Values.mayaStartBlockHeight }}"
+              value: "{{ .Values.thorStartBlockHeight }}"
             - name: BINANCE_HOST
               value: {{ include "bifrost.binanceDaemon" . }}
             - name: BINANCE_START_BLOCK_HEIGHT

@@ -30,7 +30,7 @@ mayaDaemon:
   stagenet: mayanode:27147
 
 thorApi: thornode-daemon:1317
-# thorStartBlockHeight: ""
++thorStartBlockHeight: "10458050"
 thorDaemon:
   enabled: false
   mainnet:
