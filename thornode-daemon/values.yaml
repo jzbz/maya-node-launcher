@@ -44,8 +44,8 @@ strategyType: Recreate
 image:
   repository: registry.gitlab.com/thorchain/thornode
   pullPolicy: IfNotPresent
-  tag: chaosnet-multichain-1.108.1
-  hash: 60519c765e32dd2b40776e6d9ad89b25f11ac12cbb2d46ef5b911ad981a9ee15
+  tag: chaosnet-multichain-1.108.3
+  hash: 74347895374d9e96237d5c7bac41479f17fee03bf603e7b473092a7140281637
 
 imagePullSecrets: []
 nameOverride: ""
