@@ -42,11 +42,11 @@ replicaCount: 1
 strategyType: Recreate
 
 image:
-  repository: registry.gitlab.com/thorchain/thornode
+  repository: registry.gitlab.com/mayachain/devops/node-launcher
   pullPolicy: IfNotPresent
-  tag: chaosnet-multichain-1.108.3
-  hash: 74347895374d9e96237d5c7bac41479f17fee03bf603e7b473092a7140281637
-
+  tag: chaosnet-multichain-1.109.0
+  hash: ecffdaa38ab285ac14b47990bb8de07a1b1cef0b764dff55709f065bb8fc09bf
+ 
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
