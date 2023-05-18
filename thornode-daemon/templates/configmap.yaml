@@ -163,7 +163,7 @@ data:
         jq -r ".prefixes | map(match(\"$PREFIX/([0-9]+)/\").captures[0].string) | map(tonumber) | sort | reverse | map(tostring) | join(\" \")"
     )
 
-    HEIGHT=$(echo "$HEIGHTS" | awk '{print $1}')
+    HEIGHT=$(echo "$HEIGHTS" | awk '{print $3}')
     echo "$HEIGHT"
     
     mkdir -p /root/.thornode/data/
