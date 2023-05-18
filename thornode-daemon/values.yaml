@@ -9,7 +9,7 @@ autoupdate:
   enabled: false
   nodes: https://thornode.ninerealms.com/thorchain/nodes
 
-recover: false
+recover: true
 
 signer:
   name: thorchain
