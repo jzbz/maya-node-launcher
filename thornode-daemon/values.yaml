@@ -44,7 +44,7 @@ strategyType: Recreate
 image:
   repository: registry.gitlab.com/mayachain/devops/node-launcher
   pullPolicy: IfNotPresent
-  tag: chaosnet-multichain-1.110
+  tag: chaosnet-multichain-1.110.0
   hash: b228767cef41e9760afc03d58d45c80b1748d661d169855a63c9ab031e179e64
  
 imagePullSecrets: []
