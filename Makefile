@@ -111,10 +111,7 @@ shell: ## Open a shell for a selected MAYANode service
 debug: ## Open a shell for MAYANode service mounting volume to debug
 	@./scripts/debug.sh
 
-recover-ninerealms: ## Recover MAYANode from Nine Realms snapshot
-	@./scripts/recover-ninerealms.sh
-
-recover-maya: ## Recover MAYANode from Nine Realms snapshot
+recover-maya: ## Recover MAYANode from Maya snapshot
 	@./scripts/recover-maya.sh
 
 rescan-yggdrasil-utxo: ## Rescan Yggdrasil address for UTXO chains

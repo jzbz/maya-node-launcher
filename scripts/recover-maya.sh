@@ -49,7 +49,7 @@ EOF
 echo "waiting for recover pod to be ready..."
 kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1
 
-# recover nine realms snapshot
+# recover maya snapshot
 echo "pulling maya snapshot..."
 kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp s3://public-snapshots-mayanode/data /root/.mayanode/data/ --recursive --no-sign-request 
 
