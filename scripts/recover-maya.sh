@@ -45,13 +45,18 @@ spec:
       claimName: mayanode
 EOF
 
+   apt-get install jq -y
+   PREFIX="full"
+   HEIGHT=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --prefix $PREFIX/ --delimiter "/" | jq -r '.CommonPrefixes[] | .Prefix | sub("full/"; "") | sub("/"; "") | tonumber' | jq -s 'sort | reverse | .[0]')
+
+
 # reset node state
 echo "waiting for recover pod to be ready..."
 kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1
 
 # recover maya snapshot
 echo "pulling maya snapshot..."
-kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp s3://public-snapshots-mayanode/data /root/.mayanode/data/ --recursive --no-sign-request 
+kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp s3://public-snapshots-mayanode/$PREFIX/$HEIGHT /root/.mayanode/data/ --recursive --no-sign-request 
 
 
 echo "=> ${boldgreen}Proceeding to clean up recovery pod and restart mayanode$reset"
