@@ -14,6 +14,8 @@ if ! node_exists; then
   die "No existing mayanode found, make sure this is the correct name"
 fi
 
+PREFIX="full"
+HEIGHT=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --no-sign-request --prefix $PREFIX/ --delimiter "/" | jq -r '.CommonPrefixes[] | .Prefix | sub("full/"; "") | sub("/"; "") | tonumber' | jq -s 'sort | reverse | .[0]')
 
 # stop mayanode
 echo "stopping mayanode..."
@@ -44,11 +46,6 @@ spec:
     persistentVolumeClaim:
       claimName: mayanode
 EOF
-
-   apt-get install jq -y
-   PREFIX="full"
-   HEIGHT=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --prefix $PREFIX/ --delimiter "/" | jq -r '.CommonPrefixes[] | .Prefix | sub("full/"; "") | sub("/"; "") | tonumber' | jq -s 'sort | reverse | .[0]')
-
 
 # reset node state
 echo "waiting for recover pod to be ready..."
