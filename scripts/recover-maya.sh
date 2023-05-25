@@ -14,6 +14,8 @@ if ! node_exists; then
   die "No existing mayanode found, make sure this is the correct name"
 fi
 
+PREFIX="full"
+HEIGHT=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --no-sign-request --prefix $PREFIX/ --delimiter "/" | jq -r '.CommonPrefixes[] | .Prefix | sub("full/"; "") | sub("/"; "") | tonumber' | jq -s 'sort | reverse | .[0]')
 
 # stop mayanode
 echo "stopping mayanode..."
@@ -51,7 +53,7 @@ kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m
 
 # recover maya snapshot
 echo "pulling maya snapshot..."
-kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp s3://public-snapshots-mayanode/data /root/.mayanode/data/ --recursive --no-sign-request 
+kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp s3://public-snapshots-mayanode/$PREFIX/$HEIGHT /root/.mayanode/data/ --recursive --no-sign-request 
 
 
 echo "=> ${boldgreen}Proceeding to clean up recovery pod and restart mayanode$reset"
