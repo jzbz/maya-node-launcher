@@ -49,6 +49,7 @@ binanceDaemon:
   testnet: http://binance-daemon:26657
   stagenet: http://binance-daemon:27147
 
+bitcoinStartBlockHeight: "788779"
 bitcoinDaemon:
   enabled: true
   mainnet: bitcoin-daemon:8332
