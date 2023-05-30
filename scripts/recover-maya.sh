@@ -15,7 +15,7 @@ if ! node_exists; then
 fi
 
 PREFIX="full"
-HEIGHT=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --no-sign-request --prefix $PREFIX/ --delimiter "/" | jq -r '.CommonPrefixes[] | .Prefix | sub("full/"; "") | sub("/"; "") | tonumber' | jq -s 'sort | reverse | .[0]')
+HEIGHT=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --no-sign-request --prefix $PREFIX/ --delimiter "/" --output json | jq -r '.CommonPrefixes[] | .Prefix | sub("full/"; "") | sub("/"; "") | tonumber' | jq -s 'sort | reverse | .[0]')
 
 # stop mayanode
 echo "stopping mayanode..."
