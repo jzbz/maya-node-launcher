@@ -30,7 +30,7 @@ mayaDaemon:
   stagenet: mayanode:27147
 
 thorApi: thornode-daemon:1317
-thorStartBlockHeight: "10458050"
+thorStartBlockHeight: "11167887"
 thorDaemon:
   enabled: false
   mainnet:
@@ -49,7 +49,7 @@ binanceDaemon:
   testnet: http://binance-daemon:26657
   stagenet: http://binance-daemon:27147
 
-bitcoinStartBlockHeight: "788779"
+# bitcoinStartBlockHeight: "788779"
 bitcoinDaemon:
   enabled: true
   mainnet: bitcoin-daemon:8332
