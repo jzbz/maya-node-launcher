@@ -35,7 +35,7 @@ chainID:
   mainnet: thorchain-mainnet-v1
   stagenet: thorchain-mainnet-v1
 
-haltHeight: "7960001"
+haltHeight:
 
 replicaCount: 1
 
@@ -44,8 +44,8 @@ strategyType: Recreate
 image:
   repository: registry.gitlab.com/mayachain/devops/node-launcher
   pullPolicy: IfNotPresent
-  tag: chaosnet-multichain-1.111.0
-  hash: 37d344c26ca1683f061da088a6349910331b5bb8cd30f4baeb1eb4132580870f
+  tag: thornode-daemon-1.111.1
+  hash: 9785f6f6980eac0d05437e486dc933942e40956945d45888140a13852b157dc1
  
 imagePullSecrets: []
 nameOverride: ""
