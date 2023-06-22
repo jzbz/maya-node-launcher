@@ -36,3 +36,6 @@ avalanche-daemon:
 
 binance-smart-daemon:
   enabled: false
+
+dash-daemon:
+  enabled: true

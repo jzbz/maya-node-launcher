@@ -1,0 +1,7 @@
+apiVersion: v2
+name: dash-daemon
+description: Dash Daemon component
+type: application
+version: 0.1.0
+
+appVersion: 19.1.0
