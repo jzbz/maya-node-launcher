@@ -44,5 +44,8 @@ dependencies:
 - name: binance-smart-daemon
   repository: file://../binance-smart-daemon
   version: 0.1.0
-digest: sha256:4656bf1ba1bcc07d71822f071c6e6cf59fa94118b85dbd345229ac2779de8813
-generated: "2023-03-01T02:09:38.702468168-06:00"
+- name: dash-daemon
+  repository: file://../dash-daemon
+  version: 0.1.0
+digest: sha256:f2ed9e87ce3a74fe071a30f90f2e125f99575f9de6bfe46c2e9b90db90545838
+generated: "2023-03-23T21:35:11.705229246-06:00"

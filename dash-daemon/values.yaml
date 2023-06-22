@@ -1,0 +1,94 @@
+# Default values for dash-daemon.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+net: mainnet
+
+image:
+  name: registry.gitlab.com/mayachain/devops/node-launcher
+  tag: "dash-daemon-19.2.0" # When tag is empty it defaults to the chart appVersion.
+  hash: "9d1b373f829ef357840ee8a7c45cd763d36251f3fd7894e5dfac8746cd35f682"
+  
+  
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: "dash-daemon"
+
+persistence:
+  enabled: true
+  size:
+    testnet: 10Gi
+    stagenet: 100Gi
+    mainnet: 100Gi
+  accessMode: ReadWriteOnce
+  # storageClass: "-"
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name:
+
+podSecurityContext: {}
+  # fsGroup: 2000
+
+securityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port:
+    mainnet:
+      p2p: 9999
+      rpc: 9998
+    stagenet:
+      p2p: 9999
+      rpc: 9998
+    testnet:
+      p2p: 19999
+      rpc: 19998
+    regtest:
+      p2p: 19899
+      rpc: 19898
+
+ingress:
+  enabled: false
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # cert-manager.io/cluster-issuer: letsencrypt-production
+  hosts: []
+    # - host: midgard.example.com
+    #   paths:
+    #   - path: /
+    #     backend:
+    #       serviceName: gateway
+    #       servicePort: midgard
+  tls: []
+   # - secretName: midgard-tls
+   #   hosts:
+   #     - midgard.example.com
+
+resources:
+  limits:
+    # cpu: 1
+    memory: 5Gi
+  requests:
+    cpu: 1
+    memory: 5Gi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+global: {}

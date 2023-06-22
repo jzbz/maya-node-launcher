@@ -4,7 +4,7 @@ source ./scripts/core.sh
 
 get_node_info_short
 echo "=> Select a MAYANode service to reset"
-menu midgard midgard binance-daemon mayanode thornode-daemon gaia-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon
+menu midgard midgard binance-daemon mayanode thornode-daemon dash-daemon gaia-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon
 SERVICE=$MENU_SELECTED
 
 if node_exists; then
@@ -75,5 +75,11 @@ case $SERVICE in
     kubectl wait --for=delete pods -l app.kubernetes.io/name=avalanche-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
     kubectl run -n "$NAME" -it reset-avalanche --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /root/.avalanchego/db"], "name": "reset-avalanche", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root/.avalanchego", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "avalanche-daemon"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/avalanche-daemon --timeout=5m
+    ;;
+  dash-daemon)
+    kubectl scale -n "$NAME" --replicas=0 deploy/dash-daemon --timeout=5m
+    kubectl wait --for=delete pods -l app.kubernetes.io/name=dash-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
+    kubectl run -n "$NAME" -it reset-avalanche --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /root/.dash"], "name": "reset-dash", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/dash", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "dash-daemon"}}]}}'
+    kubectl scale -n "$NAME" --replicas=1 deploy/dash-daemon --timeout=5m
     ;;
 esac

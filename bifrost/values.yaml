@@ -97,6 +97,13 @@ gaiaDaemon:
     grpcTLS: false
   testnet: {}
 
+dashDaemon:
+  enabled: true
+  mainnet: dash-daemon:9998
+  testnet: dash-daemon:19998
+  mocknet: dash-daemon:19898
+  stagenet: dash-daemon:9998
+
 avaxDaemon:
   enabled: false
   mainnet: http://avalanche-daemon:9650/ext/bc/C/rpc

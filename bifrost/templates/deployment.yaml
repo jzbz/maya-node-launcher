@@ -157,6 +157,10 @@ spec:
               value: {{ include "bifrost.avaxDaemon" . }}
             - name: AVAX_START_BLOCK_HEIGHT
               value: "{{ .Values.avaxStartBlockHeight }}"
+            - name: DASH_HOST
+              value: {{ include "bifrost.dashDaemon" . }}
+            - name: DASH_START_BLOCK_HEIGHT
+              value: "{{ .Values.dashStartBlockHeight }}"
             {{- if not .Values.binanceDaemon.enabled }}
             - name: BNB_DISABLED
               value: "true"
@@ -173,6 +177,11 @@ spec:
             - name: DOGE_DISABLED
               value: "true"
             {{- end}}
+            {{- if not .Values.dashDaemon.enabled }}
+            - name: DASH_DISABLED
+              value: "true"
+            {{- end}}
+
             {{- if not .Values.gaiaDaemon.enabled }}
             - name: GAIA_DISABLED
               value: "true"

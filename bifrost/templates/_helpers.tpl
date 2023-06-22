@@ -206,6 +206,22 @@ Terra
 {{- end -}}
 
 {{/*
+Dash
+*/}}
+{{- define "bifrost.dashDaemon" -}}
+{{- if eq (include "bifrost.net" .) "mainnet" -}}
+    {{ .Values.dashDaemon.mainnet }}
+{{- else if eq (include "bifrost.net" .) "stagenet" -}}
+    {{ .Values.dashDaemon.stagenet }}
+{{- else if eq (include "bifrost.net" .) "testnet" -}}
+    {{ .Values.dashDaemon.testnet }}
+{{- else -}}
+    {{ .Values.dashDaemon.mocknet }}
+{{- end -}}
+{{- end -}}
+
+
+{{/*
 Gaia
 */}}
 {{- define "bifrost.gaiaDaemon" -}}
