@@ -9,6 +9,7 @@ WORKDIR /app
 
 ARG TAG=mainnet
 ARG VERSION=1.113.1
+# trunk-ignore(hadolint/SC2086)
 RUN git init && \
 git remote add origin https://gitlab.com/thorchain/thornode && \
 git fetch --depth 1 origin develop && \
