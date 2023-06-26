@@ -24,7 +24,7 @@ bifrost:
   fullnameOverride: bifrost
 
 midgard:
-  enabled: true
+  enabled: false
   fullnameOverride: midgard
 
 thornode-daemon:
