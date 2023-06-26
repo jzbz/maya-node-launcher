@@ -63,3 +63,7 @@ avalanche-daemon:
 binance-smart-daemon:
   enabled: false
   fullnameOverride: binance-smart-daemon
+
+dash-daemon:
+  enabled: true
+  fullnameOverride: dash-daemon
