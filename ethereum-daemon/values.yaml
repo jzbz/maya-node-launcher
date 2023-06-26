@@ -13,8 +13,8 @@ image:
     hash: c601019e4426e1320d59631c0d55005c64da641455da97a0b79f89b617707685
   prysm:
     name: gcr.io/prysmaticlabs/prysm/beacon-chain
-    tag: v4.0.5
-    hash: de02258df38490d16979230065994948303e16856dbbc5fad2e6d33b9f0b3f3c
+    tag: v4.0.6
+    hash: e24444c86664c7d59ad0e8921ccdc167ad2c6e886eb07ecf3f2b0fe3373d6ee5
   scripts:
     repository: registry.gitlab.com/mayachain/thornode
     pullPolicy: IfNotPresent
