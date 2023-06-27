@@ -65,5 +65,5 @@ binance-smart-daemon:
   fullnameOverride: binance-smart-daemon
 
 dash-daemon:
-  enabled: true
+  enabled: false
   fullnameOverride: dash-daemon
