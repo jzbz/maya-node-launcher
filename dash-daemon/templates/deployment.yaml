@@ -30,6 +30,9 @@ spec:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: {{ .Values.image.name }}:{{ .Values.image.tag }}@sha256:{{ .Values.image.hash }}
           imagePullPolicy: IfNotPresent
+          command:
+            - /scripts/entrypoint.sh
+            - dashd
           env:
             - name: RPC_ALLOW_IP
               value: 10.0.0.0/8

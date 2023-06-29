@@ -24,7 +24,7 @@ bifrost:
   fullnameOverride: bifrost
 
 midgard:
-  enabled: true
+  enabled: false
   fullnameOverride: midgard
 
 thornode-daemon:
@@ -63,3 +63,7 @@ avalanche-daemon:
 binance-smart-daemon:
   enabled: false
   fullnameOverride: binance-smart-daemon
+
+dash-daemon:
+  enabled: false
+  fullnameOverride: dash-daemon
