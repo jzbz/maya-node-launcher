@@ -40,6 +40,8 @@ masternode() {
 
   echo "Sending 1001 DASH to masternode fund address $fundAddress"
   fundHash=$(dash-cli -rpcconnect=dash1 sendtoaddress $fundAddress 1001 2>&1)
+  echo "Sending 1000 DASH to address yZnyJAdouDu3gmAuhG3dTc66hroS4AXxnL"
+  fundHash=$(dash-cli -rpcconnect=dash1 sendtoaddress "yZnyJAdouDu3gmAuhG3dTc66hroS4AXxnL" 1000 2>&1)
   if [[ "$fundHash" == *"error code"* ]]; then
     echo "Fund transaction failed: $fundHash"
     sleep infinity
