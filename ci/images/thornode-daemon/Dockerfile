@@ -16,7 +16,7 @@ git fetch --depth 1 origin develop && \
 git checkout develop && \
 git checkout $SRC_COMMIT
 
-RUN make install
+RUN make protob install
 
 CMD ["/entrypoint.sh"]
 
