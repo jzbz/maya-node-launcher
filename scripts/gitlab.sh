@@ -11,7 +11,6 @@ gitlab_registry_digest() {
   registry=$(jq -rn --arg x "$1" '$x|@uri')
   tag="$2"
   token="$3"
-    echo "here $1 tag $2  token $3"
   # retry 10 times
   for _ in $(seq 1 10); do
     DIGEST=$(
@@ -28,5 +27,5 @@ gitlab_registry_digest() {
     echo "retrying ${tag}..." >/dev/stderr
   done
 
-  echo "DIGEST ${DIGEST}"
+  echo "${DIGEST}"
 }
