@@ -8,7 +8,7 @@ ENV GOOS=linux
 WORKDIR /app
 
 ARG TAG=mainnet
-ARG VERSION=1.113.1
+ARG VERSION=1.116.0
 # trunk-ignore(hadolint/SC2086)
 
 RUN apt-get update && \
