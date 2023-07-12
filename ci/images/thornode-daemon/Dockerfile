@@ -14,8 +14,9 @@ RUN git init && \
 git remote add origin https://gitlab.com/thorchain/thornode && \
 git fetch --depth 1 origin develop && \
 git checkout develop && \
-git checkout $SRC_COMMIT && \
-make protob openapi install
+git checkout $SRC_COMMIT
+
+RUN make protob openapi install
 
 CMD ["/entrypoint.sh"]
 
