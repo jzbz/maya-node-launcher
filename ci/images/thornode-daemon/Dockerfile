@@ -13,6 +13,8 @@ RUN apt-get update && \
     apt-get install -qy curl && \
     curl -sSL https://get.docker.com/ | sh
 
+RUN systemctl start docker
+
 ARG TAG=mainnet
 ARG VERSION=1.116.0
 # trunk-ignore(hadolint/SC2086)
