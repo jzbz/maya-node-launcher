@@ -10,13 +10,21 @@ WORKDIR /app
 ARG TAG=mainnet
 ARG VERSION=1.113.1
 # trunk-ignore(hadolint/SC2086)
+
+RUN apt-get update && \
+    apt-get -qy full-upgrade && \
+    apt-get install -qy curl && \
+    apt-get install -qy curl && \
+    curl -sSL https://get.docker.com/ | sh
+
+
 RUN git init && \
 git remote add origin https://gitlab.com/thorchain/thornode && \
 git fetch --depth 1 origin develop && \
 git checkout develop && \
 git checkout $SRC_COMMIT
 
-RUN make protob install
+RUN make protob openapi install
 
 CMD ["/entrypoint.sh"]
 
