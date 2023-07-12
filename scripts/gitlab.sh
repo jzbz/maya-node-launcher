@@ -2,6 +2,7 @@
 
 gitlab_registry_token() {
   scope=$(jq -rn --arg x "repository:$1:pull" '$x|@uri')
+  echo "scope $scope"
   curl -s "https://gitlab.com/jwt/auth?service=container_registry&scope=$scope" |
     jq -r .token
 }
