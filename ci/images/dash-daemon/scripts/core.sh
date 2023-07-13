@@ -5,16 +5,17 @@ SIGNER_NAME="${SIGNER_NAME:=mayachain}"
 SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
 MASTER_ADDR="${DASH_MASTER_ADDR:=yZnyJAdouDu3gmAuhG3dTc66hroS4AXxnL}"
 
-initialBlocks=500
 dashdpid=""
 configPath="/home/dash/.dashcore/dash.conf"
-logPath="/home/dash/.dashcore/dashd.log"
+
+export initialBlocks=500
+export logPath="/home/dash/.dashcore/dashd.log"
 
 waitforverificationprogresscomplete() {
   echo "Waiting for node ($1) verification..."
   while true; do
-    verificationprogress=$(dash-cli -rpcconnect=$1 getblockchaininfo 2>/dev/null | jq -r '.verificationprogress' 2>/dev/null)
-    if [[ "$verificationprogress" == "1" ]]; then
+    verificationprogress=$(dash-cli -rpcconnect="$1" getblockchaininfo 2>/dev/null | jq -r '.verificationprogress' 2>/dev/null)
+    if [[ $verificationprogress == "1" ]]; then
       break
     fi
     sleep 1
@@ -24,9 +25,9 @@ waitforverificationprogresscomplete() {
 
 waitforpeerconnections() {
   echo "Waiting for node ($1) to establish $2 peer connections..."
-    while true; do
-    peers=$(dash-cli -rpcconnect=$1 getnetworkinfo | jq '.connections')
-    if [[ "$peers" -ge "$2" ]]; then
+  while true; do
+    peers=$(dash-cli -rpcconnect="$1" getnetworkinfo | jq '.connections')
+    if [[ $peers -ge $2 ]]; then
       break
     fi
     sleep 1
@@ -37,8 +38,8 @@ waitforpeerconnections() {
 waitforblock() {
   echo "Waiting for node ($1) to reach block $2..."
   while true; do
-    block=$(dash-cli -rpcconnect=$1 getblockcount 2>/dev/null)
-    if [[ "$block" -ge "$2" ]]; then
+    block=$(dash-cli -rpcconnect="$1" getblockcount 2>/dev/null)
+    if [[ $block -ge $2 ]]; then
       break
     fi
     sleep 1
@@ -50,16 +51,16 @@ waitformasternodestatus() {
   echo "Waiting for masternode ($1) to reach $2 state..."
   while true; do
     sleep 1
-    mnstatus=$(dash-cli -rpcconnect=$1 masternode status 2>/dev/null)
-    if [[ "$mnstatus" == *"Method not found"* ]]; then
+    mnstatus=$(dash-cli -rpcconnect="$1" masternode status 2>/dev/null)
+    if [[ $mnstatus == *"Method not found"* ]]; then
       continue
     fi
-    if [[ "$mnstatus" == *"This is not a masternode"* ]]; then
+    if [[ $mnstatus == *"This is not a masternode"* ]]; then
       continue
     fi
-    mnstate=$(echo $mnstatus | jq -r '.state' 2>/dev/null)
+    mnstate=$(echo "$mnstatus" | jq -r '.state' 2>/dev/null)
     # echo "$(date) Masternode status: [$mnstate] $(echo $mnstatus | jq -r '.status')"
-    if [[ "$mnstate" == "$2" ]]; then
+    if [[ $mnstate == "$2" ]]; then
       break
     fi
   done
@@ -69,7 +70,7 @@ waitformasternodestatus() {
 waitformasternodesync() {
   echo "Waiting for masternode ($1) to reach MASTERNODE_SYNC_FINISHED state..."
   while true; do
-    mnsyncstatus=$(dash-cli -rpcconnect=$1 mnsync status 2>&1 | jq -r '.AssetName' 2>&1)
+    mnsyncstatus=$(dash-cli -rpcconnect="$1" mnsync status 2>&1 | jq -r '.AssetName' 2>&1)
     # echo "masternode sync status: $mnsyncstatus"
     if [[ $mnsyncstatus == "MASTERNODE_SYNC_FINISHED" ]]; then
       break
@@ -83,7 +84,7 @@ waitforquorumwithname() {
   echo "Waiting for quorum '$1' to be established..."
   while true; do
     count=$(dash-cli quorum list | jq ".$1 | length")
-    if [[ "$count" -ge "2" ]]; then
+    if [[ $count -ge "2" ]]; then
       break
     fi
     sleep 1
@@ -93,9 +94,9 @@ waitforquorumwithname() {
 killpidandwait() {
   pid="$1"
   echo "Sending SIGTERM to process $1..."
-  kill $pid
+  kill "$pid"
   while [[ $(
-    ps -p $pid >/dev/null
+    ps -p "$pid" >/dev/null
     echo "$?"
   ) == "0" ]]; do
     sleep 0.2
@@ -114,6 +115,7 @@ MASTER_ADDR              $MASTER_ADDR
 }
 
 printmasternodeconfig() {
+  # trunk-ignore-begin(shellcheck/SC2154)
   echo "
 --------------- Masternode Configuration ---------------
 collateralAddress        $collateralAddress
@@ -129,6 +131,7 @@ payoutAddress            $payoutAddress
 feeSourceAddress         $feeSourceAddress
 fundAddress              $fundAddress
 "
+  # trunk-ignore-end(shellcheck/SC2154)
 }
 
 writedashdconfig() {
@@ -173,9 +176,11 @@ exitonsigterm() {
     sleep 1
     if [[ ${timeToExit} == 1 ]]; then
       echo "Caught sigint/sigterm, exiting."
-      if [[ "$dashpid" != "" ]]; then
-        kill -9 $dashdpid
+      # trunk-ignore-begin(shellcheck/SC2154)
+      if [[ $dashpid != "" ]]; then
+        kill -9 "$dashdpid"
       fi
+      # trunk-ignore-end(shellcheck/SC2154)
       kill -9 0
       exit 0
     fi

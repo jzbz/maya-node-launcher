@@ -7,26 +7,25 @@ BLOCK_TIME=${BLOCK_TIME:=5}
 genesisAddress=""
 
 verifyinstantsendandchainlocks() {
-  while true
-  do
+  while true; do
     echo "Verifying instantsend and chainlock..."
-    hash=$(dash-cli sendtoaddress $genesisAddress 10)
-    sleep $BLOCK_TIME
-    rawtx=$(dash-cli getrawtransaction $hash true)
+    hash=$(dash-cli sendtoaddress "$genesisAddress" 10)
+    sleep "$BLOCK_TIME"
+    rawtx=$(dash-cli getrawtransaction "$hash" true)
     echo "--> tx hash: $hash"
     instantlock=$(echo "$rawtx" | jq '.instantlock')
     chainlock=$(echo "$rawtx" | jq '.chainlock')
 
-    if [[ "$instantlock" == "true" && "$chainlock" == "true" ]]; then
+    if [[ $instantlock == "true" && $chainlock == "true" ]]; then
       echo "--> instantlock OK"
       echo "--> chainlock OK"
       break
     fi
 
-    if [[ "$instantlock" != "true" ]]; then
+    if [[ $instantlock != "true" ]]; then
       echo "--> instantlock FAILED"
     fi
-    if [[ "$chainlock" != "true" ]]; then
+    if [[ $chainlock != "true" ]]; then
       echo "--> chainlock FAILED"
     fi
   done
@@ -38,10 +37,12 @@ genesis() {
 
   writedashdconfig
 
-  dashd 1>$logPath &
+  # trunk-ignore(shellcheck/SC2154)
+  dashd 1>"$logPath" &
+  # trunk-ignore(shellcheck/SC2034): Used in core.sh when this process is running
   dashdpid="$!"
 
-  waitforverificationprogresscomplete $(hostname)
+  waitforverificationprogresscomplete "$(hostname)"
 
   echo "Creating default wallet"
   dash-cli createwallet ""
@@ -50,29 +51,29 @@ genesis() {
   genesisAddress=$(dash-cli getnewaddress "")
   echo "--> $genesisAddress"
 
+  # trunk-ignore(shellcheck/SC2154)
   echo "Generating $initialBlocks initial blocks..."
-  dash-cli generatetoaddress $initialBlocks $genesisAddress
+  dash-cli generatetoaddress "$initialBlocks" "$genesisAddress"
 
-  waitforblock $(hostname) $initialBlocks
+  waitforblock "$(hostname)" "$initialBlocks"
 
   while true; do
-    nextBlockHash="$(dash-cli generatetoaddress 1 $genesisAddress | jq -r '.[0]')"
-    sleep $BLOCK_TIME
+    sleep "$BLOCK_TIME"
   done &
 
-  waitforblock dash2 $initialBlocks
+  waitforblock dash2 "$initialBlocks"
   waitformasternodestatus dash2 READY
   waitformasternodesync dash2
 
-  waitforblock dash3 $initialBlocks
+  waitforblock dash3 "$initialBlocks"
   waitformasternodestatus dash3 READY
   waitformasternodesync dash3
 
-  waitforblock dash4 $initialBlocks
+  waitforblock dash4 "$initialBlocks"
   waitformasternodestatus dash4 READY
   waitformasternodesync dash4
 
-  waitforpeerconnections $(hostname) 3
+  waitforpeerconnections "$(hostname)" 3
 
   echo "Activating sporks..."
   # dash-cli sporkupdate SPORK_2_INSTANTSEND_ENABLED 0
@@ -83,9 +84,9 @@ genesis() {
   # dash-cli sporkupdate SPORK_21_QUORUM_ALL_CONNECTED 1
 
   while true; do
-    dash-cli generatetoaddress 1 $genesisAddress &> /dev/null
+    dash-cli generatetoaddress 1 "$genesisAddress" &>/dev/null
     count=$(dash-cli quorum list | jq ".llmq_test | length")
-    if [[ "$count" -ge "2" ]]; then
+    if [[ $count -ge "2" ]]; then
       break
     fi
     sleep 0.1
@@ -96,15 +97,15 @@ genesis() {
 
   waitBlocks=8
   waitTime=$((BLOCK_TIME * waitBlocks))
-  echo "Waiting for "$waitTime" seconds ($waitBlocks blocks)"
-  sleep $waitTime
+  echo "Waiting for $waitTime seconds ($waitBlocks blocks)"
+  sleep "$waitTime"
 
   verifyinstantsendandchainlocks
   sleep 8
 
   echo "Following dashd log from start:"
 
-  tail -f -n +1 $logPath
+  tail -f -n +1 "$logPath"
 }
 
 genesis &

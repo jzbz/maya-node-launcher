@@ -55,27 +55,27 @@ spec:
         command: ['sh', '-c', 'until nc -zv {{ .Values.mayaApi }}; do echo waiting for mayanode; sleep 2; done']
       {{- if .Values.thorDaemon.enabled }}
       - name: init-thorchain
-        image: appropriate/curl
+        image: appropriate/curl@sha256:093f0723fa46f6cdbd6f7bd146448bb70ecce54254c35701feeceb956414622f
         command: ['sh', '-c', 'until nc -zv {{ .Values.thorApi }}; do echo waiting for thornode; sleep 2; done']
       {{- end }}
       {{- if .Values.bitcoinDaemon.enabled }}
       - name: init-bitcoin
-        image: appropriate/curl
+        image: appropriate/curl@sha256:093f0723fa46f6cdbd6f7bd146448bb70ecce54254c35701feeceb956414622f
         command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://mayachain:password@{{ include "bifrost.bitcoinDaemon" . }} > /dev/null; do echo waiting for bitcoin; sleep 2; done']
       {{- end }}
       {{- if .Values.litecoinDaemon.enabled }}
       - name: init-litecoin
-        image: appropriate/curl
+        image: appropriate/curl@sha256:093f0723fa46f6cdbd6f7bd146448bb70ecce54254c35701feeceb956414622f
         command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://mayachain:password@{{ include "bifrost.litecoinDaemon" . }} > /dev/null; do echo waiting for litecoin; sleep 2; done']
       {{- end }}
       {{- if .Values.bitcoinCashDaemon.enabled }}
       - name: init-bitcoin-cash
-        image: appropriate/curl
+        image: appropriate/curl@sha256:093f0723fa46f6cdbd6f7bd146448bb70ecce54254c35701feeceb956414622f
         command: ['sh', '-c', 'until curl -sL --fail --data-binary ''{"jsonrpc": "1.0", "id": "node-status", "method": "getblockchaininfo", "params": []}'' -H "content-type: text/plain;" http://mayachain:password@{{ include "bifrost.bitcoinCashDaemon" . }} > /dev/null; do echo waiting for bitcoin cash; sleep 2; done']
       {{- end }}
       {{- if .Values.ethereumDaemon.enabled }}
       - name: init-ethereum
-        image: appropriate/curl
+        image: appropriate/curl@sha256:093f0723fa46f6cdbd6f7bd146448bb70ecce54254c35701feeceb956414622f
         command: ['sh', '-c', 'until curl -sL --fail {{ include "bifrost.ethereumDaemon" . }} > /dev/null; do echo waiting for ethereum; sleep 2; done']
       {{- end }}
       containers:
