@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SIGNER_NAME="${SIGNER_NAME:=thorchain}"
+SIGNER_NAME="${SIGNER_NAME:=mayachain}"
 SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
 RPC_PORT=${RPC_PORT:=9998}
 
