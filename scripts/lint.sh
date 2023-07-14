@@ -39,17 +39,18 @@ for NET in stagenet chaosnet; do
   check_charts "$NET"
 done
 
+git fetch origin master
 ./scripts/trunk check --no-fix --upstream origin/master
 
 # Lint the Helm charts.
 find . -type f -name 'Chart.yaml' -printf '%h\n' |
   while read -r CHART_DIR; do
     pushd "$CHART_DIR"
-    helm lint .
+    helm lint --quiet .
     popd
   done
 
 # Check mayanode-stack with the various net configs.
-for NET in stagenet chaosnet testnet; do
-  helm lint --values mayanode-stack/"$NET".yaml mayanode-stack/
+for NET in stagenet chaosnet; do
+  helm lint --quiet --values mayanode-stack/"$NET".yaml mayanode-stack/
 done
