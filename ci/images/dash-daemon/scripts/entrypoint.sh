@@ -16,6 +16,7 @@ write_dashd_config() {
   txindex=1
   addressindex=1
   spentindex=1
+  rpcconnect=0.0.0.0
   rpcuser=$SIGNER_NAME
   rpcpassword=$SIGNER_PASSWD
   rpcallowip=10.0.0.0/8
@@ -23,6 +24,7 @@ write_dashd_config() {
   rpcbind=0.0.0.0:$RPC_PORT
   rpcport=$RPC_PORT
 EOF
+
 }
 
 write_dashd_config
