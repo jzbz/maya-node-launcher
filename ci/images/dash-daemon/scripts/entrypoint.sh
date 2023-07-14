@@ -24,7 +24,6 @@ write_dashd_config() {
   rpcbind=0.0.0.0:$RPC_PORT
   rpcport=$RPC_PORT
 EOF
-
 }
 
 write_dashd_config
