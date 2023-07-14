@@ -4,7 +4,7 @@ SIGNER_NAME="${SIGNER_NAME:=mayachain}"
 SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
 RPC_PORT=${RPC_PORT:=9998}
 
-configPath="/.dashcore/dash.conf"
+configPath="/home/dash/.dashcore/dash.conf"
 
 write_dashd_config() {
   echo "Writing config file to: $configPath"
