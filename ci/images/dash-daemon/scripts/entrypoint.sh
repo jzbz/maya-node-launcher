@@ -1,11 +1,10 @@
 #!/bin/bash
 
-SIGNER_NAME="${SIGNER_NAME:=thorchain}"
+SIGNER_NAME="${SIGNER_NAME:=mayachain}"
 SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
 RPC_PORT=${RPC_PORT:=9998}
 
-configPath="/.dashcore/dash.conf"
-
+configPath="/home/dash/.dashcore/dash.conf"
 
 write_dashd_config() {
   echo "Writing config file to: $configPath"
@@ -16,6 +15,7 @@ write_dashd_config() {
   txindex=1
   addressindex=1
   spentindex=1
+  rpcconnect=0.0.0.0
   rpcuser=$SIGNER_NAME
   rpcpassword=$SIGNER_PASSWD
   rpcallowip=10.0.0.0/8

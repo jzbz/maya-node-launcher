@@ -58,6 +58,7 @@ genesis() {
   waitforblock "$(hostname)" "$initialBlocks"
 
   while true; do
+    dash-cli generatetoaddress 1 "$genesisAddress"
     sleep "$BLOCK_TIME"
   done &
 
