@@ -16,9 +16,9 @@ find ci/images/ -name version -printf '%h\n' | xargs basename -a | while read -r
   else
     echo "Building image $image:$version..."
     docker build -t "$REGISTRY:$image-$version" "ci/images/$image"
-    #if [ "$CI_COMMIT_BRANCH" = "master" ]; then
-    docker push "$REGISTRY:$image-$version"
-    #fi
+    if [ "$CI_COMMIT_BRANCH" = "master" ]; then
+      docker push "$REGISTRY:$image-$version"
+    fi
   fi
 
   # For TC also build the mocknet image
@@ -28,9 +28,9 @@ find ci/images/ -name version -printf '%h\n' | xargs basename -a | while read -r
     else
       echo "Building image $image:$version..."
       docker build -t "$REGISTRY:${image}-mocknet-${version}" "ci/images/$image/Dockerfile.mocknet"
-      #if [ "$CI_COMMIT_BRANCH" = "master" ]; then
-      docker push "$REGISTRY:${image}-mocknet-${version}"
-      #fi
+      if [ "$CI_COMMIT_BRANCH" = "master" ]; then
+        docker push "$REGISTRY:${image}-mocknet-${version}"
+      fi
     fi
   fi
 done
