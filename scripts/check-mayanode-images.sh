@@ -16,7 +16,7 @@ check() {
   IMAGE="registry.gitlab.com/mayachain/mayanode:${TAG}@sha256:${HASH}"
   VERSION=$(yq -r '.global.tag|split("-")[-1]' "$VALUES_FILE")
 
-   # verify the tag matches the digest
+  # verify the tag matches the digest
   DIGEST=$(gitlab_registry_digest $REGISTRY "$TAG" "$TOKEN")
   if [ "sha256:$HASH" != "$DIGEST" ]; then
     echo "Error: $IMAGE"
@@ -25,7 +25,6 @@ check() {
   fi
 
   IMAGE_VERSION_LONG=$(docker run --rm "$IMAGE" mayanode version --long)
-
 
   IMAGE_VERSION=$(echo "$IMAGE_VERSION_LONG" | yq -r '.version')
   if [ "$IMAGE_VERSION" != "$VERSION" ]; then

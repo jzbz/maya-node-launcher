@@ -46,11 +46,11 @@ git fetch origin master
 find . -type f -name 'Chart.yaml' -printf '%h\n' |
   while read -r CHART_DIR; do
     pushd "$CHART_DIR"
-    helm lint .
+    helm lint --quiet .
     popd
   done
 
 # Check mayanode-stack with the various net configs.
 for NET in stagenet chaosnet; do
-  helm lint --values mayanode-stack/"$NET".yaml mayanode-stack/
+  helm lint --quiet --values mayanode-stack/"$NET".yaml mayanode-stack/
 done
