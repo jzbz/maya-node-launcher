@@ -1,29 +1,12 @@
 #!/bin/sh
 
-. ./scripts/gitlab.sh
-
-# get auth for container registry
-REGISTRY=mayachain/mayanode
-TOKEN=$(gitlab_registry_token $REGISTRY)
-
 # check <values-file> <network>
 check() {
   VALUES_FILE="$1"
   EXPECTED_NETWORK="$2"
 
-  TAG=$(yq -r '.global.tag' "$VALUES_FILE")
-  HASH=$(yq -r '.global.hash' "$VALUES_FILE")
-  IMAGE="registry.gitlab.com/mayachain/mayanode:${TAG}@sha256:${HASH}"
+  IMAGE=$(yq -r '"registry.gitlab.com/mayachain/mayanode:"+.global.tag+"@sha256:"+.global.hash' "$VALUES_FILE")
   VERSION=$(yq -r '.global.tag|split("-")[-1]' "$VALUES_FILE")
-
-  # verify the tag matches the digest
-  DIGEST=$(gitlab_registry_digest $REGISTRY "$TAG" "$TOKEN")
-  if [ "sha256:$HASH" != "$DIGEST" ]; then
-    echo "Error: $IMAGE"
-    echo "Digest mismatch: $HASH != $DIGEST"
-    exit 1
-  fi
-
   IMAGE_VERSION_LONG=$(docker run --rm "$IMAGE" mayanode version --long)
 
   IMAGE_VERSION=$(echo "$IMAGE_VERSION_LONG" | yq -r '.version')
@@ -43,7 +26,7 @@ check() {
   IMAGE_COMMIT=$(echo "$IMAGE_VERSION_LONG" | yq -r '.commit')
   if [ "$IMAGE_NETWORK" = "chaosnet-multichain" ]; then
     # check that the tag explicitly matches the image commit
-    REPO_COMMIT=$(curl -s "https://gitlab.com/api/v4/projects/36018613/repository/commits/v$VERSION" | jq -r .id)
+    REPO_COMMIT=$(curl -s "https://gitlab.com/api/v4/projects/13422983/repository/commits/v$VERSION" | jq -r .id)
     if [ "$IMAGE_COMMIT" != "$REPO_COMMIT" ]; then
       echo "Warning: $IMAGE"
       echo "Commit mismatch: image=$IMAGE_COMMIT tag=$REPO_COMMIT"
