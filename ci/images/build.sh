@@ -27,7 +27,7 @@ find ci/images/ -name version -printf '%h\n' | xargs basename -a | while read -r
       echo "Image ${image}:${version} (mocknet) already published."
     else
       echo "Building image $image:$version..."
-      docker build -t "$REGISTRY:${image}-mocknet-${version}" "ci/images/$image/Dockerfile.mocknet"
+      docker build -t "$REGISTRY:${image}-mocknet-${version}" -f ci/images/thornode-daemon/Dockerfile.mocknet "ci/images/$image"
       if [ "$CI_COMMIT_BRANCH" = "master" ]; then
         docker push "$REGISTRY:${image}-mocknet-${version}"
       fi
