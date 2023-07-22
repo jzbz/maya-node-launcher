@@ -56,15 +56,12 @@ service:
   port:
     api: 1317
     grpc: 9090
-    testnet:
-      p2p: 26656
-      rpc: 26657
     stagenet:
-      p2p: 26656
-      rpc: 26657
+      p2p: 27146
+      rpc: 27147
     mainnet:
-      p2p: 26656
-      rpc: 26657
+      p2p: 27146
+      rpc: 27147
 
 persistence:
   enabled: true

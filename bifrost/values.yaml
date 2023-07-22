@@ -34,11 +34,11 @@ thorStartBlockHeight: "11167887"
 thorDaemon:
   enabled: false
   mainnet:
-    rpc: http://thornode-daemon:26657
+    rpc: http://thornode-daemon:27147
     grpc: thornode-daemon:9090
     grpcTLS: false
   stagenet:
-    rpc: http://thornode-daemon:26657
+    rpc: http://thornode-daemon:27147
     grpc: thornode-daemon:9090
     grpcTLS: false
   testnet: {}
