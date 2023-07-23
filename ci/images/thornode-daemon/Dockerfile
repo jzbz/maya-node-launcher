@@ -1,4 +1,4 @@
-FROM registry.gitlab.com/thorchain/thornode:chaosnet-multichain-1.111.1@sha256:8df1b5f71beb594d70f7205e20dd90ad758ff2aee96d6bb39a281aeebf37ac58
+FROM registry.gitlab.com/thorchain/thornode:mainnet-1.116.0@sha256:58df167b2c515a0cf4f4093ca27ca49d85cd1201801f9baa3ffcdafaaa138bcb
 
 COPY scripts/app.toml  /scripts
 COPY scripts/fullnode.sh /scripts
