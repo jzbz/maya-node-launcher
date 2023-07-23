@@ -1,5 +1,5 @@
 FROM registry.gitlab.com/thorchain/thornode:mocknet-1.116.0@sha256:ef79ffcd74cec4182915a2d702f927c480ce2ffd004152e1bd0a61d272ffb2e0
 
-COPY app.toml  /scripts
+COPY fullnode.sh /scripts
 
 CMD ["/scripts/fullnode.sh"]
