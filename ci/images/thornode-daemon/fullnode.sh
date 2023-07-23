@@ -1,10 +1,12 @@
 #!/bin/sh
 
+# trunk-ignore(shellcheck/SC3040)
 set -o pipefail
 
 export SIGNER_NAME="${SIGNER_NAME:=thorchain}"
 export SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
 
+# trunk-ignore(shellcheck/SC1091)
 . "$(dirname "$0")/core.sh"
 
 if [ ! -f ~/.thornode/config/genesis.json ]; then
