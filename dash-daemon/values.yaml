@@ -9,9 +9,8 @@ net: mainnet
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "dash-daemon-19.2.0" # When tag is empty it defaults to the chart appVersion.
-  hash: "81db4c467c51178e73975b8afaba7eca80e6be8c9d92d863b532e587d817596b"
-  
-  
+  hash: "86b25c54fd479c4a3899e390bb08baa3b5b4c031bb5084dfecd69def844ff1f1"
+  pullPolicy: Always
 
 imagePullSecrets: []
 nameOverride: ""
@@ -33,10 +32,10 @@ serviceAccount:
   # If not set and create is true, a name is generated using the fullname template
   name:
 
-podSecurityContext: {}
-  # fsGroup: 2000
+podSecurityContext: { fsGroup: 1000 }
 
-securityContext: {}
+securityContext:
+  {}
   # capabilities:
   #   drop:
   #   - ALL
@@ -62,20 +61,23 @@ service:
 
 ingress:
   enabled: false
-  annotations: {}
+  annotations:
+    {}
     # kubernetes.io/ingress.class: nginx
     # cert-manager.io/cluster-issuer: letsencrypt-production
-  hosts: []
+  hosts:
+    []
     # - host: midgard.example.com
     #   paths:
     #   - path: /
     #     backend:
     #       serviceName: gateway
     #       servicePort: midgard
-  tls: []
-   # - secretName: midgard-tls
-   #   hosts:
-   #     - midgard.example.com
+  tls:
+    []
+    # - secretName: midgard-tls
+    #   hosts:
+    #     - midgard.example.com
 
 resources:
   limits:
