@@ -30,9 +30,8 @@ mayaDaemon:
   stagenet: mayanode:27147
 
 thorApi: thornode-daemon:1317
-thorStartBlockHeight: "11167887"
 thorDaemon:
-  enabled: false
+  enabled: true
   mainnet:
     rpc: http://thornode-daemon:27147
     grpc: thornode-daemon:9090
