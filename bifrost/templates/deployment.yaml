@@ -125,6 +125,10 @@ spec:
               value: "{{ include "bifrost.thorDaemonGRPCTLS" . }}"
             - name: THOR_START_BLOCK_HEIGHT
               value: "{{ .Values.thorStartBlockHeight }}"
+            {{- if not .Values.thorDaemon.enabled }}
+            - name: THOR_DISABLED
+              value: "true"
+            {{- end}}
             - name: BINANCE_HOST
               value: {{ include "bifrost.binanceDaemon" . }}
             - name: BINANCE_START_BLOCK_HEIGHT
@@ -133,6 +137,10 @@ spec:
               value: {{ include "bifrost.bitcoinDaemon" . }}
             - name: BTC_START_BLOCK_HEIGHT
               value: "{{ .Values.bitcoinStartBlockHeight }}"
+            {{- if not .Values.bitcoinDaemon.enabled }}
+            - name: BTC_DISABLED
+              value: "true"
+            {{- end}}
             - name: LTC_HOST
               value: {{ include "bifrost.litecoinDaemon" . }}
             - name: LTC_START_BLOCK_HEIGHT
@@ -161,39 +169,18 @@ spec:
               value: {{ include "bifrost.dashDaemon" . }}
             - name: DASH_START_BLOCK_HEIGHT
               value: "{{ .Values.dashStartBlockHeight }}"
-            {{- if not .Values.binanceDaemon.enabled }}
-            - name: BNB_DISABLED
-              value: "true"
-            {{- end}}
-            {{- if not .Values.bitcoinCashDaemon.enabled }}
-            - name: BCH_DISABLED
-              value: "true"
-            {{- end}}
-            {{- if not .Values.litecoinDaemon.enabled }}
-            - name: LTC_DISABLED
-              value: "true"
-            {{- end}}
-            {{- if not .Values.dogecoinDaemon.enabled }}
-            - name: DOGE_DISABLED
-              value: "true"
-            {{- end}}
             {{- if not .Values.dashDaemon.enabled }}
             - name: DASH_DISABLED
-              value: "true"
-            {{- end}}
-
-            {{- if not .Values.gaiaDaemon.enabled }}
-            - name: GAIA_DISABLED
-              value: "true"
-            {{- end}}
-            {{- if not .Values.avaxDaemon.enabled }}
-            - name: AVAX_DISABLED
               value: "true"
             {{- end}}
             - name: ETH_HOST
               value: {{ include "bifrost.ethereumDaemon" . }}
             - name: ETH_START_BLOCK_HEIGHT
               value: "{{ .Values.ethereumStartBlockHeight }}"
+            {{- if not .Values.ethereumDaemon.enabled }}
+            - name: ETH_DISABLED
+              value: "true"
+            {{- end}}
             - name: PEER
               value: {{ default .Values.peer .Values.global.peer }}
             - name: SIGNER_NAME
