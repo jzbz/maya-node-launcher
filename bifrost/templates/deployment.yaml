@@ -133,6 +133,10 @@ spec:
               value: {{ include "bifrost.binanceDaemon" . }}
             - name: BINANCE_START_BLOCK_HEIGHT
               value: "{{ .Values.binanceStartBlockHeight }}"
+            {{- if not .Values.binanceDaemon.enabled }}
+            - name: BNB_DISABLED
+              value: "true"
+            {{- end}}
             - name: BTC_HOST
               value: {{ include "bifrost.bitcoinDaemon" . }}
             - name: BTC_START_BLOCK_HEIGHT
@@ -145,14 +149,26 @@ spec:
               value: {{ include "bifrost.litecoinDaemon" . }}
             - name: LTC_START_BLOCK_HEIGHT
               value: "{{ .Values.litecoinStartBlockHeight }}"
+            {{- if not .Values.litecoinDaemon.enabled }}
+            - name: LTC_DISABLED
+              value: "true"
+            {{- end}}
             - name: BCH_HOST
               value: {{ include "bifrost.bitcoinCashDaemon" . }}
             - name: BCH_START_BLOCK_HEIGHT
               value: "{{ .Values.bitcoinCashStartBlockHeight }}"
+            {{- if not .Values.bitcoinCashDaemon.enabled }}
+            - name: BCH_DISABLED
+              value: "true"
+            {{- end}}
             - name: DOGE_HOST
               value: {{ include "bifrost.dogecoinDaemon" . }}
             - name: DOGE_START_BLOCK_HEIGHT
               value: "{{ .Values.dogecoinStartBlockHeight }}"
+            {{- if not .Values.dogecoinDaemon.enabled }}
+            - name: DOGE_DISABLED
+              value: "true"
+            {{- end}}
             - name: GAIA_HOST
               value: {{ include "bifrost.gaiaDaemon" . }}
             - name: GAIA_GRPC_HOST
@@ -161,10 +177,18 @@ spec:
               value: "{{ include "bifrost.gaiaDaemonGRPCTLS" . }}"
             - name: GAIA_START_BLOCK_HEIGHT
               value: "{{ .Values.gaiaStartBlockHeight }}"
+            {{- if not .Values.gaiaDaemon.enabled }}
+            - name: GAIA_DISABLED
+              value: "true"
+            {{- end}}
             - name: AVAX_HOST
               value: {{ include "bifrost.avaxDaemon" . }}
             - name: AVAX_START_BLOCK_HEIGHT
               value: "{{ .Values.avaxStartBlockHeight }}"
+            {{- if not .Values.avaxDaemon.enabled }}
+            - name: AVAX_DISABLED
+              value: "true"
+            {{- end}}
             - name: DASH_HOST
               value: {{ include "bifrost.dashDaemon" . }}
             - name: DASH_START_BLOCK_HEIGHT
