@@ -14,8 +14,14 @@ if ! node_exists; then
   die "No existing mayanode found, make sure this is the correct name"
 fi
 
-PREFIX="full"
-HEIGHT=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --no-sign-request --prefix $PREFIX/ --delimiter "/" --output json | jq -r '.CommonPrefixes[] | .Prefix | sub("full/"; "") | sub("/"; "") | tonumber' | jq -s 'sort | reverse | .[0]')
+echo "=> Select snapshot type"
+menu pruned pruned full
+PREFIX=$MENU_SELECTED
+HEIGHTS=$(aws s3api list-objects-v2 --bucket public-snapshots-mayanode --no-sign-request --prefix "$PREFIX/" --delimiter "/" --output text | awk 'ORS=" " {match($2, "[0-9]+", a)} NR > 1 {print a[0]}')
+echo "=> Select snapshot height"
+# trunk-ignore(shellcheck/SC2046,shellcheck/SC2086): Intentional word splitting
+menu $(echo $HEIGHTS | awk '{print $NF}') $HEIGHTS
+HEIGHT=$MENU_SELECTED
 
 # stop mayanode
 echo "stopping mayanode..."
@@ -53,8 +59,7 @@ kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m
 
 # recover maya snapshot
 echo "pulling maya snapshot..."
-kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp s3://public-snapshots-mayanode/$PREFIX/$HEIGHT /root/.mayanode/data/ --recursive --no-sign-request 
-
+kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp "s3://public-snapshots-mayanode/$PREFIX/$HEIGHT" /root/.mayanode/data/ --recursive --no-sign-request
 
 echo "=> ${boldgreen}Proceeding to clean up recovery pod and restart mayanode$reset"
 confirm
