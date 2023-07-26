@@ -14,6 +14,7 @@ write_dashd_config() {
   server=1
   txindex=1
   addressindex=1
+  reindex=1
   spentindex=1
   rpcconnect=0.0.0.0
   rpcuser=$SIGNER_NAME
