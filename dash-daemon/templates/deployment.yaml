@@ -30,9 +30,19 @@ spec:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: {{ .Values.image.name }}:{{ .Values.image.tag }}@sha256:{{ .Values.image.hash }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          command:
-            - /scripts/entrypoint.sh
-            - dashd
+          command: ["/scripts/entrypoint.sh"]
+          args:
+            - -printtoconsole=1
+            - -rest=1
+            - -server=1
+            - -txindex=1
+            - -spentindex=1
+            - -rpcuser=mayachain
+            - -rpcpassword=password
+            - -rpcallowip=10.0.0.0/8
+            - -bind=0.0.0.0:9999
+            - -rpcbind=0.0.0.0:9998
+            - -rpcport=9998
           env:
             - name: RPC_ALLOW_IP
               value: 10.0.0.0/8
