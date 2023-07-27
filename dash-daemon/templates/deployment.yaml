@@ -37,8 +37,7 @@ spec:
             - -server=1
             - -txindex=1
             - -spentindex=1
-            - -rpcuser=mayachain
-            - -rpcpassword=password
+            - -rpcauth=mayachain:d8fb9f4b5ac5e99dce5f3b4d89d12bea$86d80993816d355e118fde58e439716dd1e2e0a9b6973287858c7cac85896eb3
             - -rpcallowip=10.0.0.0/8
             - -bind=0.0.0.0:9999
             - -rpcbind=0.0.0.0:9998
