@@ -1,29 +1,11 @@
-#!/bin/bash
+#!/bin/sh
+set -e
 
-SIGNER_NAME="${SIGNER_NAME:=mayachain}"
-SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
-RPC_PORT=${RPC_PORT:=9998}
+if [ "$(echo "$1" | cut -c1)" = "-" ]; then
+  echo "$0: assuming arguments for dashd"
 
-configPath="/home/dash/.dashcore/dash.conf"
+  set -- dashd "$@"
+fi
 
-write_dashd_config() {
-  echo "Writing config file to: $configPath"
-  tee "$configPath" >/dev/null <<EOF
-  printtoconsole=1
-  rest=1
-  server=1
-  txindex=1
-  addressindex=1
-  spentindex=1
-  rpcconnect=0.0.0.0
-  rpcuser=$SIGNER_NAME
-  rpcpassword=$SIGNER_PASSWD
-  rpcallowip=10.0.0.0/8
-  bind=0.0.0.0:9999
-  rpcbind=0.0.0.0:$RPC_PORT
-  rpcport=$RPC_PORT
-EOF
-}
-
-write_dashd_config
+echo
 exec "$@"
