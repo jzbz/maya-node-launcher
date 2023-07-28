@@ -2,10 +2,12 @@
 
 source ./scripts/core.sh
 
-get_node_info_short
+if [ "$TYPE" != "daemons" ]; then
+  get_node_info_short
 
-if ! node_exists; then
-  die "No existing MAYANode found, make sure this is the correct name"
+  if ! node_exists; then
+    die "No existing MAYANode found, make sure this is the correct name"
+  fi
 fi
 
 display_status
@@ -13,7 +15,13 @@ display_status
 echo -e "=> Destroying a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
 echo
 echo
-warn "!!! Make sure your got your BOND back before destroying your MAYANode !!!"
+
+if [ "$TYPE" != "daemons" ]; then
+  warn "!!! Make sure you got your BOND back before destroying your MAYANode !!!"
+else
+  warn "!!! Make sure no validatora are using these daemons before destroying them !!!"
+fi
+
 confirm
 echo "=> Deleting MAYANode"
 helm delete "$NAME" -n "$NAME"

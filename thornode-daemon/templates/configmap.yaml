@@ -22,25 +22,6 @@ data:
       sleep 2
     done
 
-  set-node-keys.sh: |
-    #!/bin/sh
-
-    NODE_PUB_KEY=$(echo "$SIGNER_PASSWD" | thornode keys show thorchain --pubkey --keyring-backend file | thornode pubkey)
-    NODE_PUB_KEY_ED25519=$(echo "$SIGNER_PASSWD" | thornode ed25519)
-    VALIDATOR=$(thornode tendermint show-validator | thornode pubkey --bech cons)
-    printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | thornode tx thorchain set-node-keys "$NODE_PUB_KEY" "$NODE_PUB_KEY_ED25519" "$VALIDATOR" --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$THORNODE_SERVICE_PORT_RPC"
-
-  set-ip-address.sh: |
-    #!/bin/sh
-
-    NODE_IP_ADDRESS=${1:-$(curl -s http://whatismyip.akamai.com)}
-    printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | thornode tx thorchain set-ip-address "$NODE_IP_ADDRESS" --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$THORNODE_SERVICE_PORT_RPC"
-
-  set-version.sh: |
-    #!/bin/sh
-
-    printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | thornode tx thorchain set-version --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$THORNODE_SERVICE_PORT_RPC"
-
   pause.sh: |
     #!/bin/sh
 
@@ -65,52 +46,6 @@ data:
     #!/bin/sh
 
     printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | thornode tx thorchain ban "$1" --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$THORNODE_SERVICE_PORT_RPC"
-
-  external-ip.sh: |
-    #!/bin/bash
-    # ./external-ip.sh <host_network> <service_name> <config_map>
-    #
-    # Script to extract external ip from a service:
-    # If host network returns public ip of the node
-    # If LoadBalancer returns external IP either directly or from hostname
-    # If ClusterIP return service IP
-    # If NodePort returns node IP
-
-    apk add bind-tools
-
-    HOST_NETWORK=$1
-    SERVICE=$2
-    CONFIGMAP=$3
-
-    if [ "$HOST_NETWORK" = "true" ]; then
-      external_ip=$(curl -s http://whatismyip.akamai.com)
-    else
-      type=$(kubectl get svc "$SERVICE" -o jsonpath='{.spec.type}')
-      external_ip=""
-
-      if [ "$type" = "ClusterIP" ]; then
-        external_ip=$(kubectl get svc "$SERVICE" -o jsonpath='{.spec.clusterIP}')
-      elif [ "$type" = "NodePort" ]; then
-        external_ip=$(kubectl get nodes --selector=kubernetes.io/role!=master -o jsonpath='{.items[0].status.addresses[?(@.type=="ExternalIP")].address}')
-      elif [ "$type" = "LoadBalancer" ]; then
-        # Hack TODO remove when this is fixed here https://github.com/kubernetes/kubernetes/issues/82595
-        kubectl annotate svc "$SERVICE" service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled=false --overwrite
-        sleep 5
-        kubectl annotate svc "$SERVICE" service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled=true --overwrite
-
-        while [ -z "$external_ip" ]; do
-          echo "Waiting for load balancer external endpoint..."
-          external_ip=$(kubectl get svc "$SERVICE" -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-          if [ -z "$external_ip" ]; then
-            hostname=$(kubectl get svc "$SERVICE" -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
-            [ -n "$hostname" ] && external_ip=$(dig +short "$hostname" | sort | head -1)
-          fi
-          [ -z "$external_ip" ] && sleep 10
-        done
-      fi
-    fi
-
-    kubectl create configmap "$CONFIGMAP" --from-literal=externalIP="$external_ip" --dry-run=client -o yaml | kubectl apply -f -
 
   auto-update.sh: |
     #!/bin/bash

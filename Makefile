@@ -114,6 +114,9 @@ debug: ## Open a shell for MAYANode service mounting volume to debug
 recover-maya: ## Recover MAYANode from Maya snapshot
 	@./scripts/recover-maya.sh
 
+recover-ninerealms: ## Recover THORNode from Thor snapshot
+	@./scripts/recover-ninerealms.sh
+
 rescan-yggdrasil-utxo: ## Rescan Yggdrasil address for UTXO chains
 	@./scripts/rescan-yggdrasil-utxo.sh
 
