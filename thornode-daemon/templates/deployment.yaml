@@ -29,13 +29,6 @@ spec:
       {{- end }}
 
       initContainers:
-      - name: init-external-ip
-        image: alpine/k8s:{{ .Values.global.images.alpineK8s.tag }}@sha256:{{ .Values.global.images.alpineK8s.hash }}
-        command: ['/scripts/external-ip.sh', 'false', '{{ include "thornode-daemon.fullname" . }}', '{{ include "thornode-daemon.fullname" . }}-external-ip']
-        volumeMounts:
-        - name: scripts
-          mountPath: /scripts
-
       {{- if .Values.haltHeight }}
       - name: halt-height
         image: {{ include "thornode-daemon.image" . }}
@@ -83,11 +76,6 @@ spec:
             - name: scripts
               mountPath: /kube-scripts/
           env:
-            - name: EXTERNAL_IP
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ include "thornode-daemon.fullname" . }}-external-ip
-                  key: externalIP
             - name: VALIDATOR
               value: "false"
             - name: PEER
@@ -103,14 +91,7 @@ spec:
             - name: SIGNER_NAME
               value: {{ .Values.signer.name }}
             - name: SIGNER_PASSWD
-              {{- if default .Values.signer.passwordSecret .Values.global.passwordSecret }}
-              valueFrom:
-                secretKeyRef:
-                  name: {{ default .Values.signer.passwordSecret .Values.global.passwordSecret }}
-                  key: password
-              {{- else}}
               value: {{ .Values.signer.password }}
-              {{- end }}
             - name: CHAIN_ID
               value: {{ include "thornode-daemon.chainID" . }}
             - name: THOR_AUTO_STATE_SYNC_ENABLED
