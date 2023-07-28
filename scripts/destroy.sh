@@ -19,7 +19,7 @@ echo
 if [ "$TYPE" != "daemons" ]; then
   warn "!!! Make sure you got your BOND back before destroying your MAYANode !!!"
 else
-  warn "!!! Make sure no validatora are using these daemons before destroying them !!!"
+  warn "!!! Make sure no validators are using these daemons before destroying them !!!"
 fi
 
 confirm
