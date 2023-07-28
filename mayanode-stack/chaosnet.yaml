@@ -14,22 +14,25 @@ midgard:
     remote: ""
     size: 20Gi
 
+bitcoin-daemon:
+  enabled: true
+
+dash-daemon:
+  enabled: true
+
+ethereum-daemon:
+  enabled: true
+
 thornode-daemon:
   enabled: true
 
 binance-daemon:
   enabled: false
 
-bitcoin-daemon:
-  enabled: false
-
 litecoin-daemon:
   enabled: false
 
 bitcoin-cash-daemon:
-  enabled: false
-
-ethereum-daemon:
   enabled: false
 
 dogecoin-daemon:
@@ -42,7 +45,4 @@ avalanche-daemon:
   enabled: false
 
 binance-smart-daemon:
-  enabled: false
-
-dash-daemon:
   enabled: false
