@@ -8,6 +8,12 @@ echo "Nine Realms only provides mainnet snapshots. Continue?"
 confirm
 NET="mainnet"
 
+get_node_info_short
+
+if ! node_exists && [ "$TYPE" != "daemons" ]; then
+  die "No existing MAYANode found, make sure this is the correct name"
+fi
+
 PREFIX="thornode"
 echo "=> Select recover type"
 menu pruned pruned archive
