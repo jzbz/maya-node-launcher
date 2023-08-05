@@ -2,9 +2,9 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "gaia-daemon.fullname" . }}
+  name: {{ include "kuji-daemon.fullname" . }}
   labels:
-    {{- include "gaia-daemon.labels" . | nindent 4 }}
+    {{- include "kuji-daemon.labels" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

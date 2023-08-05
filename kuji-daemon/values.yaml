@@ -1,4 +1,4 @@
-# Default values for gaia-daemon.
+# Default values for kuji-daemon.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
@@ -7,9 +7,9 @@ net: mainnet
 replicaCount: 1
 
 image:
-  name: registry.gitlab.com/mayachain/devops/node-launcher
-  tag: gaia-daemon-8.0.1
-  hash: "15cbe95df6a4d1a7dac0ed552938f1600e7774f8a7aea76bfa6f40fda7482ebf"
+  name: https://gitlab.com/mayachain/devops/node-launcher
+  tag: kuji-daemon-10.0.2
+  hash: fb82bce7ae8d88e45e2198a7f15b00be1d7007b3516a26a4dd9343680a938901
 
 imagePullSecrets: []
 nameOverride: ""
@@ -31,20 +31,17 @@ service:
 
 ingress:
   enabled: false
-  annotations:
-    {}
+  annotations: {}
     # kubernetes.io/ingress.class: nginx
     # cert-manager.io/cluster-issuer: letsencrypt-production
-  hosts:
-    []
+  hosts: []
     # - host: midgard.example.com
     #   paths:
     #   - path: /
     #     backend:
     #       serviceName: gateway
     #       servicePort: midgard
-  tls:
-    []
+  tls: []
     # - secretName: midgard-tls
     #   hosts:
     #     - midgard.example.com
@@ -68,8 +65,7 @@ serviceAccount:
 podSecurityContext:
   fsGroup: 1000
 
-securityContext:
-  {}
+securityContext: {}
   # capabilities:
   #   drop:
   #   - ALL

@@ -1,17 +1,16 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "gaia-daemon.fullname" . }}-scripts
+  name: {{ include "kuji-daemon.fullname" . }}-scripts
 data:
   probe.sh: |
     #!/bin/bash
 
     set -euo pipefail
 
-    FILE=/root/.gaia/.probe_last_height
-    ENDPOINT=localhost:$GAIA_DAEMON_SERVICE_PORT/status
+    FILE=/root/.kuji/.probe_last_height
 
-    STATUS=$(curl -s --fail -m 20 "$ENDPOINT") || exit 1
+    STATUS=$(curl -s --fail -m 20 http://localhost:26657/status) || exit 1
     if [ ! -f "$FILE" ]; then
       echo "$STATUS" | jq -r ".result.sync_info.latest_block_height" >$FILE
       exit 1
@@ -27,40 +26,40 @@ data:
 
     set -euo pipefail
 
-    mkdir -p /root/.gaia/config
+    mkdir -p /root/.kuji/config
 
     # pull genesis if it does not exist
-    if [ ! -f "/root/.gaia/config/genesis.json" ]; then
-      cd /root/.gaia/config
-      wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz
-      gunzip genesis.cosmoshub-4.json.gz
-      mv genesis.cosmoshub-4.json genesis.json
+    if [ ! -f "/root/.kuji/config/genesis.json" ]; then
+      cd /root/.kuji/config
+      wget https://raw.githubusercontent.com/Team-Kujira/networks/master/mainnet/kaiyo-1.json
+      mv kaiyo-1.json genesis.json
     fi
 
     # pull the latest address book
-    if [ -f /root/.gaia/config/addrbook.json ]; then
-      mv /root/.gaia/config/addrbook.json /root/.gaia/config/addrbook.json.bak
-      wget -O /root/.gaia/config/addrbook.json https://quicksync.io/addrbook.cosmos.json || mv addrbook.json.bak addrbook.json
+    if [ -f /root/.kuji/config/addrbook.json ]; then
+      mv /root/.kuji/config/addrbook.json /root/.kuji/config/addrbook.json.bak
+      wget -O /root/.kuji/config/addrbook.json https://raw.githubusercontent.com/Team-Kujira/networks/master/testnet/addrbook.json || mv addrbook.json.bak addrbook.json
     else
-      wget -O /root/.gaia/config/addrbook.json https://quicksync.io/addrbook.cosmos.json
+      wget -O /root/.kuji/config/addrbook.json https://raw.githubusercontent.com/Team-Kujira/networks/master/testnet/addrbook.json
     fi
 
     # skip snapshot pull and cleanup tar if we already have a data directory
-    if [ -d "/root/.gaia/data" ]; then
+    if [ -d "/root/.kuji/data" ]; then
       echo "cleaning snapshot data..."
-      rm -f /root/.gaia/*.lz4
+      rm -f /root/.kuji/*.lz4
       exit 0
     fi
 
-    cd /root/.gaia
+    cd /root/.kuji
     apk add aria2 curl jq lz4
 
     # fetch snapshot url
-    URL=`curl -L https://quicksync.io/cosmos.json | jq -r '.[] |select(.file=="cosmoshub-4-pruned")|.url'`
+    wget $(wget -q -O - https://eu2.contabostorage.com/3a857da4bd64407caf5c7a4f9af739b7:relyte-snapshots/kujira_mainnet%2Flatest)
+    URL=`curl -L https://quicksync.io/cosmos.json | jq -r '.[] |select(.file=="kaiyo-1-pruned")|.url'`
 
     # clean stale snapshots
-    if ls /root/.gaia/cosmoshub-4-* >/dev/null 2>&1; then
-      ls /root/.gaia/cosmoshub-4-* | while read line; do
+    if ls /root/.kuji/kaiyo-1-* >/dev/null 2>&1; then
+      ls /root/.kuji/kaiyo-1-* | while read line; do
         if [ "$(basename $URL)" = "$(basename $line)" ] || [ "$(basename $URL).aria2" = "$(basename $line)" ]; then
           echo "leaving snapshot to resume: $line"
         else
@@ -75,4 +74,4 @@ data:
     lz4 -d `basename $URL` | tar xf -
 
     # cleanup
-    rm /root/.gaia/*.lz4
+    rm /root/.kuji/*.lz4

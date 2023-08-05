@@ -1,27 +1,27 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "gaia-daemon.fullname" . }}
+  name: {{ include "kuji-daemon.fullname" . }}
   labels:
-    {{- include "gaia-daemon.labels" . | nindent 4 }}
+    {{- include "kuji-daemon.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      {{- include "gaia-daemon.selectorLabels" . | nindent 6 }}
+      {{- include "kuji-daemon.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
         network-policy: external-egress-only
-        {{- include "gaia-daemon.selectorLabels" . | nindent 8 }}
+        {{- include "kuji-daemon.selectorLabels" . | nindent 8 }}
     spec:
     {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
     {{- end }}
-      serviceAccountName: {{ include "gaia-daemon.serviceAccountName" . }}
+      serviceAccountName: {{ include "kuji-daemon.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
 
@@ -38,7 +38,7 @@ spec:
           - name: scripts
             mountPath: /scripts
           - name: data
-            mountPath: /root/.gaia
+            mountPath: /root/.kuji
       containers:
       - name: {{ .Chart.Name }}
         securityContext:
@@ -47,20 +47,20 @@ spec:
         imagePullPolicy: IfNotPresent
         volumeMounts:
           - name: data
-            mountPath: /root/.gaia
+            mountPath: /root/.kuji
           - name: scripts
             mountPath: /scripts
         ports:
           - name: lcd
             containerPort: 1317
           - name: rpc
-            containerPort: {{ include "gaia-daemon.rpc" . }}
+            containerPort: {{ include "kuji-daemon.rpc" . }}
             protocol: TCP
           - name: p2p
-            containerPort: {{ include "gaia-daemon.p2p" . }}
+            containerPort: {{ include "kuji-daemon.p2p" . }}
             protocol: TCP
           - name: grpc
-            containerPort: {{ include "gaia-daemon.grpc" . }}
+            containerPort: {{ include "kuji-daemon.grpc" . }}
             protocol: TCP
         startupProbe:
           failureThreshold: 60
@@ -81,14 +81,14 @@ spec:
             path: /status
             port: rpc
         resources:
-        {{- if not (eq (include "gaia-daemon.net" . ) "mocknet") }}
+        {{- if not (eq (include "kuji-daemon.net" . ) "mocknet") }}
           {{- toYaml .Values.resources | nindent 12 }}
         {{- end }}
       volumes:
       - name: data
       {{- if and .Values.persistence.enabled (not .Values.persistence.hostPath) }}
         persistentVolumeClaim:
-          claimName: {{ if .Values.persistence.existingClaim }}{{ .Values.persistence.existingClaim }}{{- else }}{{ template "gaia-daemon.fullname" . }}{{- end }}
+          claimName: {{ if .Values.persistence.existingClaim }}{{ .Values.persistence.existingClaim }}{{- else }}{{ template "kuji-daemon.fullname" . }}{{- end }}
       {{- else if and .Values.persistence.enabled .Values.persistence.hostPath }}
         hostPath:
           path: {{ .Values.persistence.hostPath }}
@@ -98,7 +98,7 @@ spec:
       {{- end }}
       - name: scripts
         configMap:
-          name: {{ include "gaia-daemon.fullname" . }}-scripts
+          name: {{ include "kuji-daemon.fullname" . }}-scripts
           defaultMode: 0777
       {{- with .Values.nodeSelector }}
       nodeSelector:

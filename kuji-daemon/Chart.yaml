@@ -1,7 +1,7 @@
 apiVersion: v2
-name: gaia-daemon
-description: gaia Node daemon component
+name: kuji-daemon
+description: kuji Node daemon component
 type: application
 version: 0.1.0
 
-appVersion: v8.0.1
+appVersion: v10.0.1
