@@ -38,6 +38,9 @@ dependencies:
 - name: gaia-daemon
   repository: file://../gaia-daemon
   version: 0.1.0
+- name: kuji-daemon
+  repository: file://../kuji-daemon
+  version: 0.1.0
 - name: avalanche-daemon
   repository: file://../avalanche-daemon
   version: 0.1.0
