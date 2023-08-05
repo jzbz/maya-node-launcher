@@ -56,6 +56,10 @@ gaia-daemon:
   enabled: false
   fullnameOverride: gaia-daemon
 
+kuji-daemon:
+  enabled: false
+  fullnameOverride: kuji-daemon
+
 avalanche-daemon:
   enabled: false
   fullnameOverride: avalanche-daemon
