@@ -2,16 +2,15 @@
 # Build
 ########################################################################################
 
-FROM golang:1.18-bullseye AS build
+FROM golang:1.20-bullseye AS build
 
 WORKDIR /app
+COPY version /version
 
-ARG SRC_COMMIT=890ab3aa2e5788537b0d2ebc9bafdc968340e0e5
-ARG TAG=v8.0.1
 RUN git init && \
-  git remote add origin https://github.com/cosmos/gaia && \
-  git fetch --depth 1 origin $TAG && \
-  git checkout $SRC_COMMIT && \
+  git remote add origin https://github.com/Team-Kujira/core && \
+  git fetch --depth 1 origin "v$(cat /version)" && \
+  git checkout v0.8.5 && \
   make build
 
 
@@ -22,7 +21,7 @@ RUN git init && \
 FROM debian:bullseye-slim
 RUN apt-get update && apt-get install --no-install-recommends -y curl jq && \
   rm -rf /var/lib/apt/lists/*
-COPY --from=build /app/build/gaiad /gaiad
+COPY --from=build /app/build/kujirad /kujirad
 COPY entrypoint.sh /entrypoint.sh
-COPY app.toml /etc/gaia/app.toml
+COPY app.toml /etc/kuji/app.toml
 CMD ["/entrypoint.sh"]
