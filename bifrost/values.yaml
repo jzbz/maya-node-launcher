@@ -96,6 +96,18 @@ gaiaDaemon:
     grpcTLS: false
   testnet: {}
 
+kujiDaemon:
+  enabled: false
+  mainnet:
+    rpc: http://kuji-daemon:26657
+    grpc: kuji-daemon:9090
+    grpcTLS: false
+  stagenet:
+    rpc: http://kuji-daemon:26657
+    grpc: kuji-daemon:9090
+    grpcTLS: false
+  testnet: {}
+  
 dashDaemon:
   enabled: true
   mainnet: dash-daemon:9998
