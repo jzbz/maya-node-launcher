@@ -129,7 +129,7 @@ get_node_info_short() {
 get_node_service() {
   [ "$SERVICE" != "" ] && return
   echo "=> Select MAYANode service"
-  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon dogecoin-daemon gaia-daemon avalanche-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
+  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon dogecoin-daemon gaia-daemon kuji-daemon avalanche-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
   SERVICE=$MENU_SELECTED
   echo
 }
@@ -438,6 +438,7 @@ deploy_fullnode() {
     --set bitcoin-daemon.enabled=false,bitcoin-cash-daemon.enabled=false \
     --set litecoin-daemon.enabled=false,ethereum-daemon.enabled=false \
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
+    --set dogecoin-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false \
     --set avalanche-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
@@ -452,6 +453,7 @@ deploy_fullnode() {
     --set bitcoin-daemon.enabled=false,bitcoin-cash-daemon.enabled=false \
     --set litecoin-daemon.enabled=false,ethereum-daemon.enabled=false \
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
+    --set dogecoin-daemon.enabled=false,kuji-daemon.enabled=false \
      --set dash-daemon.enabled=false \
     --set avalanche-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
