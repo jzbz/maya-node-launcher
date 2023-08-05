@@ -31,6 +31,12 @@ bifrost:
       rpc: http://gaia-daemon.daemons.svc.cluster.local:26657
       grpc: gaia-daemon.daemons.svc.cluster.local:9090
       grpcTLS: false
+  kujiDaemon:
+    enabled: true
+    mainnet:
+      rpc: http://kuji-daemon.daemons.svc.cluster.local:26657
+      grpc: kuji-daemon.daemons.svc.cluster.local:9090
+      grpcTLS: false
   avaxDaemon:
     mainnet: http://avalanche-daemon.daemons.svc.cluster.local:9650/ext/bc/C/rpc
 
@@ -54,6 +60,9 @@ dogecoin-daemon:
   enabled: false
 
 gaia-daemon:
+  enabled: false
+
+kuji-daemon:
   enabled: false
 
 avalanche-daemon:
