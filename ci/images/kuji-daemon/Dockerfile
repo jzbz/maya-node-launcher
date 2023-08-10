@@ -6,11 +6,12 @@ FROM golang:1.20-bullseye AS build
 
 WORKDIR /app
 COPY version /version
+ARG COMMIT=d33460ef8f50a1d76eea97e8d819f55034250e4a
 
 RUN git init && \
   git remote add origin https://github.com/Team-Kujira/core && \
   git fetch --depth 1 origin "v$(cat /version)" && \
-  git checkout v0.8.5 && \
+  git checkout $COMMIT && \
   make build
 
 

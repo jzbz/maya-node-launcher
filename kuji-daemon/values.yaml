@@ -8,8 +8,8 @@ replicaCount: 1
 
 image:
   name: https://gitlab.com/mayachain/devops/node-launcher
-  tag: kuji-daemon-10.0.2
-  hash: fb82bce7ae8d88e45e2198a7f15b00be1d7007b3516a26a4dd9343680a938901
+  tag: kuji-daemon-test
+  hash: sha256:8e46dd7708b4bcce7ff0be04555070dad86437a997a03c3f7e459edfe9471c2f
 
 imagePullSecrets: []
 nameOverride: ""
