@@ -45,7 +45,7 @@ image:
   repository: registry.gitlab.com/mayachain/devops/node-launcher
   tag: thornode-daemon-1.119.0
   hash: fe2b31e2c47a6350dd654227da047abb699745facaa3afdfd62ee4dabe0aa527
-  pullPolicy: Always
+  pullPolicy: IfNotPresent
 
 imagePullSecrets: []
 nameOverride: ""
