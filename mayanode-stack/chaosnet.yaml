@@ -1,6 +1,6 @@
 global:
-  tag: mainnet-1.106.0
-  hash: 9dafb8b187d750301c314bffda8f71fa4810b68dab75f677fc16822bbad107c7
+  tag: mainnet-1.106.1
+  hash: 4635363ab214285376d4f55cb3b179e4b82d395aa67cf9df35041b4503d430f5
 
 mayanode:
   haltHeight:
