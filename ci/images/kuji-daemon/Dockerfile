@@ -24,7 +24,7 @@ RUN git init \
   && git remote add origin https://github.com/Team-Kujira/core \
   && git fetch --depth 1 origin "v$(cat /version)" \
   && git checkout $COMMIT \
-  && LEDGER_ENABLED=false LINK_STATICALLY=true make build
+  && BUILD_TAGS=muslc LEDGER_ENABLED=false LINK_STATICALLY=true make build
 
 ########################################################################################
 # Deploy
