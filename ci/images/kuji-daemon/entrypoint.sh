@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # initialize config
-if [[ ! -f "/root/.kuji/config/app.toml" ]]; then
+if [[ ! -f "/root/.kujira/config/app.toml" ]]; then
 	cp /etc/kuji/app.toml /root/.kuji/config/app.toml
 fi
 
