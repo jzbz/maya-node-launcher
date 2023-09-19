@@ -31,9 +31,10 @@ RUN git init \
 ########################################################################################
 
 FROM debian:bullseye-slim
-RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-tools \
+RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-tools ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 COPY --from=build /app/build/kujirad /kujirad
 COPY entrypoint.sh /entrypoint.sh
 COPY app.toml /etc/kuji/app.toml
+RUN /kujirad config chain-id kaiyo-1
 CMD ["/entrypoint.sh"]
