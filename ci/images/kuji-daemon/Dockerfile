@@ -31,7 +31,7 @@ RUN git init \
 ########################################################################################
 
 FROM debian:bullseye-slim
-RUN apt-get update && apt-get install --no-install-recommends -y curl jq \
+RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-tools \
   && rm -rf /var/lib/apt/lists/*
 COPY --from=build /app/build/kujirad /kujirad
 COPY entrypoint.sh /entrypoint.sh
