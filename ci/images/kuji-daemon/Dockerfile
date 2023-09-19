@@ -6,7 +6,7 @@ FROM golang:1.19.7-alpine AS build
 
 WORKDIR /app
 COPY version /version
-ARG COMMIT=ba5487e970c867c2e08c87d2a3afa3cd3cada7ab
+ARG COMMIT=8679ca51ea03dfbf08ec110366b6b0d6bd29ee4b
 ARG ARCH=x86_64
 
 RUN apk add git make gcc build-base ca-certificates linux-headers
@@ -31,11 +31,15 @@ RUN git init \
 ########################################################################################
 
 FROM debian:bullseye-slim
-RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-tools ca-certificates \
+RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-tools ca-certificates lz4 wget \
   && rm -rf /var/lib/apt/lists/*
+# If testing download snapshots locally and uncomment either for testing
+# COPY kujira_14225844.tar.lz4 /kujira.tar.lz4
+# COPY kjnodes.tar.lz4 /kujira.tar.lz4
 COPY --from=build /app/build/kujirad /kujirad
 COPY entrypoint.sh /entrypoint.sh
 COPY app.toml /etc/kuji/app.toml
-RUN /kujirad config chain-id kaiyo-1
+EXPOSE 26657 26656 1317
+
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["/kujirad", "start"]
