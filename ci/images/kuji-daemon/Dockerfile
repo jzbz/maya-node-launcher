@@ -37,4 +37,5 @@ COPY --from=build /app/build/kujirad /kujirad
 COPY entrypoint.sh /entrypoint.sh
 COPY app.toml /etc/kuji/app.toml
 RUN /kujirad config chain-id kaiyo-1
-CMD ["/entrypoint.sh"]
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/kujirad", "start"]
