@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-if [[ -z "$NET" ]]; then
+if [[ -z $NET ]]; then
   NET="mainnet"
 fi
 
