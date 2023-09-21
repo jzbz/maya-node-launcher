@@ -26,52 +26,37 @@ data:
 
     set -euo pipefail
 
-    mkdir -p /root/.kuji/config
+    mkdir -p /root/.kujira/config
+
+    apk add aria2 curl jq lz4
 
     # pull genesis if it does not exist
-    if [ ! -f "/root/.kuji/config/genesis.json" ]; then
-      cd /root/.kuji/config
+    if [ ! -f "/root/.kujira/config/genesis.json" ]; then
+      cd /root/.kujira/config
       wget https://raw.githubusercontent.com/Team-Kujira/networks/master/mainnet/kaiyo-1.json
       mv kaiyo-1.json genesis.json
     fi
 
-    # pull the latest address book
-    if [ -f /root/.kuji/config/addrbook.json ]; then
-      mv /root/.kuji/config/addrbook.json /root/.kuji/config/addrbook.json.bak
-      wget -O /root/.kuji/config/addrbook.json https://raw.githubusercontent.com/Team-Kujira/networks/master/testnet/addrbook.json || mv addrbook.json.bak addrbook.json
-    else
-      wget -O /root/.kuji/config/addrbook.json https://raw.githubusercontent.com/Team-Kujira/networks/master/testnet/addrbook.json
-    fi
-
+    curl -fsSL -o /root/.kujira/config/addrbook.json https://snapshots.polkachu.com/addrbook/kujira/addrbook.json
     # skip snapshot pull and cleanup tar if we already have a data directory
-    if [ -d "/root/.kuji/data" ]; then
+    if [ -d "/root/.kujira/data" ]; then
       echo "cleaning snapshot data..."
-      rm -f /root/.kuji/*.lz4
+      rm -f /root/.kujira/*.lz4
       exit 0
     fi
 
-    cd /root/.kuji
-    apk add aria2 curl jq lz4
+    pwd
 
-    # fetch snapshot url
-    wget $(wget -q -O - https://eu2.contabostorage.com/3a857da4bd64407caf5c7a4f9af739b7:relyte-snapshots/kujira_mainnet%2Flatest)
-    URL=`curl -L https://quicksync.io/cosmos.json | jq -r '.[] |select(.file=="kaiyo-1-pruned")|.url'`
+    URL="https://snapshots.polkachu.com/snapshots/kujira/kujira_14252741.tar.lz4"
 
-    # clean stale snapshots
-    if ls /root/.kuji/kaiyo-1-* >/dev/null 2>&1; then
-      ls /root/.kuji/kaiyo-1-* | while read line; do
-        if [ "$(basename $URL)" = "$(basename $line)" ] || [ "$(basename $URL).aria2" = "$(basename $line)" ]; then
-          echo "leaving snapshot to resume: $line"
-        else
-          echo "cleaning stale snapshot: $line"
-          rm $line
-        fi
-      done
+    if [ -z "$snapshot" ]; then
+      URL="$snapshot"
     fi
+    curl -o snapshot_latest.tar.lz4 -L $URL
 
-    # pull snapshot
-    aria2c -c -x5 $URL
-    lz4 -d `basename $URL` | tar xf -
+    if lz4 -d -c snapshot_latest.tar.lz4 | tar -x -C /root/.kujira; then
+      echo "Decompression succeeded."
+    else
+      echo "Decompression failed, but continuing script execution."
+    fi    
 
-    # cleanup
-    rm /root/.kuji/*.lz4

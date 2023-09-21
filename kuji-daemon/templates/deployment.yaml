@@ -38,7 +38,10 @@ spec:
           - name: scripts
             mountPath: /scripts
           - name: data
-            mountPath: /root/.kuji
+            mountPath: /root/.kujira
+        env:
+          - name: snapshot
+            value: {{ .Values.snapshot }}
       containers:
       - name: {{ .Chart.Name }}
         securityContext:
@@ -47,7 +50,7 @@ spec:
         imagePullPolicy: IfNotPresent
         volumeMounts:
           - name: data
-            mountPath: /root/.kuji
+            mountPath: /root/.kujira
           - name: scripts
             mountPath: /scripts
         ports:
