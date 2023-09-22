@@ -8,7 +8,7 @@ data:
 
     set -euo pipefail
 
-    FILE=/root/.kuji/.probe_last_height
+    FILE=/root/.kujira/.probe_last_height
 
     STATUS=$(curl -s --fail -m 20 http://localhost:26657/status) || exit 1
     if [ ! -f "$FILE" ]; then
@@ -47,7 +47,7 @@ data:
 
     pwd
 
-    URL="https://snapshots.polkachu.com/snapshots/kujira/kujira_14252741.tar.lz4"
+    URL="https://snapshots.polkachu.com/snapshots/kujira/kujira_14306637.tar.lz4"
 
     if [ -z "$snapshot" ]; then
       URL="$snapshot"

@@ -31,10 +31,12 @@ if [[ $NET == "mainnet" ]]; then
   curl -fsSL -o /root/.kujira/config/addrbook.json https://snapshots.polkachu.com/addrbook/kujira/addrbook.json
 fi
 
-if [ "$(echo "$1" | cut -c1)" = "-" ]; then
-  echo "$0: assuming arguments for kujirad"
+exec /kujirad start --log_format json --rpc.laddr tcp://0.0.0.0:26657 --x-crisis-skip-assert-invariants "$@"
 
-  set -- /kujirad start "$@"
-fi
+# if [ "$(echo "$1" | cut -c1)" = "-" ]; then
+#   echo "$0: assuming arguments for kujirad"
 
-exec "$@"
+#   set -- /kujirad start "$@"
+# fi
+
+# exec "$@"

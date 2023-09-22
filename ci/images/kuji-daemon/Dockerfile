@@ -40,4 +40,3 @@ COPY app.toml /etc/kuji/app.toml
 EXPOSE 26657 26656 1317
 
 ENTRYPOINT ["/entrypoint.sh"]
-CMD ["/kujirad", "start"]
