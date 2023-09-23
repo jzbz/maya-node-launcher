@@ -9,11 +9,11 @@ replicaCount: 1
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: kuji-daemon-0.8.8
-  hash: 7fa78a81ea451dbfd9ab2a7b4a0b03bfc8fd1906b407fecb4b64ce7f7ca73105
+  hash: e892ff3296c25f0fff016820936307a44cf77a9bb48efb559d16687df0e4ca28
 
 
 
-snapshot: https://snapshots.polkachu.com/snapshots/kujira/kujira_14306637.tar.lz4
+snapshot: https://snapshots.polkachu.com/snapshots/kujira/kujira_kujira_14333532.tar.lz4
   # AutoStake 19th Sep snapshot
   #https://snapshots.autostake.com/kaiyo-1/kaiyo-1-Sep-19.tar.lz4
   # Polkachu snapshot

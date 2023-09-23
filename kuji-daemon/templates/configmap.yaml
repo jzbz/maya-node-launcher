@@ -47,7 +47,7 @@ data:
 
     pwd
 
-    URL="https://snapshots.polkachu.com/snapshots/kujira/kujira_14306637.tar.lz4"
+    URL="https://snapshots.polkachu.com/snapshots/kujira/kujira_kujira_14333532.tar.lz4"
 
     if [ -z "$snapshot" ]; then
       URL="$snapshot"

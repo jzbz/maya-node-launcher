@@ -37,6 +37,5 @@ RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-too
 COPY --from=build /app/build/kujirad /kujirad
 COPY entrypoint.sh /entrypoint.sh
 COPY app.toml /etc/kuji/app.toml
-EXPOSE 26657 26656 1317
 
 ENTRYPOINT ["/entrypoint.sh"]
