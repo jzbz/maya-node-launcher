@@ -45,11 +45,10 @@ data:
       exit 0
     fi
 
-    pwd
-
-    URL="https://snapshots.polkachu.com/snapshots/kujira/kujira_kujira_14333532.tar.lz4"
-
-    if [ -z "$snapshot" ]; then
+    URL="https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/kuji/snapshot_latest.tar.lz4"
+    echo "snap"
+    echo "$snapshot"
+    if [! -z "$snapshot" ]; then
       URL="$snapshot"
     fi
     curl -o snapshot_latest.tar.lz4 -L $URL
