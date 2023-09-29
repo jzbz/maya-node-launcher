@@ -20,7 +20,7 @@ if [[ ! -f "/root/.kujira/config/genesis.json" ]]; then
   rm -rf /root/.kujira/config/genesis.json
 
   if [[ $NET == "mainnet" ]]; then
-    curl -fsSL -o /etc/kuji/genesis.json https://raw.githubusercontent.com/Team-Kujira/networks/master/mainnet/kaiyo-1.json 
+    curl -fsSL -o /etc/kuji/genesis.json https://raw.githubusercontent.com/Team-Kujira/networks/master/mainnet/kaiyo-1.json
     cp /etc/kuji/genesis.json /root/.kujira/config/genesis.json
   fi
 fi
