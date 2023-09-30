@@ -181,7 +181,7 @@ spec:
             - name: GAIA_DISABLED
               value: "true"
             {{- end}}
-	          - name: KUJI_HOST
+            - name: KUJI_HOST
               value: {{ include "bifrost.kujiDaemon" . }}
             - name: KUJI_GRPC_HOST
               value: {{ include "bifrost.kujiDaemonGRPC" . }}
