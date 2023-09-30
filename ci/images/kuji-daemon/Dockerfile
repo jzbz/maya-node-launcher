@@ -8,9 +8,9 @@ WORKDIR /app
 COPY version /version
 ARG COMMIT=ba5487e970c867c2e08c87d2a3afa3cd3cada7ab
 ARG ARCH=x86_64
-
+# hadolint ignore=DL3018
 RUN apk update \
-&& apk add --no-cache git=2.42.0-r0 make=4.4.1-r2 gcc=10.3.1_git20210424-r2 build-base=0.5-r3 ca-certificates=20230506-r0 linux-headers=6.5-r0
+&& apk add --no-cache git make gcc build-base ca-certificates linux-headers
 
 
 # See https://github.com/CosmWasm/wasmvm/releases
