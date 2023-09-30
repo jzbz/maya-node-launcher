@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "kuji-daemon.fullname" . }}
+  labels:
+    {{- include "kuji-daemon.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - name: rpc
+      port: {{ include "kuji-daemon.rpc" . }}
+      targetPort: rpc
+      protocol: TCP
+    - name: p2p
+      port: {{ include "kuji-daemon.p2p" . }}
+      targetPort: p2p
+      protocol: TCP
+    - name: grpc
+      port: {{ include "kuji-daemon.grpc" . }}
+      targetPort: grpc
+      protocol: TCP
+  selector:
+    {{- include "kuji-daemon.selectorLabels" . | nindent 4 }}

@@ -156,6 +156,18 @@ spec:
             - name: GAIA_DISABLED
               value: "true"
             {{- end}}
+            - name: KUJI_HOST
+              value: {{ include "bifrost.kujiDaemon" . }}
+            - name: KUJI_GRPC_HOST
+              value: {{ include "bifrost.kujiDaemonGRPC" . }}
+            - name: KUJI_GRPC_TLS
+              value: "{{ include "bifrost.kujiDaemonGRPCTLS" . }}"
+            - name: KUJI_START_BLOCK_HEIGHT
+              value: "{{ .Values.kujiStartBlockHeight }}"
+            {{- if not .Values.kujiDaemon.enabled }}
+            - name: KUJI_DISABLED
+              value: "true"
+            {{- end}}
             - name: AVAX_HOST
               value: {{ include "bifrost.avaxDaemon" . }}
             - name: AVAX_START_BLOCK_HEIGHT

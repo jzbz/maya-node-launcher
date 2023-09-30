@@ -235,6 +235,19 @@ Gaia
 {{- end -}}
 
 {{/*
+Kuji
+*/}}
+{{- define "bifrost.kujiDaemon" -}}
+{{- index (index .Values.kujiDaemon (include "bifrost.net" .)) "rpc" -}}
+{{- end -}}
+{{- define "bifrost.kujiDaemonGRPC" -}}
+{{- index (index .Values.kujiDaemon (include "bifrost.net" .)) "grpc" -}}
+{{- end -}}
+{{- define "bifrost.kujiDaemonGRPCTLS" -}}
+{{- index (index .Values.kujiDaemon (include "bifrost.net" .)) "grpcTLS" -}}
+{{- end -}}
+
+{{/*
 Ethereum
 */}}
 {{- define "bifrost.ethereumDaemon" -}}

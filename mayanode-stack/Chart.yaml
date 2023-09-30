@@ -70,6 +70,11 @@ dependencies:
     repository: file://../gaia-daemon
     version: 0.1.0
     condition: gaia-daemon.enabled
+  
+  - name: kuji-daemon
+    repository: file://../kuji-daemon
+    version: 0.1.0
+    condition: kuji-daemon.enabled
 
   - name: avalanche-daemon
     repository: file://../avalanche-daemon

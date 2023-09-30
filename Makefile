@@ -57,13 +57,13 @@ pods: ## Get MAYANode Kubernetes pods
 pre-install: pull update-dependencies ## Pre deploy steps for a MAYANode (secret creation)
 	@./scripts/pre-install.sh
 
-install: pull update-dependencies ## Deploy a MAYANode
+install: update-dependencies ## Deploy a MAYANode
 	@./scripts/install.sh
 
 recycle: pull update-dependencies ## Destroy and recreate a MAYANode recycling existing daemons to avoid re-sync
 	@./scripts/recycle.sh
 
-update: pull update-dependencies ## Update a MAYANode to latest version
+update: update-dependencies ## Update a MAYANode to latest version
 	@./scripts/update.sh
 
 status: ## Display current status of your MAYANode

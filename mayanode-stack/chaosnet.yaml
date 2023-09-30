@@ -41,6 +41,9 @@ dogecoin-daemon:
 gaia-daemon:
   enabled: false
 
+kuji-daemon:
+  enabled: false
+
 avalanche-daemon:
   enabled: false
 
