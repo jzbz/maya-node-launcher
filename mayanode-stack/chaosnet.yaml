@@ -23,6 +23,9 @@ dash-daemon:
 ethereum-daemon:
   enabled: true
 
+kuji-daemon:
+  enabled: true
+
 thornode-daemon:
   enabled: true
 
@@ -39,9 +42,6 @@ dogecoin-daemon:
   enabled: false
 
 gaia-daemon:
-  enabled: false
-
-kuji-daemon:
   enabled: false
 
 avalanche-daemon:
