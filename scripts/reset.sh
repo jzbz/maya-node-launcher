@@ -59,7 +59,7 @@ case $SERVICE in
   kuji-daemon)
     kubectl scale -n "$NAME" --replicas=0 deploy/kuji-daemon --timeout=5m
     kubectl wait --for=delete pods -l app.kubernetes.io/name=kuji-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
-    kubectl run -n "$NAME" -it reset-kuji --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /root/.kuji/data"], "name": "reset-kuji", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root/.kuji", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "kuji-daemon"}}]}}'
+    kubectl run -n "$NAME" -it reset-kuji --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /root/.kuji/data"], "name": "reset-kuji", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root/.kujira", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "kuji-daemon"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/kuji-daemon --timeout=5m
     ;;
 
