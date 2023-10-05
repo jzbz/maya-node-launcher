@@ -23,6 +23,7 @@ dash-daemon:
 ethereum-daemon:
   enabled: true
 
+kujiStartBlockHeight: "14375050"
 kuji-daemon:
   enabled: true
 
