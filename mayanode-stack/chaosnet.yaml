@@ -1,6 +1,6 @@
 global:
-  tag: mainnet-1.107.0
-  hash: 28c92400c587c77f3fc150c37e32c96d83c4dcf8fdfac98c9b8016332a9dc03c
+  tag: mainnet-1.107.1
+  hash: b5d1c4d9a9a19fb0fa98daff0ddc72b9537ca54030e8ea16c0382c1a34bcfe5a
 
 mayanode:
   haltHeight:
@@ -23,7 +23,7 @@ dash-daemon:
 ethereum-daemon:
   enabled: true
 
-kujiStartBlockHeight: "14375050"
+kujiStartBlockHeight: "14657974"
 kuji-daemon:
   enabled: true
 
