@@ -96,6 +96,7 @@ gaiaDaemon:
     grpcTLS: false
   testnet: {}
 
+kujiStartBlockHeight: "14657974"
 kujiDaemon:
   enabled: true
   mainnet:
