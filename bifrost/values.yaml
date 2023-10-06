@@ -97,7 +97,7 @@ gaiaDaemon:
   testnet: {}
 
 kujiDaemon:
-  enabled: false
+  enabled: true
   mainnet:
     rpc: http://kuji-daemon:26657
     grpc: kuji-daemon:9090
@@ -107,7 +107,7 @@ kujiDaemon:
     grpc: kuji-daemon:9090
     grpcTLS: false
   testnet: {}
-  
+
 dashDaemon:
   enabled: true
   mainnet: dash-daemon:9998
