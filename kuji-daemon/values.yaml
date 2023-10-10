@@ -13,13 +13,11 @@ image:
   pullPolicy: Always
 
 snapshot:
-  # https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/kuji/snapshot_latest.tar.lz4
+  https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/kuji/snapshot_latest.tar.lz4
   # AutoStake 19th Sep snapshot
   #https://snapshots.autostake.com/kaiyo-1/kaiyo-1-Sep-19.tar.lz4
   # Polkachu snapshot
-  https://snapshots.polkachu.com/snapshots/kujira/kujira_14722945.tar.lz4
-
-state_sync: "http://a5ebf292a45ba41c9b86bb49266786bf-2042153781.us-east-2.elb.amazonaws.com:26657"
+  # https://snapshots.polkachu.com/snapshots/kujira/kujira_14722945.tar.lz4
 
 imagePullSecrets: []
 nameOverride: ""
