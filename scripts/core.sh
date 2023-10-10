@@ -434,11 +434,11 @@ deploy_fullnode() {
     $args $EXTRA_ARGS \
     --set global.mnemonicSecret=mayanode-mnemonic \
     --set global.net="$NET" \
-    --set midgard.enabled=true,bifrost.enabled=false,binance-daemon.enabled=false \
+    --set midgard.enabled=false,bifrost.enabled=false,binance-daemon.enabled=false \
     --set bitcoin-daemon.enabled=false,bitcoin-cash-daemon.enabled=false \
     --set litecoin-daemon.enabled=false,ethereum-daemon.enabled=false \
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
-    --set dogecoin-daemon.enabled=false,kuji-daemon.enabled=false \
+    --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false \
     --set avalanche-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
@@ -453,7 +453,7 @@ deploy_fullnode() {
     --set bitcoin-daemon.enabled=false,bitcoin-cash-daemon.enabled=false \
     --set litecoin-daemon.enabled=false,ethereum-daemon.enabled=false \
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
-    --set dogecoin-daemon.enabled=false,kuji-daemon.enabled=false \
+    --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false \
     --set avalanche-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
