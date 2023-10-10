@@ -31,6 +31,8 @@ if [[ $NET == "mainnet" ]]; then
   curl -fsSL -o /root/.kujira/config/addrbook.json https://snapshots.polkachu.com/addrbook/kujira/addrbook.json
 fi
 
+sed -i '/^\[fastsync\]/,/version = "v0"/ s/version = "v0"/version = "v2"/' /root/.kujira/config/config.toml
+
 exec /kujirad start --log_format json --rpc.laddr tcp://0.0.0.0:26657 --x-crisis-skip-assert-invariants "$@"
 
 # if [ "$(echo "$1" | cut -c1)" = "-" ]; then

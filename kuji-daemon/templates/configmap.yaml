@@ -37,6 +37,22 @@ data:
       mv kaiyo-1.json genesis.json
     fi
 
+    # # If state sync is specified sync from rpc
+    # if [ -n "$STATE_SYNC" ]; then
+    #   LATEST_HEIGHT=$(curl -s $STATE_SYNC/block | jq -r .result.block.header.height)
+    #   TRUST_HEIGHT=$((LATEST_HEIGHT - 2000))
+    #   TRUST_HASH=$(curl -s "$STATE_SYNC/block?height=$TRUST_HEIGHT" | jq -r .result.block_id.hash)
+    #   sed -i.bak -E "s|^(enable[[:space:]]+=[[:space:]]+).*$|\1true| ; \
+    #     s|^(rpc_servers[[:space:]]+=[[:space:]]+).*$|\1\"$STATE_SYNC,$STATE_SYNC\"| ; \
+    #     s|^(trust_height[[:space:]]+=[[:space:]]+).*$|\1$TRUST_HEIGHT| ; \
+    #     s|^(trust_hash[[:space:]]+=[[:space:]]+).*$|\1\"$TRUST_HASH\"|" "$HOME/.kujira/config/config.toml"
+    # # if state sync gets disable we need to restore the previous config
+    # else
+    #   if [ -f /root/.kujira/config/config.toml.bak ]; then
+    #     mv /root/.kujira/config/config.toml.bak /roote/.kujira/config/config.toml
+    #   fi
+    # fi
+
     curl -fsSL -o /root/.kujira/config/addrbook.json https://snapshots.polkachu.com/addrbook/kujira/addrbook.json
     # skip snapshot pull and cleanup tar if we already have a data directory
     if [ -d "/root/.kujira/data" ]; then
@@ -46,10 +62,9 @@ data:
     fi
 
     URL="https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/kuji/snapshot_latest.tar.lz4"
-    echo "snap"
-    echo "$snapshot"
-    if [! -z "$snapshot" ]; then
-      URL="$snapshot"
+    echo "Using snapshot $SNAPSHOT"
+    if [ -n "$SNAPSHOT" ]; then
+      URL="$SNAPSHOT"
     fi
     curl -o snapshot_latest.tar.lz4 -L $URL
 

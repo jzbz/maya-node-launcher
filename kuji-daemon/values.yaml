@@ -17,6 +17,9 @@ snapshot:
   #https://snapshots.autostake.com/kaiyo-1/kaiyo-1-Sep-19.tar.lz4
   # Polkachu snapshot
   #https://snapshots.polkachu.com/snapshots/kujira/kujira_14306637.tar.lz4
+
+state_sync: "http://a5ebf292a45ba41c9b86bb49266786bf-2042153781.us-east-2.elb.amazonaws.com:26657"
+
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
