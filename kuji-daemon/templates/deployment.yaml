@@ -40,8 +40,10 @@ spec:
           - name: data
             mountPath: /root/.kujira
         env:
-          - name: snapshot
+          - name: SNAPSHOT
             value: {{ .Values.snapshot }}
+          - name: STATE_SYNC
+            value: {{ .Values.state_sync }}
       containers:
       - name: {{ .Chart.Name }}
         securityContext:
