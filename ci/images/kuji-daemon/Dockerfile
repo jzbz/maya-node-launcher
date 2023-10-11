@@ -6,7 +6,7 @@ FROM golang:1.19.7-alpine AS build
 
 WORKDIR /app
 COPY version /version
-ARG COMMIT=ba5487e970c867c2e08c87d2a3afa3cd3cada7ab
+ARG COMMIT=a80053547c6d168d45746026832e4d2342b44f6d
 ARG ARCH=x86_64
 # hadolint ignore=DL3018
 RUN apk update \
