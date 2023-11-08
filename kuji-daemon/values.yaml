@@ -8,16 +8,18 @@ replicaCount: 1
 
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
-  tag: kuji-daemon-0.9.1
-  hash: 880ba6ce03e0d9c53d341fbc4a5bed89f93460034b888a6d47a60773fa87928d
+  tag: kuji-daemon-0.9.1-1
+  hash: 6681e02bd699bfd15f49db6f90e1b81c68931ba1d8f0894565431cad73395296
   pullPolicy: Always
 
 snapshot:
-  https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/kuji/snapshot_latest.tar.lz4
+  ""
+  # Default when empty
+  # https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/kuji/snapshot_latest.tar.lz4
   # AutoStake 19th Sep snapshot
   #https://snapshots.autostake.com/kaiyo-1/kaiyo-1-Sep-19.tar.lz4
   # Polkachu snapshot
-  # https://snapshots.polkachu.com/snapshots/kujira/kujira_14722945.tar.lz4
+  # https://snapshots.polkachu.com/snapshots/kujira/kujira_15312206.tar.lz4
 
 imagePullSecrets: []
 nameOverride: ""

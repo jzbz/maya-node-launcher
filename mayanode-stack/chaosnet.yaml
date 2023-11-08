@@ -15,19 +15,19 @@ midgard:
     size: 20Gi
 
 bitcoin-daemon:
-  enabled: true
+  enabled: false
 
 dash-daemon:
-  enabled: true
+  enabled: false
 
 ethereum-daemon:
-  enabled: true
+  enabled: false
 
 kuji-daemon:
-  enabled: true
+  enabled: false
 
 thornode-daemon:
-  enabled: true
+  enabled: false
 
 binance-daemon:
   enabled: false
@@ -42,7 +42,7 @@ dogecoin-daemon:
   enabled: false
 
 gaia-daemon:
-  enabled: false
+  enabled: true
 
 avalanche-daemon:
   enabled: false

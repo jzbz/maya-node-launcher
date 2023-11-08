@@ -8,8 +8,8 @@ replicaCount: 1
 
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
-  tag: gaia-daemon-8.0.1
-  hash: "15cbe95df6a4d1a7dac0ed552938f1600e7774f8a7aea76bfa6f40fda7482ebf"
+  tag: gaia-daemon-13.0.0
+  hash: 3b8db9faf61c33a5a26f13d399e3056d8619f07d1d72720c9e05bf531a331d68
 
 imagePullSecrets: []
 nameOverride: ""
