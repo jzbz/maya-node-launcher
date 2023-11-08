@@ -35,7 +35,7 @@ RUN git init \
 
 FROM debian:bullseye-slim
 # hadolint ignore=DL3008
-RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-tools ca-certificates lz4 wget \
+RUN apt-get update && apt-get install --no-install-recommends -y curl jq net-tools ca-certificates lz4 wget vim \
   && rm -rf /var/lib/apt/lists/*
 COPY --from=build /app/build/kujirad /kujirad
 COPY entrypoint.sh /entrypoint.sh

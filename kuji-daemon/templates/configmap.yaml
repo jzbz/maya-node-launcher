@@ -10,7 +10,7 @@ data:
 
     FILE=/root/.kujira/.probe_last_height
 
-    STATUS=$(curl -s --fail -m 20 http://localhost:26657/status) || exit 1
+    STATUS=$(curl -s --fail -m 20 http://localhost:{{ include "kuji-daemon.rpc" . }}/status) || exit 1
     if [ ! -f "$FILE" ]; then
       echo "$STATUS" | jq -r ".result.sync_info.latest_block_height" >$FILE
       exit 1
