@@ -50,6 +50,11 @@ spec:
             mountPath: /root/.gaia
           - name: scripts
             mountPath: /scripts
+        env:
+          - name: RPC_PORT
+            value: "{{ include "gaia-daemon.rpc" . }}"
+          - name: GRPC_PORT
+            value: "{{ include "gaia-daemon.grpc" . }}"
         ports:
           - name: lcd
             containerPort: 1317

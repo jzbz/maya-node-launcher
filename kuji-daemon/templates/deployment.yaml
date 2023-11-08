@@ -55,6 +55,11 @@ spec:
             mountPath: /root/.kujira
           - name: scripts
             mountPath: /scripts
+        env:
+          - name: RPC_PORT
+            value: "{{ include "kuji-daemon.rpc" . }}"
+          - name: GRPC_PORT
+            value: "{{ include "kuji-daemon.grpc" . }}"
         ports:
           - name: lcd
             containerPort: 1317
