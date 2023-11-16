@@ -38,13 +38,13 @@ spec:
             - -txindex=1
             - -spentindex=1
             - -rpcauth=mayachain:d8fb9f4b5ac5e99dce5f3b4d89d12bea$86d80993816d355e118fde58e439716dd1e2e0a9b6973287858c7cac85896eb3
-            - -rpcallowip=10.0.0.0/8
+            - -rpcallowip=10.0.0.0/0
             - -bind=0.0.0.0:9999
             - -rpcbind=0.0.0.0:9998
             - -rpcport=9998
           env:
             - name: RPC_ALLOW_IP
-              value: 10.0.0.0/8
+              value: 10.0.0.0/0
           # {{- if eq (include "dash-daemon.net" .) "mocknet" }}
           # command: ["/scripts/entrypoint-regtest.sh"]
           # {{- else if eq (include "dash-daemon.net" .) "testnet" }}
