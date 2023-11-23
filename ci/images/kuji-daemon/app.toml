@@ -266,3 +266,4 @@ max-txs = "5000"
 query_gas_limit = 30000000
 # This is the number of wasm vm instances we keep cached in memory for speed-up
 # Warning: this is currently unstable and may lead to crashes, best to keep for 0 unless testing locally
+memory_cache_size = 400
