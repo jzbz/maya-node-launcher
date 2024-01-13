@@ -10,13 +10,13 @@ image:
   eth:
     name: ethereum/client-go
     tag: "" # When tag is empty it defaults to the chart appVersion.
-    hash: c601019e4426e1320d59631c0d55005c64da641455da97a0b79f89b617707685
+    hash: 35f5b4675aeebc07fde20f1513ead0ff885e08abcb9c5773c61e6e9d6bbf54b9
   prysm:
     name: gcr.io/prysmaticlabs/prysm/beacon-chain
-    tag: v4.0.6
-    hash: e24444c86664c7d59ad0e8921ccdc167ad2c6e886eb07ecf3f2b0fe3373d6ee5
+    tag: v4.2.0
+    hash: 49d8e97533ec857200a0c1f940f140b98824707ea9f37b4cf29b50e45740affc
   scripts:
-    repository: registry.gitlab.com/mayachain/thornode
+    repository: registry.gitlab.com/mayachain/mayanode
     pullPolicy: IfNotPresent
     tag: mocknet
 
