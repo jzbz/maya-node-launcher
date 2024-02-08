@@ -1,4 +1,4 @@
-FROM registry.gitlab.com/thorchain/thornode:mocknet-1.127.1@sha256:7d030adc51bf9e32a23ead15f2ad13f3f7f4ba3df7ac0009d8a3ffa77be821e1
+FROM registry.gitlab.com/thorchain/thornode:mocknet-1.127.2@sha256:f29a2bb11bd7c9aa5f7c2b918cc98a3d4c4e2e23a793ef7514df11a3292778f9
 
 COPY fullnode.sh /scripts
 
