@@ -2,42 +2,52 @@
 
 set -e
 
+# check the xmllint command is available
+if ! command -v xmllint >/dev/null 2>&1; then
+  echo "=> xmllint command not found, please install libxml2 and/or libxml2-utils"
+  exit 1
+fi
+
+NET=mainnet
+
 source ./scripts/core.sh
 
-echo "Nine Realms only provides mainnet snapshots. Continue?"
-confirm
-NET="mainnet"
+# get_node_info_short
 
-get_node_info_short
+# trunk-ignore(shellcheck/SC2310)
+# if ! node_exists; then
+#   die "No existing thornode-daemon found, make sure this is the correct name"
+# fi
 
-if ! node_exists && [ "$TYPE" != "daemons" ]; then
-  die "No existing MAYANode found, make sure this is the correct name"
-fi
+# select snapshot provider
+PROVIDER="https://snapshots.ninerealms.com"
+read -r -p "=> Enter provider [${PROVIDER}]: " provider
+PROVIDER=${provider:-${PROVIDER}}
+echo
 
-PREFIX="thornode"
-echo "=> Select recover type"
-menu pruned pruned archive
-if [ "$MENU_SELECTED" = "pruned" ]; then
-  PREFIX="$PREFIX/pruned"
-fi
-
+# get all available snapshot heights
 HEIGHTS=$(
-  curl -s "https://storage.googleapis.com/storage/v1/b/public-snapshots-ninerealms/o?delimiter=%2F&prefix=$PREFIX/" |
-    jq -r ".prefixes | map(match(\"$PREFIX/([0-9]+)/\").captures[0].string) | map(tonumber) | sort | reverse | map(tostring) | join(\" \")"
+  set -o pipefail
+  curl -s "${PROVIDER}/snapshots?prefix=thornode" |
+    xmllint --xpath '//*[local-name()="Contents"]/*[local-name()="Key"]/text()' - |
+    grep -oE '[0-9]+' |
+    sort -nr |
+    head -n 10
 )
-LATEST_HEIGHT=$(echo "$HEIGHTS" | awk '{print $1}')
+readarray -t HEIGHTS <<<"${HEIGHTS}"
+
 echo "=> Select block height to recover"
 # shellcheck disable=SC2068
-menu "$LATEST_HEIGHT" ${HEIGHTS[@]}
-HEIGHT=$MENU_SELECTED
+menu "${HEIGHTS[0]}" ${HEIGHTS[@]}
+HEIGHT=${MENU_SELECTED}
 
-echo "=> Recovering height Nine Realms snapshot at height $HEIGHT in thornode-daemon in $boldgreen$NAME$reset"
+echo "=> Recovering snapshot at height ${HEIGHT} on thornode-daemon in ${boldgreen}${NAME}${reset}"
 confirm
 
 # stop thornode-daemon
 echo "stopping thornode-daemon..."
-kubectl scale -n "$NAME" --replicas=0 deploy/thornode-daemon --timeout=5m
-kubectl wait --for=delete pods -l app.kubernetes.io/name=thornode-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
+kubectl scale -n "${NAME}" --replicas=0 deploy/thornode-daemon --timeout=5m
+kubectl wait --for=delete pods -l app.kubernetes.io/name=thornode-daemon -n "${NAME}" --timeout=5m >/dev/null 2>&1 || true
 
 # create recover pod
 echo "creating recover pod"
@@ -50,7 +60,7 @@ metadata:
 spec:
   containers:
   - name: recover
-    image: google/cloud-sdk@sha256:f94bacf262ad8f5e7173cea2db3d969c43b938a036e3c6294036c3d96261f2f4
+    image: alpine:latest@sha256:4edbd2beb5f78b1014028f4fbb99f3237d9561100b6881aabbf5acce2c4f9454
     command:
       - tail
       - -f
@@ -68,26 +78,26 @@ EOF
 echo "waiting for recover pod to be ready..."
 kubectl wait --for=condition=ready pods/recover-thornode-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1
 
-# note to user on resume
-echo "${boldyellow}If the snapshot fails to sync resume by re-running the make target.$reset"
+echo "installing dependencies..."
+kubectl exec -n "${NAME}" -it recover-thornode-daemon -- sh -c 'apk update && apk add aria2 pv'
 
-# unset gcloud account to access public bucket in GKE clusters with workload identity
-kubectl exec -n "$NAME" -it recover-thornode-daemon -- /bin/sh -c 'gcloud config set account none'
+echo "pulling snapshot..."
+kubectl exec -n "${NAME}" -it recover-thornode-daemon -- aria2c \
+  --split=16 --max-concurrent-downloads=16 --max-connection-per-server=16 \
+  --continue --min-split-size=100M --out="/root/${HEIGHT}.tar.gz" \
+  "${PROVIDER}/snapshots/thornode/${HEIGHT}.tar.gz"
 
-# recover nine realms snapshot
-echo "pulling nine realms snapshot..."
-kubectl exec -n "$NAME" -it recover-thornode-daemon -- gsutil -m rsync -r -d \
-  "gs://public-snapshots-ninerealms/$PREFIX/$HEIGHT/" /root/.thornode/data/
+echo "extracting snapshot..."
+kubectl exec -n "${NAME}" -it recover-thornode-daemon -- sh -c "pv \"/root/${HEIGHT}.tar.gz\" | tar xzf - -C /root/.thornode/"
 
-echo "repeat sync pass in case of errors..."
-kubectl exec -n "$NAME" -it recover-thornode-daemon -- gsutil rsync -r -d \
-  "gs://public-snapshots-ninerealms/$PREFIX/$HEIGHT/" /root/.thornode/data/
+echo "removing snapshot..."
+kubectl exec -n "${NAME}" -it recover-thornode-daemon -- rm -rf "/root/${HEIGHT}.tar.gz"
 
-echo "=> ${boldgreen}Proceeding to clean up recovery pod and restart thornode-daemon$reset"
+echo "=> ${boldgreen}Proceeding to clean up recovery pod and restart thornode-daemon${reset}"
 confirm
 
 echo "cleaning up recover pod"
-kubectl -n "$NAME" delete pod/recover-thornode-daemon
+kubectl -n "${NAME}" delete pod/recover-thornode-daemon
 
 # start thornode-daemon
-kubectl scale -n "$NAME" --replicas=1 deploy/thornode-daemon --timeout=5m
+kubectl scale -n "${NAME}" --replicas=1 deploy/thornode-daemon --timeout=5m
