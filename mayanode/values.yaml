@@ -18,6 +18,9 @@ signer:
 peer:
 peerApi:
 
+telemetry:
+  enabled: true
+
 # See docs/Matanode-Snapshot-Recovery-and-Storage-Management.md for details.
 statesync:
   auto: false
