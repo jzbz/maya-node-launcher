@@ -118,6 +118,8 @@ spec:
               {{- end }}
             - name: CHAIN_ID
               value: {{ include "mayanode.chainID" . }}
+            - name: MAYA_COSMOS_TELEMETRY_ENABLED
+              value: "{{ .Values.telemetry.enabled }}"
             - name: MAYA_AUTO_STATE_SYNC_ENABLED
               value: "{{ .Values.statesync.auto }}"
             - name: MAYA_COSMOS_STATE_SYNC_SNAPSHOT_INTERVAL

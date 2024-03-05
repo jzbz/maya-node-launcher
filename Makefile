@@ -170,6 +170,9 @@ destroy-loki: ## Uninstall Loki logs management stack
 install-prometheus: repos ## Install/Update Prometheus/Grafana stack
 	@./scripts/install-prometheus.sh
 
+update-prometheus: repos
+	@helm upgrade prometheus prometheus-community/kube-prometheus-stack -n prometheus-system -f ./prometheus/values.yaml
+
 destroy-prometheus: ## Uninstall Prometheus/Grafana stack
 	@./scripts/destroy-prometheus.sh
 
