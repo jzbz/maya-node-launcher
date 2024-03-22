@@ -8,37 +8,25 @@ Some node operators may desire to run multiple validators within the same cluste
 NAME=daemons TYPE=daemons NET=mainnet make install
 ```
 
-2. On a separate branch, add the following to the values to `thornode-stack/chaosnet.yaml`
+2. On a separate branch, add the following to the values to `mayanode-stack/chaosnet.yaml`
 
 ```yaml
 # point bifrost at shared daemons
 bifrost:
-  binanceDaemon:
-    mainnet: http://binance-daemon.daemons.svc.cluster.local:27147
   bitcoinDaemon:
     mainnet: bitcoin-daemon.daemons.svc.cluster.local:8332
-  litecoinDaemon:
-    mainnet: litecoin-daemon.daemons.svc.cluster.local:9332
   bitcoinCashDaemon:
     mainnet: bitcoin-cash-daemon.daemons.svc.cluster.local:8332
-  dogecoinDaemon:
-    mainnet: dogecoin-daemon.daemons.svc.cluster.local:22555
   ethereumDaemon:
     mainnet: http://ethereum-daemon.daemons.svc.cluster.local:8545
-  gaiaDaemon:
-    enabled: true
-    mainnet:
-      rpc: http://gaia-daemon.daemons.svc.cluster.local:26657
-      grpc: gaia-daemon.daemons.svc.cluster.local:9090
-      grpcTLS: false
   kujiDaemon:
     enabled: true
     mainnet:
       rpc: http://kuji-daemon.daemons.svc.cluster.local:26657
       grpc: kuji-daemon.daemons.svc.cluster.local:9090
       grpcTLS: false
-  avaxDaemon:
-    mainnet: http://avalanche-daemon.daemons.svc.cluster.local:9650/ext/bc/C/rpc
+  arbitrumDaemon:
+    mainnet: http://arbitrum-daemon.daemons.svc.cluster.local:8547
 
 # disable all daemons in node namespace
 binance-daemon:
