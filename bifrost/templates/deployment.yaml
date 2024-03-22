@@ -192,6 +192,14 @@ spec:
             - name: ETH_DISABLED
               value: "true"
             {{- end}}
+            - name: ARB_HOST
+              value: {{ include "bifrost.arbitrumDaemon" . }}
+            - name: ARB_START_BLOCK_HEIGHT
+              value: "{{ .Values.arbitrumStartBlockHeight }}"
+            {{- if not .Values.arbitrumDaemon.enabled }}
+            - name: ARB_DISABLED
+              value: "true"
+            {{- end}}
             - name: PEER
               value: {{ default .Values.peer .Values.global.peer }}
             - name: SIGNER_NAME

@@ -84,6 +84,13 @@ ethereumDaemon:
   mocknet: http://ethereum-daemon:8545
   stagenet: http://ethereum-daemon:8545
 
+arbitrumDaemon:
+  enabled: true
+  mainnet: http://arbitrum-daemon:8545
+  testnet: http://arbitrum-daemon:8545
+  mocknet: http://arbitrum-daemon:8545
+  stagenet: http://arbitrum-daemon:8545
+
 gaiaDaemon:
   enabled: false
   mainnet:

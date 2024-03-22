@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "arbitrum-daemon.fullname" . }}
+  labels:
+    {{- include "arbitrum-daemon.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "arbitrum-daemon.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        network-policy: external-egress-only
+        {{- include "arbitrum-daemon.selectorLabels" . | nindent 8 }}
+    spec:
+    {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+
+      serviceAccountName: {{ include "arbitrum-daemon.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: {{ .Values.image.name }}:{{ include "daemon.tag" . }}@sha256:{{ .Values.image.hash }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -ac
+            - |
+              set -ex;
+              exec nitro \
+              {{- if .Values.nitro.prune }}
+                 --init.prune=full \
+              {{- end }}
+                 --init.url={{ .Values.nitro.snapshotUrl }} \
+                 --init.download-path=/home/user/.arbitrum \
+                 --persistent.chain=/home/user/.arbitrum/data \
+                 --persistent.global-config=/home/user/.arbitrum \
+                 --parent-chain.connection.url={{ .Values.nitro.config.parentChainUrl }} \
+                 --parent-chain.blob-client.beacon-url={{ .Values.nitro.config.BeaconChainUrl }} \
+                 --chain.id={{ .Values.nitro.config.chain }} \
+                 --http.api={{ .Values.nitro.config.httpRpc.api }} \
+                 --http.addr={{ .Values.nitro.config.httpRpc.addr }} \
+                 --http.vhosts={{ .Values.nitro.config.httpRpc.vhosts }} \
+                 --http.corsdomain={{ .Values.nitro.config.httpRpc.cors }} \
+                 --metrics \
+                 --metrics-server.addr={{ .Values.nitro.config.metrics.addr }}
+
+          volumeMounts:
+            - name: data
+              mountPath: /home/user/.arbitrum
+          ports:
+            - name: rpc
+              containerPort: {{ .Values.service.port }}
+              protocol: TCP
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - "killall5 2 && sleep 30" # SIGINT and give 30s for main process to terminate
+          readinessProbe:
+            httpGet:
+              port: {{ .Values.service.port }}
+              path: /         
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+
+      volumes:
+        - name: data
+        {{- if and .Values.persistence.enabled (not .Values.persistence.hostPath) }}
+          persistentVolumeClaim:
+            claimName: {{ if .Values.persistence.existingClaim }}{{ .Values.persistence.existingClaim }}{{- else }}{{ template "arbitrum-daemon.fullname" . }}{{- end }}
+        {{- else }}
+          emptyDir: {}
+        {{- end }}
+        - name: scripts
+          configMap:
+            name: {{ include "arbitrum-daemon.fullname" . }}-scripts
+            defaultMode: 0777
+
+    {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}

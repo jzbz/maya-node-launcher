@@ -81,11 +81,12 @@ dependencies:
     version: 0.1.0
     condition: avalanche-daemon.enabled
 
-  - name: binance-smart-daemon
-    repository: file://../binance-smart-daemon
-    version: 0.1.0
-    condition: binance-smart-daemon.enabled
   - name: dash-daemon
     repository: file://../dash-daemon
     version: 0.1.0
     condition: dash-daemon.enabled
+
+  - name: arbitrum-daemon
+    repository: file://../arbitrum-daemon
+    version: 0.1.0
+    condition: arbitrum-daemon.enabled

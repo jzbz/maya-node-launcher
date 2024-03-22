@@ -42,3 +42,6 @@ binance-smart-daemon:
 
 dash-daemon:
   enabled: true
+
+arbitrum-daemon:
+  enabled: true
