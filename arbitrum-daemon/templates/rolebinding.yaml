@@ -1,0 +1,16 @@
+{{- if .Values.serviceAccount.create -}}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "arbitrum-daemon.fullname" . }}
+  labels:
+{{ include "arbitrum-daemon.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "arbitrum-daemon.fullname" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "arbitrum-daemon.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+{{- end -}}
