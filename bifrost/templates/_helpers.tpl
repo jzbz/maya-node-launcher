@@ -255,6 +255,13 @@ Ethereum
 {{- end -}}
 
 {{/*
+Arbitrum
+*/}}
+{{- define "bifrost.arbitrumDaemon" -}}
+{{ index .Values.arbitrumDaemon (include "bifrost.net" .) }}
+{{- end -}}
+
+{{/*
 Avalanche
 */}}
 {{- define "bifrost.avaxDaemon" -}}

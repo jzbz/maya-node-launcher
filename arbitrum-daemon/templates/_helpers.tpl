@@ -1,0 +1,106 @@
+{{/* vim: set filetype=mustache: */}}
+{{/*
+Expand the name of the chart.
+*/}}
+{{- define "arbitrum-daemon.name" -}}
+{{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{/*
+Create a default fully qualified app name.
+We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
+If release name contains chart name it will be used as a full name.
+*/}}
+{{- define "arbitrum-daemon.fullname" -}}
+{{- if .Values.fullnameOverride -}}
+{{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+{{- $name := default .Chart.Name .Values.nameOverride -}}
+{{- if contains $name .Release.Name -}}
+{{- .Release.Name | trunc 63 | trimSuffix "-" -}}
+{{- else -}}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Create chart name and version as used by the chart label.
+*/}}
+{{- define "arbitrum-daemon.chart" -}}
+{{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{/*
+Common labels
+*/}}
+{{- define "arbitrum-daemon.labels" -}}
+helm.sh/chart: {{ include "arbitrum-daemon.chart" . }}
+{{ include "arbitrum-daemon.selectorLabels" . }}
+app.kubernetes.io/version: {{ include "daemon.tag" . | quote }}
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- end -}}
+
+{{/*
+Selector labels
+*/}}
+{{- define "arbitrum-daemon.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "arbitrum-daemon.name" . }}
+app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end -}}
+
+{{/*
+Create the name of the service account to use
+*/}}
+{{- define "arbitrum-daemon.serviceAccountName" -}}
+{{- if .Values.serviceAccount.create -}}
+    {{ default (include "arbitrum-daemon.fullname" .) .Values.serviceAccount.name }}
+{{- else -}}
+    {{ default "default" .Values.serviceAccount.name }}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Tag
+*/}}
+{{- define "daemon.tag" -}}
+    {{ .Values.image.tag | default .Chart.AppVersion }}
+{{- end -}}
+
+{{- define "arbitrum-daemon.componentLabelFor" -}}
+app.kubernetes.io/component: {{ . }}
+{{- end }}
+{{/*
+Net
+*/}}
+{{- define "arbitrum-daemon.net" -}}
+{{- default .Values.net .Values.global.net -}}
+{{- end -}}
+
+
+{{/*
+Generate the array of options for nitro
+ */}}
+{{- define "arbitrum-daemon.computedArgs" -}}
+{{- $args := list
+"--persistent.chain=/storage/data"
+"--persistent.global-config=/storage"
+}}
+{{- with .config }}
+{{- $args = concat $args (list (print "--parent-chain.connection.url=" .parentChainUrl)) }}
+{{- $args = concat $args (list (print "--chain.id=" .chain)) }}
+{{- $args = concat $args (list (print "--http.api=" .httpRpc.api)) }}
+{{- $args = concat $args (list (print "--http.addr=" .httpRpc.addr)) }}
+{{- $args = concat $args (list (print "--http.vhosts=" .httpRpc.vhosts)) }}
+{{- $args = concat $args (list (print "--http.corsdomain=" .httpRpc.cors)) }}
+{{- if not (empty .classicUrl) }}
+{{- $args = concat $args (list (print "--execution.rpc.classic-redirect=" .classicUrl)) }}
+{{- end }}
+{{- if .metrics.enabled }}
+{{- $args = concat $args (list "--metrics" (print "--metrics-server.addr=" .metrics.addr)) }}
+{{- end }}
+{{- $args = concat $args .defaultArgs }}
+{{- $args = concat $args .extraArgs }}
+{{- end }}
+{{ dict "computedArgs" $args | toJson }}
+{{- end }}

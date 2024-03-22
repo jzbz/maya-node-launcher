@@ -1,0 +1,125 @@
+# Default values for arbitrum-daemon.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+net: mainnet
+
+replicaCount: 1
+
+image:
+  name: offchainlabs/nitro-node
+  tag: "v2.3.2-064fa11"
+  hash: "48b569fc05d8ff822f42d758a265ec1e2c8d329cb717495d4435dd12844846c3"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name:
+
+nitro:
+  # -- Nitro configuration parameters
+  config:
+    prune: false
+    # -- Chain ID, 42161 for Arbitrum One
+    chain: 42161
+    # -- RPC URL to L1 chain (ethereum)
+    parentChainUrl: "http://ethereum-daemon:8545"
+    # -- RPC URL Beacon
+    BeaconChainUrl: "http://ethereum-daemon:3500"
+    httpRpc:
+      # -- Enabled APIs
+      api: net,web3,eth,debug
+      # -- Listen address
+      addr: 0.0.0.0
+      # -- Allowed vhosts
+      vhosts: "*"
+      # -- Allowed CORS domains
+      cors: "*"
+    # -- Metrics parameters
+    metrics:
+      # -- Listen address
+      addr: 0.0.0.0
+
+    # -- Enabled default arguments on the chart
+    defaultArgs:
+      - "--execution.caching.archive"
+
+    # -- Additional CLI arguments to pass to `nitro`
+    extraArgs: []
+
+  # -- Extra labels to attach to the Pod for matching against
+  extraLabels: {}
+
+  # -- URL for snapshot to download and extract to restore state
+  snapshotUrl: "https://snapshot.arbitrum.foundation/arb1/nitro-pruned.tar"
+
+podSecurityContext:
+  fsGroup: 1000
+
+securityContext:
+  {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port: 8547
+
+ingress:
+  enabled: false
+  annotations:
+    {}
+    # kubernetes.io/ingress.class: nginx
+    # cert-manager.io/cluster-issuer: letsencrypt-production
+  hosts:
+    []
+    # - host: midgard.example.com
+    #   paths:
+    #   - path: /
+    #     backend:
+    #       serviceName: gateway
+    #       servicePort: midgard
+  tls:
+    []
+    # - secretName: midgard-tls
+    #   hosts:
+    #     - midgard.example.com
+
+persistence:
+  enabled: true
+  size: 6Ti
+  accessMode: ReadWriteOnce
+  # storageClass: "-"
+  #
+  #
+resources:
+  limits:
+    # cpu: 12
+    # memory: 64Gi
+  requests:
+    # NOTE: Usage is dependent on how many Bifrosts leverage the daemon, nodes using shared daemons may require more.
+    cpu: 1.5
+    memory: 10Gi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# necessary for lint
+global:
+  images:
+    alpine:
+      tag: foo
+      hash: bar

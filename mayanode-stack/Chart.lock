@@ -44,11 +44,11 @@ dependencies:
 - name: avalanche-daemon
   repository: file://../avalanche-daemon
   version: 0.1.0
-- name: binance-smart-daemon
-  repository: file://../binance-smart-daemon
-  version: 0.1.0
 - name: dash-daemon
   repository: file://../dash-daemon
   version: 0.1.0
-digest: sha256:fc479d3055e3ca4ee9b1087807690b418edcddfac515b2d5a6ea898e2d9ad7e1
-generated: "2023-08-09T19:25:22.364711066-06:00"
+- name: arbitrum-daemon
+  repository: file://../arbitrum-daemon
+  version: 0.1.0
+digest: sha256:35fbbbb1b9cb04625ec95996b17120d4d8af8239b5e9f5607c8396749e415a12
+generated: "2024-03-06T17:15:42.352009415-06:00"

@@ -71,3 +71,7 @@ binance-smart-daemon:
 dash-daemon:
   enabled: false
   fullnameOverride: dash-daemon
+
+arbitrum-daemon:
+  enabled: false
+  fullnameOverride: arbitrum-daemon
