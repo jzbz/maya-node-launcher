@@ -97,7 +97,7 @@ ingress:
 
 persistence:
   enabled: true
-  size: 6Ti
+  size: 3Ti
   accessMode: ReadWriteOnce
   # storageClass: "-"
   #
