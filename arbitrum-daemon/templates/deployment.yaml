@@ -36,9 +36,7 @@ spec:
             - |
               set -ex;
               exec nitro \
-              {{- if .Values.nitro.prune }}
-                 --init.prune=full \
-              {{- end }}
+              {{- if .Values.nitro.config.prune }}--init.prune=full \{{- end }}
                  --init.url={{ .Values.nitro.snapshotUrl }} \
                  --init.download-path=/home/user/.arbitrum \
                  --persistent.chain=/home/user/.arbitrum/data \
