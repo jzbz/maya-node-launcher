@@ -74,6 +74,7 @@ data:
       keepalive_timeout  65;
 
       proxy_cache_path  /var/cache/nginx/mayanode levels=1:2 keys_zone=mayanode:10m;
+      proxy_cache_path  /var/cache/nginx/bifrost levels=1:2 keys_zone=bifrost:10m;
 
       limit_conn_zone $server_name zone=rpc_conn:10m;
       limit_req_zone $binary_remote_addr zone=rpc_req:10m rate=1r/s;
@@ -87,12 +88,32 @@ data:
       }
 
       {{- if .Values.validator }}
+      limit_req_zone $binary_remote_addr zone=bifrost_api:10m rate=1r/s;
       server {
         listen {{ .Values.service.port.bifrost.api }};
         location / {
           proxy_set_header Host $http_host;
           proxy_http_version 1.1;
-          proxy_pass http://bifrost:{{ .Values.service.port.bifrost.api }};
+          limit_req zone=bifrost_api;
+          proxy_ignore_client_abort on;
+
+          proxy_cache bifrost;
+          proxy_cache_lock on;
+          proxy_cache_lock_timeout 1m;
+          proxy_cache_lock_age 1m;
+          proxy_cache_valid 200 1m;
+
+          location = /ping {
+            proxy_pass http://bifrost:{{ .Values.service.port.bifrost.api }};
+          }
+          location = /p2pid {
+            proxy_pass http://bifrost:{{ .Values.service.port.bifrost.api }};
+          }
+          location ~ ^/status/(p2p|scanner|signing)$ {
+            proxy_cache_valid any 1m;
+            add_header X-Cache-Status $upstream_cache_status always;
+            proxy_pass http://bifrost:{{ .Values.service.port.bifrost.api }};
+          }
         }
       }
       {{- end }}
@@ -154,16 +175,19 @@ data:
           proxy_hide_header Access-Control-Allow-Methods;
           proxy_hide_header Access-Control-Allow-Headers;
           proxy_hide_header Access-Control-Allow-Credentials;
+          proxy_hide_header Access-Control-Expose-Headers;
           add_header Access-Control-Allow-Origin '*' always;
           add_header Access-Control-Allow-Credentials true always;
           add_header Access-Control-Allow-Methods 'GET,OPTIONS,POST' always;
           add_header Access-Control-Allow-Headers 'Accept,Authorization,Cache-Control,Content-Type,DNT,If-Modified-Since,Keep-Alive,Origin,User-Agent,X-Requested-With,X-Token-Auth,X-Mx-ReqToken,X-Requested-With' always;
+          add_header Access-Control-Expose-Headers 'X-Mayachain-Height,X-Mayachain-Time' always;
 
           if ($request_method = 'OPTIONS') {
             add_header Access-Control-Allow-Origin '*' always;
             add_header Access-Control-Allow-Credentials true always;
             add_header Access-Control-Allow-Methods 'GET,OPTIONS,POST' always;
             add_header Access-Control-Allow-Headers 'Accept,Authorization,Cache-Control,Content-Type,DNT,If-Modified-Since,Keep-Alive,Origin,User-Agent,X-Requested-With,X-Token-Auth,X-Mx-ReqToken,X-Requested-With' always;
+            add_header Access-Control-Expose-Headers 'X-Mayachain-Height,X-Mayachain-Time' always;
             add_header 'Access-Control-Max-Age' 1728000 always;
             add_header 'Content-Type' 'text/plain; charset=utf-8' always;
             add_header 'Content-Length' 0 always;
@@ -192,12 +216,14 @@ data:
           add_header Access-Control-Allow-Credentials true always;
           add_header Access-Control-Allow-Methods 'GET,OPTIONS,POST' always;
           add_header Access-Control-Allow-Headers 'Accept,Authorization,Cache-Control,Content-Type,DNT,If-Modified-Since,Keep-Alive,Origin,User-Agent,X-Requested-With,X-Token-Auth,X-Mx-ReqToken,X-Requested-With' always;
+          add_header Access-Control-Expose-Headers 'X-Mayachain-Height,X-Mayachain-Time' always;
 
           if ($request_method = 'OPTIONS') {
             add_header Access-Control-Allow-Origin '*' always;
             add_header Access-Control-Allow-Credentials true always;
             add_header Access-Control-Allow-Methods 'GET,OPTIONS,POST' always;
             add_header Access-Control-Allow-Headers 'Accept,Authorization,Cache-Control,Content-Type,DNT,If-Modified-Since,Keep-Alive,Origin,User-Agent,X-Requested-With,X-Token-Auth,X-Mx-ReqToken,X-Requested-With' always;
+            add_header Access-Control-Expose-Headers 'X-Mayachain-Height,X-Mayachain-Time' always;
             add_header 'Access-Control-Max-Age' 1728000 always;
             add_header 'Content-Type' 'text/plain; charset=utf-8' always;
             add_header 'Content-Length' 0 always;
