@@ -39,12 +39,24 @@ spec:
             - -rpcallowip=10.0.0.0/8
             - -rpcbind=0.0.0.0
             - -rpcauth=mayachain:d8fb9f4b5ac5e99dce5f3b4d89d12bea$86d80993816d355e118fde58e439716dd1e2e0a9b6973287858c7cac85896eb3
+            # Bitcoin 26.0 disables the creation of non-descriptor BDB wallets by
+            # default. The new wallet format is not currently supported by any of the
+            # other UTXO forks and it requires addresses to be imported differently via
+            # descriptors. We'll hold forced upgrade until version 27, which should mark
+            # the migratewallet non-experimental (which we can use to migrate at init).
+            - -deprecatedrpc=create_bdb
           {{- else }} # mainnet / stagenet
           args:
             - -txindex
             - -rpcallowip=10.0.0.0/8
             - -rpcbind=0.0.0.0
             - -rpcauth=mayachain:d8fb9f4b5ac5e99dce5f3b4d89d12bea$86d80993816d355e118fde58e439716dd1e2e0a9b6973287858c7cac85896eb3
+            # Bitcoin 26.0 disables the creation of non-descriptor BDB wallets by
+            # default. The new wallet format is not currently supported by any of the
+            # other UTXO forks and it requires addresses to be imported differently via
+            # descriptors. We'll hold forced upgrade until version 27, which should mark
+            # the migratewallet non-experimental (which we can use to migrate at init).
+            - -deprecatedrpc=create_bdb
           {{- end }}
           volumeMounts:
             - name: data
