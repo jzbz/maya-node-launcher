@@ -27,8 +27,8 @@ logLevel: info
 
 image:
   name: registry.gitlab.com/mayachain/midgard
-  tag: 2.18.3
-  hash: bbefe720bc173488945fac2acb00e1fa27b766037507f7ec123924afbe71e7e4
+  tag: 2.18.4
+  hash: b8ed8a0e204523930c6b470e5638cf900d9794b60aea647ba876a3538c30b249
 
 timescaleDbImage:
   repository: timescale/timescaledb
