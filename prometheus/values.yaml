@@ -3710,168 +3710,45 @@ grafana:
                       "mode": "palette-classic"
                     },
                     "custom": {
-                      "axisCenteredZero": false,
-                      "axisColorMode": "text",
-                      "axisLabel": "",
-                      "axisPlacement": "auto",
-                      "fillOpacity": 88,
-                      "gradientMode": "none",
                       "hideFrom": {
                         "legend": false,
                         "tooltip": false,
                         "viz": false
-                      },
-                      "lineWidth": 1,
-                      "scaleDistribution": {
-                        "type": "linear"
-                      },
-                      "thresholdsStyle": {
-                        "mode": "off"
                       }
                     },
-                    "mappings": [],
-                    "thresholds": {
-                      "mode": "absolute",
-                      "steps": [
-                        {
-                          "color": "green",
-                          "value": null
-                        },
-                        {
-                          "color": "red",
-                          "value": 80
-                        }
-                      ]
-                    }
+                    "mappings": []
                   },
                   "overrides": []
                 },
                 "gridPos": {
-                  "h": 11,
-                  "w": 24,
+                  "h": 16,
+                  "w": 10,
                   "x": 0,
                   "y": 0
                 },
-                "id": 11,
-                "interval": "15min",
+                "id": 10,
                 "options": {
-                  "barRadius": 0,
-                  "barWidth": 0.7,
-                  "fullHighlight": false,
-                  "groupWidth": 0.7,
+                  "displayLabels": [],
                   "legend": {
-                    "calcs": [
-                      "sum"
-                    ],
-                    "displayMode": "table",
-                    "placement": "right",
-                    "showLegend": true
-                  },
-                  "orientation": "auto",
-                  "showValue": "never",
-                  "stacking": "normal",
-                  "tooltip": {
-                    "mode": "multi",
-                    "sort": "none"
-                  },
-                  "xTickLabelRotation": 0,
-                  "xTickLabelSpacing": -100
-                },
-                "targets": [
-                  {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "prometheus"
-                    },
-                    "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash[15m])) by (address) - sum(increase(mayanode_point_slash_refund[15m])) by (address), 1)>0",
-                    "legendFormat": "__auto",
-                    "range": true,
-                    "refId": "A"
-                  }
-                ],
-                "title": "Slash Points by Address",
-                "type": "barchart"
-              },
-              {
-                "datasource": {
-                  "type": "prometheus",
-                  "uid": "prometheus"
-                },
-                "fieldConfig": {
-                  "defaults": {
-                    "color": {
-                      "mode": "palette-classic"
-                    },
-                    "custom": {
-                      "axisCenteredZero": false,
-                      "axisColorMode": "text",
-                      "axisLabel": "",
-                      "axisPlacement": "auto",
-                      "fillOpacity": 80,
-                      "gradientMode": "none",
-                      "hideFrom": {
-                        "legend": false,
-                        "tooltip": false,
-                        "viz": false
-                      },
-                      "lineWidth": 1,
-                      "scaleDistribution": {
-                        "type": "linear"
-                      },
-                      "thresholdsStyle": {
-                        "mode": "off"
-                      }
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                      "mode": "absolute",
-                      "steps": [
-                        {
-                          "color": "green",
-                          "value": null
-                        },
-                        {
-                          "color": "red",
-                          "value": 80
-                        }
-                      ]
-                    }
-                  },
-                  "overrides": []
-                },
-                "gridPos": {
-                  "h": 11,
-                  "w": 24,
-                  "x": 0,
-                  "y": 11
-                },
-                "id": 9,
-                "interval": "15m",
-                "options": {
-                  "barRadius": 0,
-                  "barWidth": 0.7,
-                  "fullHighlight": false,
-                  "groupWidth": 0.7,
-                  "legend": {
-                    "calcs": [
-                      "sum"
-                    ],
-                    "displayMode": "table",
+                    "displayMode": "list",
                     "placement": "right",
                     "showLegend": true,
-                    "sortBy": "Total",
-                    "sortDesc": false
+                    "values": [
+                      "percent"
+                    ]
                   },
-                  "orientation": "auto",
-                  "showValue": "never",
-                  "stacking": "normal",
+                  "pieType": "pie",
+                  "reduceOptions": {
+                    "calcs": [
+                      "sum"
+                    ],
+                    "fields": "",
+                    "values": false
+                  },
                   "tooltip": {
-                    "mode": "multi",
+                    "mode": "single",
                     "sort": "none"
-                  },
-                  "xTickLabelRotation": 0,
-                  "xTickLabelSpacing": -100
+                  }
                 },
                 "targets": [
                   {
@@ -3880,14 +3757,15 @@ grafana:
                       "uid": "prometheus"
                     },
                     "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash[15m])) by (address, chain) - sum(increase(mayanode_point_slash_refund[15m])) by (address, chain), 1)>0",
-                    "legendFormat": "{{address}}-{{chain}}",
+                    "expr": "round(\r\n    sum by (reason, chain) (increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range]))\r\n-\r\nsum by (reason, chain) (increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range]))\r\n) > 0 ",
+                    "instant": false,
+                    "legendFormat": "{{chain}} -> {{reason}}",
                     "range": true,
                     "refId": "A"
                   }
                 ],
-                "title": "Slash Points by Address/Chain",
-                "type": "barchart"
+                "title": "Slash Point Reason/Chain Distribution",
+                "type": "piechart"
               },
               {
                 "datasource": {
@@ -3900,20 +3778,35 @@ grafana:
                       "mode": "palette-classic"
                     },
                     "custom": {
+                      "axisBorderShow": false,
                       "axisCenteredZero": false,
                       "axisColorMode": "text",
                       "axisLabel": "",
                       "axisPlacement": "auto",
-                      "fillOpacity": 80,
-                      "gradientMode": "none",
+                      "barAlignment": 0,
+                      "drawStyle": "line",
+                      "fillOpacity": 39,
+                      "gradientMode": "hue",
                       "hideFrom": {
                         "legend": false,
                         "tooltip": false,
                         "viz": false
                       },
-                      "lineWidth": 1,
+                      "insertNulls": false,
+                      "lineInterpolation": "linear",
+                      "lineStyle": {
+                        "fill": "solid"
+                      },
+                      "lineWidth": 4,
+                      "pointSize": 12,
                       "scaleDistribution": {
                         "type": "linear"
+                      },
+                      "showPoints": "auto",
+                      "spanNulls": false,
+                      "stacking": {
+                        "group": "A",
+                        "mode": "none"
                       },
                       "thresholdsStyle": {
                         "mode": "off"
@@ -3934,134 +3827,46 @@ grafana:
                       ]
                     }
                   },
-                  "overrides": []
-                },
-                "gridPos": {
-                  "h": 11,
-                  "w": 24,
-                  "x": 0,
-                  "y": 22
-                },
-                "id": 10,
-                "interval": "15m",
-                "options": {
-                  "barRadius": 0,
-                  "barWidth": 0.7,
-                  "fullHighlight": false,
-                  "groupWidth": 0.7,
-                  "legend": {
-                    "calcs": [
-                      "sum"
-                    ],
-                    "displayMode": "table",
-                    "placement": "right",
-                    "showLegend": true
-                  },
-                  "orientation": "auto",
-                  "showValue": "never",
-                  "stacking": "normal",
-                  "tooltip": {
-                    "mode": "multi",
-                    "sort": "none"
-                  },
-                  "xTickLabelRotation": 0,
-                  "xTickLabelSpacing": -100
-                },
-                "targets": [
-                  {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "prometheus"
-                    },
-                    "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash[15m])) by (address, reason) - sum(increase(mayanode_point_slash_refund[15m])) by (address, reason), 1)>0",
-                    "legendFormat": "{{address}}-{{reason}}",
-                    "range": true,
-                    "refId": "A"
-                  }
-                ],
-                "title": "Slash Points by Address/Reason",
-                "type": "barchart"
-              },
-              {
-                "datasource": {
-                  "type": "prometheus",
-                  "uid": "prometheus"
-                },
-                "fieldConfig": {
-                  "defaults": {
-                    "color": {
-                      "mode": "palette-classic"
-                    },
-                    "custom": {
-                      "axisCenteredZero": false,
-                      "axisColorMode": "text",
-                      "axisLabel": "",
-                      "axisPlacement": "auto",
-                      "fillOpacity": 76,
-                      "gradientMode": "none",
-                      "hideFrom": {
-                        "legend": false,
-                        "tooltip": false,
-                        "viz": false
+                  "overrides": [
+                    {
+                      "matcher": {
+                        "id": "byName",
+                        "options": "Value"
                       },
-                      "lineWidth": 1,
-                      "scaleDistribution": {
-                        "type": "linear"
-                      },
-                      "thresholdsStyle": {
-                        "mode": "off"
-                      }
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                      "mode": "percentage",
-                      "steps": [
+                      "properties": [
                         {
-                          "color": "green",
-                          "value": null
-                        },
-                        {
-                          "color": "red",
-                          "value": 50
+                          "id": "color",
+                          "value": {
+                            "fixedColor": "dark-green",
+                            "mode": "fixed"
+                          }
                         }
                       ]
                     }
-                  },
-                  "overrides": []
+                  ]
                 },
                 "gridPos": {
                   "h": 9,
-                  "w": 12,
-                  "x": 0,
-                  "y": 33
+                  "w": 11,
+                  "x": 10,
+                  "y": 0
                 },
-                "id": 6,
-                "interval": "15m",
+                "id": 9,
+                "interval": "10m",
                 "options": {
-                  "barRadius": 0,
-                  "barWidth": 0.69,
-                  "fullHighlight": false,
-                  "groupWidth": 0.7,
                   "legend": {
                     "calcs": [
                       "sum"
                     ],
-                    "displayMode": "table",
-                    "placement": "right",
+                    "displayMode": "list",
+                    "placement": "bottom",
                     "showLegend": true
                   },
-                  "orientation": "auto",
-                  "showValue": "never",
-                  "stacking": "normal",
                   "tooltip": {
-                    "mode": "multi",
+                    "mode": "single",
                     "sort": "none"
-                  },
-                  "xTickLabelRotation": 0,
-                  "xTickLabelSpacing": -100
+                  }
                 },
-                "pluginVersion": "10.0.2",
                 "targets": [
                   {
                     "datasource": {
@@ -4069,28 +3874,15 @@ grafana:
                       "uid": "prometheus"
                     },
                     "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range])) by (chain)-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range])) by (chain),1)>0",
-                    "legendFormat": "__auto",
+                    "expr": "round(\r\n  sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[10m]))\r\n  -\r\n  sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[10m]))\r\n) > 0",
+                    "instant": false,
+                    "legendFormat": "{{total}}",
                     "range": true,
                     "refId": "A"
                   }
                 ],
-                "title": "Slash Points by Chain",
-                "transformations": [
-                  {
-                    "id": "sortBy",
-                    "options": {
-                      "fields": {},
-                      "sort": [
-                        {
-                          "desc": true,
-                          "field": "Value"
-                        }
-                      ]
-                    }
-                  }
-                ],
-                "type": "barchart"
+                "title": "Slash Points 10m",
+                "type": "timeseries"
               },
               {
                 "datasource": {
@@ -4102,33 +3894,17 @@ grafana:
                     "color": {
                       "mode": "thresholds"
                     },
-                    "custom": {
-                      "axisCenteredZero": false,
-                      "axisColorMode": "series",
-                      "axisLabel": "",
-                      "axisPlacement": "auto",
-                      "fillOpacity": 68,
-                      "gradientMode": "none",
-                      "hideFrom": {
-                        "legend": false,
-                        "tooltip": false,
-                        "viz": false
-                      },
-                      "lineWidth": 1,
-                      "scaleDistribution": {
-                        "type": "linear"
-                      },
-                      "thresholdsStyle": {
-                        "mode": "off"
-                      }
-                    },
                     "mappings": [],
                     "thresholds": {
                       "mode": "absolute",
                       "steps": [
                         {
-                          "color": "dark-blue",
+                          "color": "semi-dark-green",
                           "value": null
+                        },
+                        {
+                          "color": "semi-dark-red",
+                          "value": 900
                         }
                       ]
                     }
@@ -4136,51 +3912,49 @@ grafana:
                   "overrides": []
                 },
                 "gridPos": {
-                  "h": 9,
-                  "w": 12,
-                  "x": 12,
-                  "y": 33
+                  "h": 5,
+                  "w": 3,
+                  "x": 21,
+                  "y": 0
                 },
-                "id": 4,
-                "interval": "15m",
+                "id": 8,
+                "interval": "10m",
                 "options": {
-                  "barRadius": 0,
-                  "barWidth": 0.7,
-                  "fullHighlight": false,
-                  "groupWidth": 0.7,
-                  "legend": {
+                  "colorMode": "value",
+                  "graphMode": "area",
+                  "justifyMode": "auto",
+                  "orientation": "horizontal",
+                  "reduceOptions": {
                     "calcs": [
-                      "sum"
+                      "lastNotNull"
                     ],
-                    "displayMode": "table",
-                    "placement": "right",
-                    "showLegend": true
+                    "fields": "/^Value$/",
+                    "values": true
                   },
-                  "orientation": "auto",
-                  "showValue": "never",
-                  "stacking": "normal",
-                  "tooltip": {
-                    "mode": "multi",
-                    "sort": "none"
-                  },
-                  "xTickLabelRotation": 0,
-                  "xTickLabelSpacing": -100
+                  "showPercentChange": false,
+                  "textMode": "value",
+                  "wideLayout": true
                 },
-                "pluginVersion": "10.0.2",
+                "pluginVersion": "10.4.0",
                 "targets": [
                   {
                     "datasource": {
                       "type": "prometheus",
-                      "uid": "prometheus"
+                      "uid": "7CGZFBmVk"
                     },
                     "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range])) by (reason)-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range])) by (reason),1)>0",
-                    "legendFormat": "__auto",
-                    "range": true,
+                    "exemplar": false,
+                    "expr": "round(\r\n  sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[10m]))\r\n  -\r\n  sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[10m]))\r\n) > 0",
+                    "format": "table",
+                    "hide": false,
+                    "instant": true,
+                    "interval": "",
+                    "legendFormat": "{{chain}}: {{reason}}",
+                    "range": false,
                     "refId": "A"
                   }
                 ],
-                "title": "Slash Points by Reason",
+                "title": "Slash Points Last 10m",
                 "transformations": [
                   {
                     "id": "sortBy",
@@ -4195,7 +3969,90 @@ grafana:
                     }
                   }
                 ],
-                "type": "barchart"
+                "type": "stat"
+              },
+              {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "fieldConfig": {
+                  "defaults": {
+                    "color": {
+                      "mode": "thresholds"
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                      "mode": "percentage",
+                      "steps": [
+                        {
+                          "color": "semi-dark-green",
+                          "value": null
+                        }
+                      ]
+                    }
+                  },
+                  "overrides": []
+                },
+                "gridPos": {
+                  "h": 4,
+                  "w": 3,
+                  "x": 21,
+                  "y": 5
+                },
+                "id": 5,
+                "interval": "5m",
+                "options": {
+                  "colorMode": "value",
+                  "graphMode": "area",
+                  "justifyMode": "auto",
+                  "orientation": "horizontal",
+                  "reduceOptions": {
+                    "calcs": [
+                      "lastNotNull"
+                    ],
+                    "fields": "/^Value$/",
+                    "values": true
+                  },
+                  "showPercentChange": false,
+                  "textMode": "auto",
+                  "wideLayout": true
+                },
+                "pluginVersion": "10.4.0",
+                "targets": [
+                  {
+                    "datasource": {
+                      "type": "prometheus",
+                      "uid": "7CGZFBmVk"
+                    },
+                    "editorMode": "code",
+                    "exemplar": false,
+                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range]))-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range])),1)>0",
+                    "format": "table",
+                    "hide": false,
+                    "instant": true,
+                    "interval": "",
+                    "legendFormat": "{{chain}}: {{reason}}",
+                    "range": false,
+                    "refId": "A"
+                  }
+                ],
+                "title": "Slash Points",
+                "transformations": [
+                  {
+                    "id": "sortBy",
+                    "options": {
+                      "fields": {},
+                      "sort": [
+                        {
+                          "desc": true,
+                          "field": "Value"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "type": "stat"
               },
               {
                 "datasource": {
@@ -4208,6 +4065,7 @@ grafana:
                       "mode": "palette-classic"
                     },
                     "custom": {
+                      "axisBorderShow": false,
                       "axisCenteredZero": false,
                       "axisColorMode": "text",
                       "axisLabel": "",
@@ -4221,6 +4079,7 @@ grafana:
                         "tooltip": false,
                         "viz": false
                       },
+                      "insertNulls": false,
                       "lineInterpolation": "linear",
                       "lineWidth": 0,
                       "pointSize": 5,
@@ -4244,10 +4103,6 @@ grafana:
                         {
                           "color": "green",
                           "value": null
-                        },
-                        {
-                          "color": "red",
-                          "value": 80
                         }
                       ]
                     }
@@ -4255,19 +4110,19 @@ grafana:
                   "overrides": []
                 },
                 "gridPos": {
-                  "h": 9,
-                  "w": 12,
-                  "x": 0,
-                  "y": 42
+                  "h": 7,
+                  "w": 14,
+                  "x": 10,
+                  "y": 9
                 },
-                "id": 2,
-                "interval": "15m",
+                "id": 11,
+                "interval": "30m",
                 "options": {
                   "legend": {
                     "calcs": [
                       "sum"
                     ],
-                    "displayMode": "table",
+                    "displayMode": "list",
                     "placement": "right",
                     "showLegend": true
                   },
@@ -4281,16 +4136,17 @@ grafana:
                   {
                     "datasource": {
                       "type": "prometheus",
-                      "uid": "prometheus"
+                      "uid": "7CGZFBmVk"
                     },
                     "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__interval])) by (chain) - sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__interval])) by (chain), 1) > 1",
-                    "legendFormat": "__auto",
+                    "expr": "round(\r\n  sum by (address) (increase(mayanode_point_slash[30m]))\r\n  -\r\n  sum by (address) (increase(mayanode_point_slash_refund[30m]))\r\n) > 1",
+                    "interval": "",
+                    "legendFormat": "{{address}}",
                     "range": true,
                     "refId": "A"
                   }
                 ],
-                "title": "Slash Points by Chain",
+                "title": "Slash Points by Address",
                 "transformations": [
                   {
                     "id": "renameByRegex",
@@ -4313,6 +4169,7 @@ grafana:
                       "mode": "palette-classic"
                     },
                     "custom": {
+                      "axisBorderShow": false,
                       "axisCenteredZero": false,
                       "axisColorMode": "text",
                       "axisLabel": "",
@@ -4326,6 +4183,111 @@ grafana:
                         "tooltip": false,
                         "viz": false
                       },
+                      "insertNulls": false,
+                      "lineInterpolation": "linear",
+                      "lineWidth": 0,
+                      "pointSize": 5,
+                      "scaleDistribution": {
+                        "type": "linear"
+                      },
+                      "showPoints": "auto",
+                      "spanNulls": false,
+                      "stacking": {
+                        "group": "A",
+                        "mode": "normal"
+                      },
+                      "thresholdsStyle": {
+                        "mode": "off"
+                      }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "green",
+                          "value": null
+                        }
+                      ]
+                    }
+                  },
+                  "overrides": []
+                },
+                "gridPos": {
+                  "h": 11,
+                  "w": 24,
+                  "x": 0,
+                  "y": 16
+                },
+                "id": 7,
+                "interval": "30m",
+                "options": {
+                  "legend": {
+                    "calcs": [
+                      "sum"
+                    ],
+                    "displayMode": "list",
+                    "placement": "right",
+                    "showLegend": true
+                  },
+                  "tooltip": {
+                    "mode": "multi",
+                    "sort": "none"
+                  }
+                },
+                "pluginVersion": "8.1.0",
+                "targets": [
+                  {
+                    "datasource": {
+                      "type": "prometheus",
+                      "uid": "7CGZFBmVk"
+                    },
+                    "editorMode": "code",
+                    "expr": "round(\r\n  sum by (reason) (increase(mayanode_point_slash{address=~\".*$address.*\"}[30m]))\r\n  -\r\n  sum by (reason) (increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[30m]))\r\n) > 1",
+                    "interval": "",
+                    "legendFormat": "{{reason}}",
+                    "range": true,
+                    "refId": "A"
+                  }
+                ],
+                "title": "Slash Points by Reason",
+                "transformations": [
+                  {
+                    "id": "renameByRegex",
+                    "options": {
+                      "regex": "maya.{35}(.*)",
+                      "renamePattern": "maya...$1"
+                    }
+                  }
+                ],
+                "type": "timeseries"
+              },
+              {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "prometheus"
+                },
+                "fieldConfig": {
+                  "defaults": {
+                    "color": {
+                      "mode": "palette-classic"
+                    },
+                    "custom": {
+                      "axisBorderShow": false,
+                      "axisCenteredZero": false,
+                      "axisColorMode": "text",
+                      "axisLabel": "",
+                      "axisPlacement": "auto",
+                      "barAlignment": 0,
+                      "drawStyle": "bars",
+                      "fillOpacity": 100,
+                      "gradientMode": "none",
+                      "hideFrom": {
+                        "legend": false,
+                        "tooltip": false,
+                        "viz": false
+                      },
+                      "insertNulls": false,
                       "lineInterpolation": "linear",
                       "lineWidth": 0,
                       "pointSize": 5,
@@ -4360,19 +4322,19 @@ grafana:
                   "overrides": []
                 },
                 "gridPos": {
-                  "h": 9,
-                  "w": 12,
-                  "x": 12,
-                  "y": 42
+                  "h": 10,
+                  "w": 24,
+                  "x": 0,
+                  "y": 27
                 },
-                "id": 7,
-                "interval": "15m",
+                "id": 2,
+                "interval": "30m",
                 "options": {
                   "legend": {
                     "calcs": [
                       "sum"
                     ],
-                    "displayMode": "table",
+                    "displayMode": "list",
                     "placement": "right",
                     "showLegend": true
                   },
@@ -4386,16 +4348,17 @@ grafana:
                   {
                     "datasource": {
                       "type": "prometheus",
-                      "uid": "prometheus"
+                      "uid": "7CGZFBmVk"
                     },
                     "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__interval])) by (reason) - sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__interval])) by (reason), 1) > 1",
-                    "legendFormat": "__auto",
+                    "expr": "round(\r\n  sum by (chain) (increase(mayanode_point_slash{address=~\".*$address.*\"}[30m]))\r\n  -\r\n  sum by (chain) (increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[30m]))\r\n) > 1",
+                    "interval": "",
+                    "legendFormat": "{{chain}}",
                     "range": true,
                     "refId": "A"
                   }
                 ],
-                "title": "Slash Points by Reason",
+                "title": "Slash Points by Chain",
                 "transformations": [
                   {
                     "id": "renameByRegex",
@@ -4479,214 +4442,10 @@ grafana:
                 ],
                 "title": "Most Slashed Addresses",
                 "type": "bargauge"
-              },
-              {
-                "datasource": {
-                  "type": "prometheus",
-                  "uid": "prometheus"
-                },
-                "fieldConfig": {
-                  "defaults": {
-                    "color": {
-                      "mode": "thresholds"
-                    },
-                    "custom": {
-                      "axisCenteredZero": false,
-                      "axisColorMode": "text",
-                      "axisLabel": "",
-                      "axisPlacement": "auto",
-                      "fillOpacity": 80,
-                      "gradientMode": "none",
-                      "hideFrom": {
-                        "legend": false,
-                        "tooltip": false,
-                        "viz": false
-                      },
-                      "lineWidth": 1,
-                      "scaleDistribution": {
-                        "type": "linear"
-                      },
-                      "thresholdsStyle": {
-                        "mode": "off"
-                      }
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                      "mode": "absolute",
-                      "steps": [
-                        {
-                          "color": "dark-red",
-                          "value": null
-                        },
-                        {
-                          "color": "red",
-                          "value": 80
-                        }
-                      ]
-                    }
-                  },
-                  "overrides": []
-                },
-                "gridPos": {
-                  "h": 8,
-                  "w": 10,
-                  "x": 14,
-                  "y": 51
-                },
-                "id": 5,
-                "interval": "15m",
-                "options": {
-                  "barRadius": 0,
-                  "barWidth": 0.78,
-                  "fullHighlight": false,
-                  "groupWidth": 0.7,
-                  "legend": {
-                    "calcs": [
-                      "sum"
-                    ],
-                    "displayMode": "list",
-                    "placement": "right",
-                    "showLegend": true
-                  },
-                  "orientation": "auto",
-                  "showValue": "auto",
-                  "stacking": "none",
-                  "tooltip": {
-                    "mode": "multi",
-                    "sort": "none"
-                  },
-                  "xTickLabelRotation": 0,
-                  "xTickLabelSpacing": -100
-                },
-                "pluginVersion": "10.0.2",
-                "targets": [
-                  {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "prometheus"
-                    },
-                    "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__interval]))-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__interval])),1)>0",
-                    "interval": "",
-                    "legendFormat": "{{address}}",
-                    "range": true,
-                    "refId": "A"
-                  }
-                ],
-                "title": "Slash Points",
-                "transformations": [
-                  {
-                    "id": "sortBy",
-                    "options": {
-                      "fields": {},
-                      "sort": [
-                        {
-                          "desc": true,
-                          "field": "Value"
-                        }
-                      ]
-                    }
-                  }
-                ],
-                "type": "barchart"
-              },
-              {
-                "datasource": {
-                  "type": "prometheus",
-                  "uid": "prometheus"
-                },
-                "fieldConfig": {
-                  "defaults": {
-                    "color": {
-                      "mode": "palette-classic"
-                    },
-                    "custom": {
-                      "axisCenteredZero": false,
-                      "axisColorMode": "text",
-                      "axisLabel": "",
-                      "axisPlacement": "auto",
-                      "fillOpacity": 70,
-                      "gradientMode": "none",
-                      "hideFrom": {
-                        "legend": false,
-                        "tooltip": false,
-                        "viz": false
-                      },
-                      "lineWidth": 1,
-                      "scaleDistribution": {
-                        "type": "linear"
-                      },
-                      "thresholdsStyle": {
-                        "mode": "off"
-                      }
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                      "mode": "absolute",
-                      "steps": [
-                        {
-                          "color": "green",
-                          "value": null
-                        },
-                        {
-                          "color": "red",
-                          "value": 80
-                        }
-                      ]
-                    }
-                  },
-                  "overrides": []
-                },
-                "gridPos": {
-                  "h": 9,
-                  "w": 12,
-                  "x": 0,
-                  "y": 59
-                },
-                "id": 12,
-                "interval": "15m",
-                "options": {
-                  "barRadius": 0,
-                  "barWidth": 0.7,
-                  "fullHighlight": false,
-                  "groupWidth": 0.7,
-                  "legend": {
-                    "calcs": [],
-                    "displayMode": "list",
-                    "placement": "right",
-                    "showLegend": true
-                  },
-                  "orientation": "auto",
-                  "showValue": "never",
-                  "stacking": "normal",
-                  "tooltip": {
-                    "mode": "single",
-                    "sort": "none"
-                  },
-                  "xTickLabelRotation": 0,
-                  "xTickLabelSpacing": -100
-                },
-                "targets": [
-                  {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "prometheus"
-                    },
-                    "editorMode": "code",
-                    "expr": "round(sum(increase(mayanode_bond_slash[15m])) by (reason))",
-                    "instant": false,
-                    "legendFormat": "{{reason}}",
-                    "range": true,
-                    "refId": "A"
-                  }
-                ],
-                "title": "Slash Bond by Reason",
-                "type": "barchart"
               }
             ],
-            "refresh": "",
-            "schemaVersion": 38,
-            "style": "dark",
+            "refresh": "1m",
+            "schemaVersion": 39,
             "tags": [],
             "templating": {
               "list": [
@@ -4712,13 +4471,13 @@ grafana:
               ]
             },
             "time": {
-              "from": "now-3h",
+              "from": "now-24h",
               "to": "now"
             },
             "timepicker": {},
             "timezone": "",
             "title": "MAYANode / Node Slash",
             "uid": "5XvM_nWVkx",
-            "version": 1,
+            "version": 2,
             "weekStart": ""
           }
