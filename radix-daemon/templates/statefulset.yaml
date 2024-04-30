@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "radix-daemon.fullname" . }}
+  labels:
+    app: {{ include "radix-daemon.fullname" . }}
+    release: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "radix-daemon.selectorLabels" . | nindent 6 }}
+  serviceName: {{ include "radix-daemon.fullname" . }}
+  template:
+    metadata:
+    {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      labels:
+        {{- include "radix-daemon.selectorLabels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "radix-daemon.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      terminationGracePeriodSeconds: 0
+      initContainers:
+      - name: init-external-ip
+        image: alpine/k8s:{{ .Values.global.images.alpineK8s.tag }}@sha256:{{ .Values.global.images.alpineK8s.hash }}
+        command: ['/scripts/external-ip.sh', '{{ include "radix-daemon.fullname" . }}', '{{ include "radix-daemon.fullname" . }}-external-ip']
+        volumeMounts:
+        - name: scripts
+          mountPath: /scripts
+
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "radix-daemon.fullname" . }}-envmap
+            - configMapRef:
+                name: {{ include "radix-daemon.fullname" . }}-external-ip
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+          {{- if .Values.persistence.enabled }}
+            - mountPath: "/home/radixdlt/RADIXDB"
+              name: pv-radix-data
+            - mountPath: "/home/radixdlt/conf"
+              name: pv-radix-conf
+          {{- end }}
+          ports:
+          {{- range $key,$value := .Values.ports }}
+            - containerPort: {{ $value }}
+              name: {{ $key | quote }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          {{- if .Values.readinessProbe.enabled }}
+          readinessProbe:
+            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
+            httpGet:
+              path: {{ .Values.readinessProbe.httpGet.path }}
+              port: {{ .Values.ports.http }}
+          {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      volumes:
+        - name: scripts
+          configMap:
+            name: {{ include "radix-daemon.fullname" . }}-scripts
+            defaultMode: 0777
+      {{- if .Values.persistence.enabled }}
+        - name: pv-radix-data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-data-pvc
+        - name: pv-radix-conf
+          persistentVolumeClaim:
+            claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-conf-pvc
+      {{- end }}

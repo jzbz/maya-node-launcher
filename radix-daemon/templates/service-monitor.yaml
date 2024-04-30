@@ -1,0 +1,19 @@
+{{- if eq .Values.monitoring.enabled true }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Values.monitoring.serviceMonitor.networkNamespace }}-{{ include "radix-daemon.fullname" . }}-sm
+  namespace: {{ .Values.monitoring.serviceMonitor.networkNamespace }}
+  labels:
+    release: prometheus-operator
+spec:
+  endpoints:
+  - port: promapi
+    path: {{ .Values.monitoring.serviceMonitor.path }}
+    interval: {{ .Values.monitoring.serviceMonitor.interval }}
+  - port: jmxremote
+    interval: {{ .Values.monitoring.serviceMonitor.interval }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: babylon-{{ include "radix-daemon.fullname" . }}
+{{- end }}
