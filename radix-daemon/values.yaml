@@ -3,11 +3,13 @@ replicaCount: 1
 fullnameOverride: radix-daemon
 
 image:
+  # -- Image for deploying the radix node.
   repository: docker.io/radixdlt/babylon-node
   tag: ""
 
 nameOverride: ""
 
+# -- Prometheus metrics configuration
 monitoring:
   enabled: false
   serviceMonitor:
@@ -28,6 +30,7 @@ podSecurityContext: {}
 
 securityContext: {}
 
+# -- Service configuration to expose the radix node over the network.
 service:
   type: LoadBalancer
   annotations:
@@ -39,6 +42,7 @@ service:
 debugPort:
   enabled: false
 
+# -- Default configuration for all the available ports. Note that the corresponding environment variables should be updated as well.
 ports:
   http: "8080"
   gossip: "30000"
@@ -56,6 +60,7 @@ ingress:
       - /core1
   tls: []
 
+# -- The minimum recommendation is 16GB of RAM.
 resources:
   limits:
     memory: 4Gi
@@ -69,11 +74,13 @@ tolerations: []
 
 affinity: {}
 
+# -- Storage configuration. The default storage class should be updated.
 persistence:
   enabled: true
   storageClass: "gp3-no-retain"
   storageSize: 300Gi
 
+# -- Default environment variables to connect to the mainnet.
 environment:
   RADIXDLT_HOME: /home/radixdlt
   LD_PRELOAD: /usr/lib/jni/libcorerust.so
