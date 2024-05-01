@@ -14,7 +14,13 @@ The Radix Node
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
 | debugPort.enabled | bool | `false` |  |
-| environment | object | `{"LD_PRELOAD":"/usr/lib/jni/libcorerust.so","RADIXDLT_CORE_API_BIND_ADDRESS":"0.0.0.0","RADIXDLT_CORE_API_PORT":3333,"RADIXDLT_HOME":"/home/radixdlt","RADIXDLT_LOG_LEVEL":"info","RADIXDLT_NETWORK_ID":1,"RADIXDLT_NETWORK_SEEDS_REMOTE":"radix://node_rdx1qf2x63qx4jdaxj83kkw2yytehvvmu6r2xll5gcp6c9rancmrfsgfw0vnc65@52.212.35.209,radix://node_rdx1qgxn3eeldj33kd98ha6wkjgk4k77z6xm0dv7mwnrkefknjcqsvhuu4gc609@54.79.136.139,radix://node_rdx1qwrrnhzfu99fg3yqgk3ut9vev2pdssv7hxhff80msjmmcj968487uugc0t2@43.204.226.50,radix://node_rdx1q0gnmwv0fmcp7ecq0znff7yzrt7ggwrp47sa9pssgyvrnl75tvxmvj78u7t@52.21.106.232","RADIXDLT_NODE_KEY_CREATE_IF_MISSING":true,"RADIXDLT_VALIDATOR_KEY_LOCATION":"/home/radixdlt/conf/node-keystore.ks"}` | Default environment variables to connect to the mainnet. |
+| environment | object | `{"LD_PRELOAD":"/usr/lib/jni/libcorerust.so","RADIXDLT_HOME":"/home/radixdlt","RADIXDLT_LOG_LEVEL":"info","RADIXDLT_NETWORK_ID":1,"RADIXDLT_NETWORK_SEEDS_REMOTE":"radix://node_rdx1qf2x63qx4jdaxj83kkw2yytehvvmu6r2xll5gcp6c9rancmrfsgfw0vnc65@52.212.35.209,radix://node_rdx1qgxn3eeldj33kd98ha6wkjgk4k77z6xm0dv7mwnrkefknjcqsvhuu4gc609@54.79.136.139,radix://node_rdx1qwrrnhzfu99fg3yqgk3ut9vev2pdssv7hxhff80msjmmcj968487uugc0t2@43.204.226.50,radix://node_rdx1q0gnmwv0fmcp7ecq0znff7yzrt7ggwrp47sa9pssgyvrnl75tvxmvj78u7t@52.21.106.232","RADIXDLT_NODE_KEY_CREATE_IF_MISSING":true,"RADIXDLT_VALIDATOR_KEY_LOCATION":"/home/radixdlt/conf/node-keystore.ks"}` | Default environment variables to connect to the mainnet. |
+| environment.RADIXDLT_HOME | string | `"/home/radixdlt"` | The home of the application |
+| environment.RADIXDLT_LOG_LEVEL | string | `"info"` | Log level of the application |
+| environment.RADIXDLT_NETWORK_ID | int | `1` | The ID of the network to join. 1 is for mainnet |
+| environment.RADIXDLT_NETWORK_SEEDS_REMOTE | string | `"radix://node_rdx1qf2x63qx4jdaxj83kkw2yytehvvmu6r2xll5gcp6c9rancmrfsgfw0vnc65@52.212.35.209,radix://node_rdx1qgxn3eeldj33kd98ha6wkjgk4k77z6xm0dv7mwnrkefknjcqsvhuu4gc609@54.79.136.139,radix://node_rdx1qwrrnhzfu99fg3yqgk3ut9vev2pdssv7hxhff80msjmmcj968487uugc0t2@43.204.226.50,radix://node_rdx1q0gnmwv0fmcp7ecq0znff7yzrt7ggwrp47sa9pssgyvrnl75tvxmvj78u7t@52.21.106.232"` | Seed nodes to start syncing. |
+| environment.RADIXDLT_NODE_KEY_CREATE_IF_MISSING | bool | `true` | Automatically create the keys if not present. |
+| environment.RADIXDLT_VALIDATOR_KEY_LOCATION | string | `"/home/radixdlt/conf/node-keystore.ks"` | Where the node keys should be stored. |
 | fullnameOverride | string | `"radix-daemon"` |  |
 | global.images.alpineK8s.hash | string | `"d74de498682bf3bc6e92c31c744f3b1a3dcb0b06a9e8e83531a5a013e5e6fda3"` |  |
 | global.images.alpineK8s.tag | string | `"1.26.14"` |  |
