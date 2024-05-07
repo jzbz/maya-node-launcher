@@ -3935,13 +3935,10 @@ grafana:
                   "textMode": "value",
                   "wideLayout": true
                 },
-                "pluginVersion": "10.4.0",
+                "pluginVersion": "10.4.1",
                 "targets": [
                   {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "7CGZFBmVk"
-                    },
+                    "datasource": "$DS",
                     "editorMode": "code",
                     "exemplar": false,
                     "expr": "round(\r\n  sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[10m]))\r\n  -\r\n  sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[10m]))\r\n) > 0",
@@ -4018,13 +4015,10 @@ grafana:
                   "textMode": "auto",
                   "wideLayout": true
                 },
-                "pluginVersion": "10.4.0",
+                "pluginVersion": "10.4.1",
                 "targets": [
                   {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "7CGZFBmVk"
-                    },
+                    "datasource": "$DS",
                     "editorMode": "code",
                     "exemplar": false,
                     "expr": "round(sum(increase(mayanode_point_slash{address=~\".*$address.*\"}[$__range]))-sum(increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[$__range])),1)>0",
@@ -4134,10 +4128,7 @@ grafana:
                 "pluginVersion": "8.1.0",
                 "targets": [
                   {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "7CGZFBmVk"
-                    },
+                    "datasource": "$DS",
                     "editorMode": "code",
                     "expr": "round(\r\n  sum by (address) (increase(mayanode_point_slash[30m]))\r\n  -\r\n  sum by (address) (increase(mayanode_point_slash_refund[30m]))\r\n) > 1",
                     "interval": "",
@@ -4238,10 +4229,7 @@ grafana:
                 "pluginVersion": "8.1.0",
                 "targets": [
                   {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "7CGZFBmVk"
-                    },
+                    "datasource": "$DS",
                     "editorMode": "code",
                     "expr": "round(\r\n  sum by (reason) (increase(mayanode_point_slash{address=~\".*$address.*\"}[30m]))\r\n  -\r\n  sum by (reason) (increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[30m]))\r\n) > 1",
                     "interval": "",
@@ -4346,10 +4334,7 @@ grafana:
                 "pluginVersion": "8.1.0",
                 "targets": [
                   {
-                    "datasource": {
-                      "type": "prometheus",
-                      "uid": "7CGZFBmVk"
-                    },
+                    "datasource": "$DS",
                     "editorMode": "code",
                     "expr": "round(\r\n  sum by (chain) (increase(mayanode_point_slash{address=~\".*$address.*\"}[30m]))\r\n  -\r\n  sum by (chain) (increase(mayanode_point_slash_refund{address=~\".*$address.*\"}[30m]))\r\n) > 1",
                     "interval": "",
@@ -4386,8 +4371,7 @@ grafana:
                       "mode": "absolute",
                       "steps": [
                         {
-                          "color": "green",
-                          "value": null
+                          "color": "green"
                         },
                         {
                           "color": "red",
@@ -4402,9 +4386,9 @@ grafana:
                   "h": 8,
                   "w": 14,
                   "x": 0,
-                  "y": 51
+                  "y": 37
                 },
-                "id": 8,
+                "id": 12,
                 "options": {
                   "displayMode": "lcd",
                   "minVizHeight": 10,
@@ -4467,6 +4451,24 @@ grafana:
                   "query": "",
                   "skipUrlSync": false,
                   "type": "textbox"
+                },
+                {
+                  "current": {
+                    "selected": false,
+                    "text": "Prometheus",
+                    "value": "prometheus"
+                  },
+                  "hide": 0,
+                  "includeAll": false,
+                  "label": "Datasource",
+                  "multi": false,
+                  "name": "DS",
+                  "options": [],
+                  "query": "prometheus",
+                  "refresh": 1,
+                  "regex": "",
+                  "skipUrlSync": false,
+                  "type": "datasource"                
                 }
               ]
             },
