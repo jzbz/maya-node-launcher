@@ -53,10 +53,18 @@ spec:
               name: pv-radix-conf
           {{- end }}
           ports:
-          {{- range $key,$value := .Values.ports }}
-            - containerPort: {{ $value.port }}
-              name: {{ $key | quote }}
-          {{- end }}
+            - name: http
+              containerPort: 8080
+            - name: coreapi
+              containerPort: 3333
+            - name: sysapi
+              containerPort: 3334
+            - name: promapi
+              containerPort: 3335
+            - name: gossip
+              containerPort: 30000
+            - name: jmxremote
+              containerPort: 9011
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           {{- if .Values.readinessProbe.enabled }}
@@ -65,7 +73,7 @@ spec:
             timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
             httpGet:
               path: {{ .Values.readinessProbe.httpGet.path }}
-              port: {{ .Values.ports.http.port }}
+              port: 8080
           {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:

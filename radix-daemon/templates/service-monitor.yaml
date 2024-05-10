@@ -15,5 +15,5 @@ spec:
     interval: {{ .Values.monitoring.serviceMonitor.interval }}
   selector:
     matchLabels:
-      app.kubernetes.io/instance: babylon-{{ include "radix-daemon.fullname" . }}
+      app.kubernetes.io/instance: {{ include "radix-daemon.fullname" . }}
 {{- end }}

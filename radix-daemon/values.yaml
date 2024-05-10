@@ -11,13 +11,14 @@ nameOverride: ""
 
 # -- Prometheus metrics configuration
 monitoring:
-  enabled: false
+  enabled: true
+
   serviceMonitor:
     enabled: true
     namespace: monitoring
     path: "/prometheus/metrics"
     networkNamespace: radix-daemon
-    interval: 5s
+    interval: 30s
 
 serviceAccount:
   create: true
@@ -29,35 +30,6 @@ podAnnotations: {}
 podSecurityContext: {}
 
 securityContext: {}
-
-service:
-  # -- Type of the LB for incoming traffic. All types are supported.
-  type: LoadBalancer
-  # -- Default annotation for `LoadBalancer` type on AWS.
-  annotations:
-    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
-    service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "tcp"
-    service.beta.kubernetes.io/aws-load-balancer-proxy-protocol: "*"
-    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
-
-debugPort:
-  enabled: false
-
-# -- Default configuration for all the available ports. Note that the corresponding environment variables should be updated as well.
-ports:
-  http:
-    port: "8080"
-    # nodePort: 30800
-  gossip:
-    port: "30000"
-  coreapi:
-    port: "3333"
-  sysapi:
-    port: "3334"
-  promapi:
-    port: "3335"
-  jmxremote:
-    port: "9011"
 
 # -- The minimum recommendation is 16GB of RAM.
 resources:
