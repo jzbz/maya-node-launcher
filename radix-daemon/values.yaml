@@ -77,9 +77,3 @@ readinessProbe:
   httpGet:
     path: /api/ping
     exporterPath: /metrics
-
-global:
-  images:
-    alpineK8s:
-      tag: 1.26.14
-      hash: d74de498682bf3bc6e92c31c744f3b1a3dcb0b06a9e8e83531a5a013e5e6fda3
