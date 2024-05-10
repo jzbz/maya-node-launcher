@@ -12,9 +12,12 @@ spec:
   type: {{ .Values.service.type }}
   ports:
   {{- range $key,$value := .Values.ports }}
-    - port: {{ $value }}
+    - port: {{ $value.port }}
       targetPort: {{ $key }}
       protocol: TCP
+{{- if $value.nodePort }}
+      nodePort: {{ $value.nodePort }}
+{{- end }}
       name: {{ $key }}
   {{- end }}
   

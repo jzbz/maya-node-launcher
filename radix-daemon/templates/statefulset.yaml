@@ -54,7 +54,7 @@ spec:
           {{- end }}
           ports:
           {{- range $key,$value := .Values.ports }}
-            - containerPort: {{ $value }}
+            - containerPort: {{ $value.port }}
               name: {{ $key | quote }}
           {{- end }}
           resources:
@@ -65,7 +65,7 @@ spec:
             timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
             httpGet:
               path: {{ .Values.readinessProbe.httpGet.path }}
-              port: {{ .Values.ports.http }}
+              port: {{ .Values.ports.http.port }}
           {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
