@@ -14,7 +14,7 @@ The Radix Node
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
 | debugPort.enabled | bool | `false` |  |
-| environment | object | `{"LD_PRELOAD":"/usr/lib/jni/libcorerust.so","RADIXDLT_HOME":"/home/radixdlt","RADIXDLT_LOG_LEVEL":"info","RADIXDLT_NETWORK_ID":1,"RADIXDLT_NETWORK_SEEDS_REMOTE":"radix://node_rdx1qf2x63qx4jdaxj83kkw2yytehvvmu6r2xll5gcp6c9rancmrfsgfw0vnc65@52.212.35.209,radix://node_rdx1qgxn3eeldj33kd98ha6wkjgk4k77z6xm0dv7mwnrkefknjcqsvhuu4gc609@54.79.136.139,radix://node_rdx1qwrrnhzfu99fg3yqgk3ut9vev2pdssv7hxhff80msjmmcj968487uugc0t2@43.204.226.50,radix://node_rdx1q0gnmwv0fmcp7ecq0znff7yzrt7ggwrp47sa9pssgyvrnl75tvxmvj78u7t@52.21.106.232","RADIXDLT_NODE_KEY_CREATE_IF_MISSING":true,"RADIXDLT_VALIDATOR_KEY_LOCATION":"/home/radixdlt/conf/node-keystore.ks"}` | Default environment variables to connect to the mainnet. |
+| environment.LD_PRELOAD | string | `"/usr/lib/jni/libcorerust.so"` |  |
 | environment.RADIXDLT_HOME | string | `"/home/radixdlt"` | The home of the application |
 | environment.RADIXDLT_LOG_LEVEL | string | `"info"` | Log level of the application |
 | environment.RADIXDLT_NETWORK_ID | int | `1` | The ID of the network to join. 1 is for mainnet |
@@ -26,26 +26,23 @@ The Radix Node
 | global.images.alpineK8s.tag | string | `"1.26.14"` |  |
 | image.repository | string | `"docker.io/radixdlt/babylon-node"` | Image for deploying the radix node. |
 | image.tag | string | `""` |  |
-| ingress.annotations."kubernetes.io/ingress.class" | string | `"nginx"` |  |
-| ingress.enabled | bool | `false` |  |
-| ingress.hosts[0].paths[0] | string | `"/core1"` |  |
-| ingress.tls | list | `[]` |  |
 | monitoring | object | `{"enabled":false,"serviceMonitor":{"enabled":true,"interval":"5s","namespace":"monitoring","networkNamespace":"radix-daemon","path":"/prometheus/metrics"}}` | Prometheus metrics configuration |
 | nameOverride | string | `""` |  |
 | nodeSelector | object | `{}` |  |
-| persistence | object | `{"enabled":true,"storageClass":"gp3-no-retain","storageSize":"300Gi"}` | Storage configuration. The default storage class should be updated. |
+| persistence | object | `{"enabled":true,"storageClass":"gp3","storageSize":"300Gi"}` | Storage configuration. The default storage class should be updated. |
 | podAnnotations | object | `{}` |  |
 | podSecurityContext | object | `{}` |  |
-| ports | object | `{"coreapi":"3333","gossip":"30000","http":"8080","jmxremote":"9011","promapi":"3335","sysapi":"3334"}` | Default configuration for all the available ports. Note that the corresponding environment variables should be updated as well. |
+| ports | object | `{"coreapi":{"port":"3333"},"gossip":{"port":"30000"},"http":{"port":"8080"},"jmxremote":{"port":"9011"},"promapi":{"port":"3335"},"sysapi":{"port":"3334"}}` | Default configuration for all the available ports. Note that the corresponding environment variables should be updated as well. |
 | readinessProbe.enabled | bool | `false` |  |
 | readinessProbe.httpGet.exporterPath | string | `"/metrics"` |  |
 | readinessProbe.httpGet.path | string | `"/api/ping"` |  |
 | readinessProbe.initialDelaySeconds | int | `15` |  |
 | readinessProbe.timeoutSeconds | int | `10` |  |
 | replicaCount | int | `1` |  |
-| resources | object | `{"limits":{"memory":"4Gi"},"requests":{"cpu":1,"memory":"4Gi"}}` | The minimum recommendation is 16GB of RAM. |
+| resources | object | `{"limits":{"memory":"16Gi"},"requests":{"cpu":1,"memory":"16Gi"}}` | The minimum recommendation is 16GB of RAM. |
 | securityContext | object | `{}` |  |
-| service | object | `{"annotations":{"service.beta.kubernetes.io/aws-load-balancer-backend-protocol":"tcp","service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled":"true","service.beta.kubernetes.io/aws-load-balancer-proxy-protocol":"*","service.beta.kubernetes.io/aws-load-balancer-type":"nlb"},"type":"LoadBalancer"}` | Service configuration to expose the radix node over the network. |
+| service.annotations | object | `{"service.beta.kubernetes.io/aws-load-balancer-backend-protocol":"tcp","service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled":"true","service.beta.kubernetes.io/aws-load-balancer-proxy-protocol":"*","service.beta.kubernetes.io/aws-load-balancer-type":"nlb"}` | Default annotation for `LoadBalancer` type on AWS. |
+| service.type | string | `"LoadBalancer"` | Type of the LB for incoming traffic. All types are supported. |
 | serviceAccount.annotations | object | `{}` |  |
 | serviceAccount.create | bool | `true` |  |
 | serviceAccount.name | string | `"radix-daemon"` |  |

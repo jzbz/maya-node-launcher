@@ -30,9 +30,10 @@ podSecurityContext: {}
 
 securityContext: {}
 
-# -- Service configuration to expose the radix node over the network.
 service:
+  # -- Type of the LB for incoming traffic. All types are supported.
   type: LoadBalancer
+  # -- Default annotation for `LoadBalancer` type on AWS.
   annotations:
     service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
     service.beta.kubernetes.io/aws-load-balancer-backend-protocol: "tcp"
@@ -75,10 +76,9 @@ affinity: {}
 # -- Storage configuration. The default storage class should be updated.
 persistence:
   enabled: true
-  storageClass: "gp3-no-retain"
+  storageClass: "gp3"
   storageSize: 300Gi
 
-# -- Default environment variables to connect to the mainnet.
 environment:
   # -- The home of the application
   RADIXDLT_HOME: /home/radixdlt
