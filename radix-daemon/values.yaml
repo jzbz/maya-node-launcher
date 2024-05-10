@@ -25,6 +25,9 @@ serviceAccount:
   annotations: {}
   name: radix-daemon
 
+service:
+  annotations: {}
+
 podAnnotations: {}
 
 podSecurityContext: {}
