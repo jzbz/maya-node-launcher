@@ -37,8 +37,6 @@ spec:
           volumeMounts:
             - mountPath: "/home/radixdlt/RADIXDB"
               name: pv-radix-data
-            - mountPath: "/home/radixdlt/conf"
-              name: pv-radix-conf
           {{- end }}
           ports:
             - name: http
@@ -80,7 +78,4 @@ spec:
         - name: pv-radix-data
           persistentVolumeClaim:
             claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-data-pvc
-        - name: pv-radix-conf
-          persistentVolumeClaim:
-            claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-conf-pvc
       {{- end }}
