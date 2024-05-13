@@ -5,4 +5,5 @@ sources:
   - https://github.com/radixdlt/babylon-node
 type: application
 version: 0.1.0
-appVersion: v1.1.2
+# Default version of radix node. Refer this link for latest releases https://github.com/radixdlt/babylon-node/releases/latest
+appVersion: v1.1.3.1

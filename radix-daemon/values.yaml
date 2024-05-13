@@ -5,6 +5,8 @@ fullnameOverride: radix-daemon
 image:
   # -- Image for deploying the radix node.
   repository: docker.io/radixdlt/babylon-node
+
+  # -- Default version of radix node. Refer this link for latest releases https://github.com/radixdlt/babylon-node/releases/latest
   tag: ""
 
 nameOverride: ""
@@ -20,13 +22,18 @@ monitoring:
     networkNamespace: radix-daemon
     interval: 30s
 
+# -- Define serviceAccount names for components. Defaults to component's fully qualified name.
 serviceAccount:
   create: true
   annotations: {}
   name: radix-daemon
 
+# -- Radix node uses gossip port for protocol message communication. 
+# -- Inside cluster it can still operate using just outbound connections. To use outbound connections and to behave as properly behaved node, suggest you expose gossip port using node port
 service:
-  annotations: {}
+  nodePort:
+    enabled: true
+    annotations: {}
 
 podAnnotations: {}
 
@@ -35,24 +42,29 @@ podSecurityContext: {}
 securityContext: {}
 
 # -- The minimum recommendation is 16GB of RAM.
+# -- Refer https://docs.radixdlt.com/docs/node-setup#hardware-requirements for exact hardware requirements 
 resources:
   limits:
     memory: 16Gi
   requests:
     memory: 16Gi
-    cpu: 1
+    cpu: 4
 
 nodeSelector: {}
 
+# -- Optionally use toleration to ensure, no other pods get scheduled on the node group that is specific to radix daemon 
 tolerations: []
+# -  effect : NoExecute
+#    key : radix-daemon
+#    operator: Equal
+#    value : "true"
 
 affinity: {}
-
-# -- Storage configuration. The default storage class should be updated.
+# -- Storage configuration. The storage class "gp3" value should be updated to your storage class.
 persistence:
   enabled: true
   storageClass: "gp3"
-  storageSize: 300Gi
+  storageSize: 500Gi
 
 environment:
   # -- The home of the application
@@ -61,7 +73,7 @@ environment:
 
   # -- The ID of the network to join. 1 is for mainnet
   RADIXDLT_NETWORK_ID: 1
-  # -- Seed nodes to start syncing.
+  # -- Storage configuration. The default storage class should be updated.
   RADIXDLT_NETWORK_SEEDS_REMOTE: "radix://node_rdx1qf2x63qx4jdaxj83kkw2yytehvvmu6r2xll5gcp6c9rancmrfsgfw0vnc65@52.212.35.209,radix://node_rdx1qgxn3eeldj33kd98ha6wkjgk4k77z6xm0dv7mwnrkefknjcqsvhuu4gc609@54.79.136.139,radix://node_rdx1qwrrnhzfu99fg3yqgk3ut9vev2pdssv7hxhff80msjmmcj968487uugc0t2@43.204.226.50,radix://node_rdx1q0gnmwv0fmcp7ecq0znff7yzrt7ggwrp47sa9pssgyvrnl75tvxmvj78u7t@52.21.106.232"
   # -- Log level of the application
   RADIXDLT_LOG_LEVEL: info
@@ -69,6 +81,8 @@ environment:
   RADIXDLT_VALIDATOR_KEY_LOCATION: /home/radixdlt/conf/node-keystore.ks
   # -- Automatically create the keys if not present.
   RADIXDLT_NODE_KEY_CREATE_IF_MISSING: true
+  # -- Java environment options. Default value is set for what is required for production. 
+  JAVA_OPTS: --enable-preview -server -Xms12g -Xmx12g  -XX:MaxDirectMemorySize=2048m -XX:+HeapDumpOnOutOfMemoryError -XX:+UseCompressedOops -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=jks -Djava.security.egd=file:/dev/urandom -DLog4jContextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector
 
 readinessProbe:
   enabled: false
