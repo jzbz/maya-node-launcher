@@ -29,7 +29,7 @@ serviceAccount:
   name: radix-daemon
 
 # -- Radix node uses gossip port for protocol message communication. 
-# -- Inside cluster it can still operate using just outbound connections. To use outbound connections and to behave as properly behaved node, suggest you expose gossip port using node port
+# -- Inside cluster node can still operate using just outbound connections. To use inbound connections and to act as properly behaved node suggest to expose gossip port using node port. 
 service:
   nodePort:
     enabled: true
