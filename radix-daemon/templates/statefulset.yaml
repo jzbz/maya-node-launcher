@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "radix-daemon.fullname" . }}
+  labels:
+    app: {{ include "radix-daemon.fullname" . }}
+    release: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "radix-daemon.selectorLabels" . | nindent 6 }}
+  serviceName: {{ include "radix-daemon.fullname" . }}
+  template:
+    metadata:
+    {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      labels:
+        {{- include "radix-daemon.selectorLabels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "radix-daemon.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      terminationGracePeriodSeconds: 0
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "radix-daemon.fullname" . }}-envmap
+          {{- if .Values.persistence.enabled }}
+          volumeMounts:
+            - mountPath: "/home/radixdlt/RADIXDB"
+              name: pv-radix-data
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: coreapi
+              containerPort: 3333
+            - name: sysapi
+              containerPort: 3334
+            - name: promapi
+              containerPort: 3335
+            - name: gossip
+              containerPort: 30000
+            - name: jmxremote
+              containerPort: 9011
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          {{- if .Values.readinessProbe.enabled }}
+          readinessProbe:
+            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
+            httpGet:
+              path: {{ .Values.readinessProbe.httpGet.path }}
+              port: 8080
+          {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      volumes:
+      {{- if .Values.persistence.enabled }}
+        - name: pv-radix-data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-data-pvc
+      {{- end }}
