@@ -24,6 +24,22 @@ spec:
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       terminationGracePeriodSeconds: 0
+      initContainers:
+      - name: init-ledger
+        image: docker.io/library/ubuntu:22.04
+        command: 
+          - 'bash'
+          - '/scripts/fetch-snapshot.sh'
+        envFrom:
+          - configMapRef:
+              name: {{ include "radix-daemon.fullname" . }}-envmap
+        volumeMounts:
+        - name: scripts
+          mountPath: /scripts
+        {{- if .Values.persistence.enabled }}
+        - mountPath: "/home/radixdlt/RADIXDB"
+          name: pv-radix-data
+        {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           securityContext:
@@ -33,6 +49,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ include "radix-daemon.fullname" . }}-envmap
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
           {{- if .Values.persistence.enabled }}
           volumeMounts:
             - mountPath: "/home/radixdlt/RADIXDB"
@@ -79,3 +98,6 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-data-pvc
       {{- end }}
+        - name: scripts
+          configMap:
+            name: {{ include "radix-daemon.fullname" . }}-scripts
