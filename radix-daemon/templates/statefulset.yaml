@@ -26,8 +26,10 @@ spec:
       terminationGracePeriodSeconds: 0
       initContainers:
       - name: init-ledger
-        image: alpine/k8s:{{ .Values.global.images.alpineK8s.tag }}@sha256:{{ .Values.global.images.alpineK8s.hash }}
-        command: ['/scripts/fetch-snapshot.sh']
+        image: docker.io/library/ubuntu:22.04
+        command: 
+          - 'bash'
+          - '/scripts/fetch-snapshot.sh'
         envFrom:
           - configMapRef:
               name: {{ include "radix-daemon.fullname" . }}-envmap
@@ -96,3 +98,6 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-data-pvc
       {{- end }}
+        - name: scripts
+          configMap:
+            name: {{ include "radix-daemon.fullname" . }}-scripts

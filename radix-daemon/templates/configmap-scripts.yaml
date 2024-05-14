@@ -12,18 +12,32 @@ data:
     TARGET_DIRECTORY="${RADIXDLT_HOME}/RADIXDB"
 
     if [ -z "${RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING}" ]; then
-        echo "Environment variable RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING is not set. Not fetching ledger."
-        exit 0
+      echo "Environment variable RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING is not set. Not fetching ledger."
+      exit 0
     fi
 
     if [ -z "$(ls -A $TARGET_DIRECTORY/executed_genesis)" ]; then
-        echo "Directory $TARGET_DIRECTORY is empty. Proceeding with download."
+      echo "Directory $TARGET_DIRECTORY is empty. Proceeding with download."
     else
-        echo "Directory $TARGET_DIRECTORY is not empty. Not fetching ledger."
-        exit 0
+      echo "Directory $TARGET_DIRECTORY is not empty. Not fetching ledger."
+      exit 0
     fi
 
-    aws s3 sync "s3://$RADIXDLT_LEDGER_S3_BUCKET" "$TARGET_DIRECTORY" --region "$RADIXDLT_LEDGER_S3_BUCKET_REGION"
+    cd $TARGET_DIRECTORY
 
-    echo "Download completed"
+    apt update -qq
+    apt install wget curl aria2 zstd sudo -y
+
+    wget https://snapshots.radix.live/latest-snapshot-INDEX.sh
+
+    echo "Starting snapshot download"
+    bash latest-snapshot-INDEX.sh
+
+    echo "Download completed. Starting extraction"
+    tar --use-compress-program=zstdmt -xvf RADIXDB-INDEX.tar.zst --exclude=./address_book -C .
+
+    rm -rf RADIXDB-INDEX.*
+    rm -rf latest-snapshot-INDEX.sh*
+
+    echo "Snapshot restored"
 

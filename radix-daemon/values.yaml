@@ -69,8 +69,6 @@ persistence:
 environment:
   # -- The home of the application
   RADIXDLT_HOME: /home/radixdlt
-  LD_PRELOAD: /usr/lib/jni/libcorerust.so
-
   # -- The ID of the network to join. 1 is for mainnet
   RADIXDLT_NETWORK_ID: 1
   # -- Storage configuration. The default storage class should be updated.
@@ -83,11 +81,6 @@ environment:
   RADIXDLT_NODE_KEY_CREATE_IF_MISSING: true
   # -- Java environment options. Default value is set for what is required for production. 
   JAVA_OPTS: --enable-preview -server -Xms12g -Xmx12g  -XX:MaxDirectMemorySize=2048m -XX:+HeapDumpOnOutOfMemoryError -XX:+UseCompressedOops -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=jks -Djava.security.egd=file:/dev/urandom -DLog4jContextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector
-
-  # -- The S3 bucket that holds the mainnet ledger.
-  RADIXDLT_LEDGER_S3_BUCKET: "babylon-mainnet-ledger-backups"
-  # -- The S3 bucket region that holds the mainnet ledger.
-  RADIXDLT_LEDGER_S3_BUCKET_REGION: "eu-west-1"
   # -- If present, and the ledger directory is empty, it will fetch the mainnet ledger during boot.
   RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING: true
 
