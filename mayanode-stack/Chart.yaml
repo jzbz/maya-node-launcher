@@ -90,3 +90,9 @@ dependencies:
     repository: file://../arbitrum-daemon
     version: 0.1.0
     condition: arbitrum-daemon.enabled
+
+  - name: radix-daemon
+    repository: file://../radix-daemon
+    version: 0.1.0
+    condition: radix-daemon.enabled
+
