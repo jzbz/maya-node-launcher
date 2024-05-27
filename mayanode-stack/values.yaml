@@ -75,3 +75,7 @@ dash-daemon:
 arbitrum-daemon:
   enabled: false
   fullnameOverride: arbitrum-daemon
+
+radix-daemon:
+  enabled: false
+  fullnameOverride: radix-daemon

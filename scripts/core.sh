@@ -129,7 +129,7 @@ get_node_info_short() {
 get_node_service() {
   [ "$SERVICE" != "" ] && return
   echo "=> Select MAYANode service"
-  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon dogecoin-daemon gaia-daemon kuji-daemon avalanche-daemon arbitrum-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb
+  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon dogecoin-daemon gaia-daemon kuji-daemon avalanche-daemon arbitrum-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb radix-daemon
   SERVICE=$MENU_SELECTED
   echo
 }
@@ -440,7 +440,7 @@ deploy_fullnode() {
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
-    --set avalanche-daemon.enabled=false \
+    --set avalanche-daemon.enabled=false, radix-daemon=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
   echo -e "=> Changes for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
@@ -455,7 +455,7 @@ deploy_fullnode() {
     --set dogecoin-daemon.enabled=false,gaia-daemon.enabled=false \
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
-    --set avalanche-daemon.enabled=false \
+    --set avalanche-daemon.enabled=false,radix-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
 
   echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
