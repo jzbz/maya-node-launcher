@@ -45,3 +45,6 @@ dash-daemon:
 
 arbitrum-daemon:
   enabled: true
+
+cardano-daemon:
+  enabled: false
