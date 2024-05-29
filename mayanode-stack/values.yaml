@@ -79,3 +79,7 @@ arbitrum-daemon:
 radix-daemon:
   enabled: false
   fullnameOverride: radix-daemon
+
+cardano-daemon:
+  enabled: false
+  fullnameOverride: cardano-daemon

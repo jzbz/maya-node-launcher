@@ -96,3 +96,7 @@ dependencies:
     version: 0.1.0
     condition: radix-daemon.enabled
 
+  - name: cardano-daemon
+    repository: file://../cardano-daemon
+    version: 0.1.0
+    condition: cardano-daemon.enabled

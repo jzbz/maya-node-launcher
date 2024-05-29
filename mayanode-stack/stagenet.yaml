@@ -48,3 +48,6 @@ arbitrum-daemon:
 
 radix-daemon:
   enabled: true
+
+cardano-daemon:
+  enabled: false
