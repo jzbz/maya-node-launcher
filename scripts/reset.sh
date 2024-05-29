@@ -97,4 +97,11 @@ case $SERVICE in
     kubectl run -n "$NAME" -it reset-dash --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/dash/.dashcore/*"], "name": "reset-dash", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/dash/.dashcore", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "dash-daemon"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/dash-daemon --timeout=5m
     ;;
+
+  radix-daemon)
+    kubectl scale -n "$NAME" --replicas=0 deploy/radix-daemon --timeout=5m
+    kubectl wait --for=delete pods -l app.kubernetes.io/name=radix-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
+    kubectl run -n "$NAME" -it reset-radix --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/dash/.dashcore/*"], "name": "reset-dash", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/radixdlt/RADIXDB", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "radix-daemon"}}]}}'
+    kubectl scale -n "$NAME" --replicas=1 deploy/radix-daemon --timeout=5m
+    ;;
 esac

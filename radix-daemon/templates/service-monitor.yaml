@@ -2,10 +2,11 @@
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: {{ .Values.monitoring.serviceMonitor.networkNamespace }}-{{ include "radix-daemon.fullname" . }}-sm
-  namespace: {{ .Values.monitoring.serviceMonitor.networkNamespace }}
+  name: {{ .Release.Name }}-{{ include "radix-daemon.name" . }}
+  namespace: prometheus-system
   labels:
-    release: prometheus-operator
+  {{- include "radix-daemon.labels" . | nindent 4 }}
+    release: prometheus
 spec:
   endpoints:
   - port: promapi

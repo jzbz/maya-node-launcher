@@ -96,7 +96,7 @@ spec:
       {{- if .Values.persistence.enabled }}
         - name: pv-radix-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Namespace }}-{{ include "radix-daemon.fullname" . }}-data-pvc
+            claimName: {{ include "radix-daemon.fullname" . }}
       {{- end }}
         - name: scripts
           configMap:

@@ -45,9 +45,9 @@ securityContext: {}
 # -- Refer https://docs.radixdlt.com/docs/node-setup#hardware-requirements for exact hardware requirements 
 resources:
   limits:
-    memory: 16Gi
+    memory: 4Gi
   requests:
-    memory: 16Gi
+    memory: 4Gi
     cpu: 4
 
 nodeSelector: {}
@@ -63,8 +63,9 @@ affinity: {}
 # -- Storage configuration. The storage class "gp3" value should be updated to your storage class.
 persistence:
   enabled: true
-  storageClass: "gp3"
-  storageSize: 500Gi
+  size: 500Gi
+  accessMode: ReadWriteOnce
+  storageClass: "-"
 
 environment:
   # -- The home of the application
