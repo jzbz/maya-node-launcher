@@ -75,3 +75,7 @@ dash-daemon:
 arbitrum-daemon:
   enabled: false
   fullnameOverride: arbitrum-daemon
+
+cardano-daemon:
+  enabled: false
+  fullnameOverride: cardano-daemon

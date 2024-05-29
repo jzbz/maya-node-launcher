@@ -50,5 +50,8 @@ dependencies:
 - name: arbitrum-daemon
   repository: file://../arbitrum-daemon
   version: 0.1.0
-digest: sha256:35fbbbb1b9cb04625ec95996b17120d4d8af8239b5e9f5607c8396749e415a12
-generated: "2024-03-06T17:15:42.352009415-06:00"
+- name: cardano-daemon
+  repository: file://../cardano-daemon
+  version: 0.1.0
+digest: sha256:1457664aea619a9cd738bd7231f02cfe5b5257eec4ddd9967d76d98bfcc32c16
+generated: "2024-05-05T17:37:44.119661703-06:00"
