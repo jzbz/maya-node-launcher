@@ -87,6 +87,16 @@ data:
 
     printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | mayanode tx mayachain ban "$1" --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$MAYANODE_SERVICE_PORT_RPC"
 
+  observe-tx-outs.sh: |
+    #!/bin/sh
+
+    printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | mayanode tx mayachain observe-tx-outs --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$MAYANODE_SERVICE_PORT_RPC" --mayanode-api https://mayanode.mayachain.info --txids "$1"
+
+  observe-tx-ins.sh: |
+    #!/bin/sh
+
+    printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | mayanode tx mayachain observe-tx-ins --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$MAYANODE_SERVICE_PORT_RPC" --mayanode-api https://mayanode.mayachain.info --txids "$1"
+
   external-ip.sh: |
     #!/bin/bash
     # ./external-ip.sh <host_network> <service_name> <config_map>
