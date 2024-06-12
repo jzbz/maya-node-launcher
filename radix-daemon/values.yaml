@@ -7,7 +7,8 @@ image:
   repository: docker.io/radixdlt/babylon-node
 
   # -- Default version of radix node. Refer this link for latest releases https://github.com/radixdlt/babylon-node/releases/latest
-  tag: ""
+  tag: "v1.2.1"
+  hash: "b945806adc661115945613d4b5f3bafe77e06aad2cf0ea2f52a70bc67e91e77e"
 
 nameOverride: ""
 
