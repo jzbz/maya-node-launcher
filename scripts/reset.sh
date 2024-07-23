@@ -4,7 +4,7 @@ source ./scripts/core.sh
 
 get_node_info_short
 echo "=> Select a MAYANode service to reset"
-menu midgard midgard binance-daemon mayanode thornode-daemon dash-daemon gaia-daemon kuji-daemon arbitrum-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon cardano-daemon
+menu midgard midgard binance-daemon mayanode thornode-daemon dash-daemon gaia-daemon kuji-daemon arbitrum-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon cardano-daemon radix-daemon
 SERVICE=$MENU_SELECTED
 
 if node_exists; then
@@ -101,7 +101,7 @@ case $SERVICE in
   radix-daemon)
     kubectl scale -n "$NAME" --replicas=0 deploy/radix-daemon --timeout=5m
     kubectl wait --for=delete pods -l app.kubernetes.io/name=radix-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
-    kubectl run -n "$NAME" -it reset-radix --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/dash/.dashcore/*"], "name": "reset-dash", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/radixdlt/RADIXDB", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "radix-daemon"}}]}}'
+    kubectl run -n "$NAME" -it reset-radix --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/radixdlt/*"], "name": "reset-dash", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/radixdlt/RADIXDB", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "radix-daemon"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/radix-daemon --timeout=5m
     ;;
 

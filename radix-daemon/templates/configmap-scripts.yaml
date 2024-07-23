@@ -10,20 +10,24 @@ data:
     set -euo pipefail
 
     TARGET_DIRECTORY="${RADIXDLT_HOME}/RADIXDB"
+    EXECUTED_GENESIS_FILE="${TARGET_DIRECTORY}/executed_genesis"
 
     if [ -z "${RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING}" ]; then
       echo "Environment variable RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING is not set. Not fetching ledger."
       exit 0
     fi
 
-    if [ -z "$(ls -A $TARGET_DIRECTORY/executed_genesis)" ]; then
-      echo "Directory $TARGET_DIRECTORY is empty. Proceeding with download."
+    # Create the directory if it doesn't exist
+    mkdir -p "${TARGET_DIRECTORY}"
+
+    if [ ! -f "${EXECUTED_GENESIS_FILE}" ]; then
+      echo "File ${EXECUTED_GENESIS_FILE} does not exist. Proceeding with download."
     else
-      echo "Directory $TARGET_DIRECTORY is not empty. Not fetching ledger."
+      echo "File ${EXECUTED_GENESIS_FILE} exists. Not fetching ledger."
       exit 0
     fi
 
-    cd $TARGET_DIRECTORY
+    cd "${TARGET_DIRECTORY}"
 
     apt update -qq
     apt install wget curl aria2 zstd sudo -y

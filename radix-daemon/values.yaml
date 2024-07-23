@@ -47,9 +47,9 @@ securityContext: {}
 # -- Refer https://docs.radixdlt.com/docs/node-setup#hardware-requirements for exact hardware requirements 
 resources:
   limits:
-    memory: 4Gi
+    memory: 16Gi
   requests:
-    memory: 4Gi
+    memory: 16Gi
     cpu: 4
 
 nodeSelector: {}
