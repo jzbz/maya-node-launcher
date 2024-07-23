@@ -67,7 +67,7 @@ persistence:
   enabled: true
   size: 500Gi
   accessMode: ReadWriteOnce
-  storageClass: "-"
+  #storageClass: "-" 
 
 environment:
   # -- The home of the application
