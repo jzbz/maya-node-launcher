@@ -65,3 +65,24 @@ spec:
   
   selector:
     {{- include "radix-daemon.selectorLabels" . | nindent 4 }}
+---
+
+{{if .Values.service.loadBalancer.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "radix-daemon.fullname" . }}-lb
+  labels:
+    {{- include "radix-daemon.labels" . | nindent 4 }}
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 30000
+      targetPort: 30000
+      protocol: TCP
+      name: gossip
+  selector:
+    {{- include "radix-daemon.selectorLabels" . | nindent 4 }}
+
+{{ end }}
+---

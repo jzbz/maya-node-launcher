@@ -449,7 +449,7 @@ deploy_fullnode() {
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
     --set avalanche-daemon.enabled=false,cardano-daemon.enabled=false \
-    --set radix-daemon.enabled=false
+    --set radix-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
   echo -e "=> Changes for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
@@ -465,7 +465,7 @@ deploy_fullnode() {
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
     --set avalanche-daemon.enabled=false,cardano-daemon.enabled=false \
-    --set radix-daemon.enabled=false
+    --set radix-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
 
   echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"

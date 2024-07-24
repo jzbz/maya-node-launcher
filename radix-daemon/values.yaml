@@ -36,7 +36,8 @@ service:
   nodePort:
     enabled: true
     annotations: {}
-
+  loadBalancer:
+    enabled: false
 podAnnotations: {}
 
 podSecurityContext: {}
