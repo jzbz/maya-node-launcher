@@ -51,7 +51,7 @@ avalanche-daemon:
   enabled: false
 
 radix-daemon:
-  enabled: false
+  enabled: true
 
 cardano-daemon:
   enabled: false
