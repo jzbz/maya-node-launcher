@@ -269,6 +269,13 @@ Avalanche
 {{- end -}}
 
 {{/*
+Radix
+*/}}
+{{- define "bifrost.radixDaemon" -}}
+{{ index .Values.radixDaemon (include "bifrost.net" .) }}
+{{- end -}}
+
+{{/*
 chainID
 */}}
 {{- define "bifrost.chainID" -}}
