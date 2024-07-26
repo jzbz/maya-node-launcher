@@ -128,6 +128,11 @@ avaxDaemon:
   mainnet: http://avalanche-daemon:9650/ext/bc/C/rpc
   stagenet: http://avalanche-daemon:9650/ext/bc/C/rpc
 
+radixDaemon:
+  enabled: true 
+  mainnet: radix-daemon:30000
+  stagenet: radix-daemon:30000
+
 replicaCount: 1
 
 strategyType: Recreate
