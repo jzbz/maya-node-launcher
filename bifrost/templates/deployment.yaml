@@ -200,12 +200,12 @@ spec:
             - name: ARB_DISABLED
               value: "true"
             {{- end}}
-            - name: RADIX_HOST
+            - name: XRD_HOST
               value: {{ include "bifrost.radixDaemon" . }}
-            - name: RADIX_START_BLOCK_HEIGHT
+            - name: XRD_START_BLOCK_HEIGHT
               value: "{{ .Values.radixStartBlockHeight }}"
             {{- if not .Values.radixDaemon.enabled }}
-            - name: RADIX_DISABLED
+            - name: XRD_DISABLED
               value: "true"
             {{- end}}
             - name: PEER

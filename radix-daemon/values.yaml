@@ -28,17 +28,31 @@ monitoring:
 serviceAccount:
   create: true
   annotations: {}
-  name: radix-daemon
+  name:
 
-# -- Radix node uses gossip port for protocol message communication. 
-# -- Inside cluster node can still operate using just outbound connections. To use inbound connections and to act as properly behaved node suggest to expose gossip port using node port. 
 service:
-  nodePort:
-    enabled: true
-    annotations: {}
-  loadBalancer:
-    enabled: false
-podAnnotations: {}
+  type: ClusterIP
+
+ingress:
+  enabled: false
+  annotations:
+    {}
+    # kubernetes.io/ingress.class: nginx
+    # cert-manager.io/cluster-issuer: letsencrypt-production
+  hosts:
+    []
+    # - host: midgard.example.com
+    #   paths:
+    #   - path: /
+    #     backend:
+    #       serviceName: gateway
+    #       servicePort: midgard
+  tls:
+    []
+    # - secretName: midgard-tls
+    #   hosts:
+    #     - midgard.example.com
+    
 
 podSecurityContext: {}
 
@@ -89,9 +103,9 @@ environment:
   RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING: true
 
 readinessProbe:
-  enabled: false
+  enabled: true
   initialDelaySeconds: 15
   timeoutSeconds: 10
   httpGet:
-    path: /api/ping
-    exporterPath: /metrics
+    path: /core
+    
