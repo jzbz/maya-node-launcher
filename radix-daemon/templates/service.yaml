@@ -1,88 +1,31 @@
-{{if .Values.service.nodePort.enabled }}
 apiVersion: v1
 kind: Service
 metadata:
   name: {{ include "radix-daemon.fullname" . }}
   labels:
     {{- include "radix-daemon.labels" . | nindent 4 }}
-  {{if .Values.service.nodePort.annotations}}
-  {{- with .Values.service.nodePort.annotations }}
-  annotations:
-    {{- toYaml . | nindent 4 }}
-  {{- end }}
-  {{- end }}
 spec:
-  type: NodePort
+  type: {{ .Values.service.type }}
   ports:
-    - port: 30000
-      targetPort: 30000
-      protocol: TCP
-      nodePort: 30000
-      name: gossip
-  
-  selector:
-    {{- include "radix-daemon.selectorLabels" . | nindent 4 }}
-
-{{ end }}
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: {{ include "radix-daemon.fullname" . }}-private
-  labels:
-    {{- include "radix-daemon.labels" . | nindent 4 }}
-  {{- with .Values.service.annotations }}
-  annotations:
-    {{- toYaml . | nindent 4 }}
-  {{- end }}
-spec:
-  type: ClusterIP
-  ports:
-    - name: gossip
-      port: 30000
-      targetPort: 30000
-      protocol: TCP
     - name: http
       port: 8080
-      targetPort: 8080
+      targetPort: http
       protocol: TCP
     - name: coreapi
       port: 3333
-      targetPort: 3333
+      targetPort: coreapi
       protocol: TCP
     - name: sysapi
       port: 3334
-      targetPort: 3334
+      targetPort: sysapi
       protocol: TCP
     - name: promapi
       port: 3335
-      targetPort: 3335
+      targetPort: promapi
       protocol: TCP
     - name: jmxremote
       port: 9011
-      targetPort: 9011
-      protocol: TCP
-  
+      targetPort: jmxremote
+      protocol: TCP  
   selector:
     {{- include "radix-daemon.selectorLabels" . | nindent 4 }}
----
-
-{{if .Values.service.loadBalancer.enabled }}
-apiVersion: v1
-kind: Service
-metadata:
-  name: {{ include "radix-daemon.fullname" . }}-lb
-  labels:
-    {{- include "radix-daemon.labels" . | nindent 4 }}
-spec:
-  type: LoadBalancer
-  ports:
-    - port: 30000
-      targetPort: 30000
-      protocol: TCP
-      name: gossip
-  selector:
-    {{- include "radix-daemon.selectorLabels" . | nindent 4 }}
-
-{{ end }}
----

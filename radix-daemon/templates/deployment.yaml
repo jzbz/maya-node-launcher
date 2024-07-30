@@ -7,6 +7,8 @@ metadata:
     release: {{ .Release.Name }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       {{- include "radix-daemon.selectorLabels" . | nindent 6 }}
@@ -68,8 +70,6 @@ spec:
               containerPort: 3334
             - name: promapi
               containerPort: 3335
-            - name: gossip
-              containerPort: 30000
             - name: jmxremote
               containerPort: 9011
           resources:
@@ -80,7 +80,7 @@ spec:
             timeoutSeconds: {{ .Values.readinessProbe.timeoutSeconds }}
             httpGet:
               path: {{ .Values.readinessProbe.httpGet.path }}
-              port: 8080
+              port: 3333
           {{- end }}
           {{- if .Values.extraContainers }}
             {{- tpl .Values.extraContainers . | nindent 8 }}
