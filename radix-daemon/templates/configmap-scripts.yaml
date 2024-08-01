@@ -10,21 +10,14 @@ data:
     set -euo pipefail
 
     TARGET_DIRECTORY="${RADIXDLT_HOME}/RADIXDB"
-    EXECUTED_GENESIS_FILE="${TARGET_DIRECTORY}/executed_genesis"
 
-    if [ -z "${RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING}" ]; then
-      echo "Environment variable RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING is not set. Not fetching ledger."
+    # Check if the target directory exists
+    if [ -d "${TARGET_DIRECTORY}" ]; then
+      echo " target directory exits (${TARGET_DIRECTORY}):"
+      ls "${TARGET_DIRECTORY}"
       exit 0
-    fi
-
-    # Create the directory if it doesn't exist
-    mkdir -p "${TARGET_DIRECTORY}"
-
-    if [ ! -f "${EXECUTED_GENESIS_FILE}" ]; then
-      echo "File ${EXECUTED_GENESIS_FILE} does not exist. Proceeding with download."
     else
-      echo "File ${EXECUTED_GENESIS_FILE} exists. Not fetching ledger."
-      exit 0
+      echo "Target directory (${TARGET_DIRECTORY}) does not exist."
     fi
 
     cd "${TARGET_DIRECTORY}"
