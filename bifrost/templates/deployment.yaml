@@ -116,6 +116,10 @@ spec:
               value: {{ include "bifrost.bitcoinDaemon" . }}
             - name: BTC_START_BLOCK_HEIGHT
               value: "{{ .Values.bitcoinStartBlockHeight }}"
+            - name: BTC_USERNAME
+              value: "{{ .Values.bitcoinDaemon.username }}"
+            - name: BTC_PASSWORD
+              value: "{{ .Values.bitcoinDaemon.password }}"
             {{- if not .Values.bitcoinDaemon.enabled }}
             - name: BTC_DISABLED
               value: "true"
