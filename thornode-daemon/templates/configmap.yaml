@@ -107,4 +107,13 @@ data:
     gsutil rsync -r -d "gs://public-snapshots-ninerealms/$PREFIX/$HEIGHT/" /root/.thornode/data/
 
   
-
+  new-genesis.sh: |
+    #!/bin/sh
+    apk update
+    apk add curl jq
+    curl https://storage.googleapis.com/public-snapshots-ninerealms/genesis/17562000.json -o /root/.thornode/config/genesis.json
+    if [ -d "/root/.thornode/data" ]; then
+      rm -rf /root/.thornode/data
+    fi
+    mkdir /root/.thornode/data/
+    echo '{"height": "0","round": 0,"step": 0}' > /root/.thornode/data/priv_validator_state.json

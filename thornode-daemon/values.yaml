@@ -10,6 +10,7 @@ autoupdate:
   nodes: https://thornode.ninerealms.com/thorchain/nodes
 
 recover: false
+newGenesis: true
 
 signer:
   name: thorchain
@@ -32,8 +33,8 @@ env: {}
 debug: true
 chainID:
   testnet: thorchain-testnet-v2
-  mainnet: thorchain-mainnet-v1
-  stagenet: thorchain-mainnet-v1
+  mainnet: thorchain-1
+  stagenet: thorchain-stagenet-2
 
 haltHeight:
 
@@ -43,8 +44,8 @@ strategyType: Recreate
 
 image:
   repository: registry.gitlab.com/mayachain/devops/node-launcher
-  tag: thornode-daemon-1.134.1
-  hash: 967f27c384f1a1685baf3cb35b41b0d1aa3aa787c14847efeaade2c51fc33495
+  tag: thornode-daemon-2.135.0
+  hash: 6508a0c55366a059d067546f1abac7b6d54abec94d17d62a5911bc697445c72e
   pullPolicy: Always
 
 imagePullSecrets: []
@@ -121,3 +122,6 @@ global:
     busybox:
       tag: latest
       hash: caa382c432891547782ce7140fb3b7304613d3b0438834dce1cad68896ab110a
+    alpine:
+      tag: foo
+      hash: bar
