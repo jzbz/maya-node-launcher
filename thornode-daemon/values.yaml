@@ -10,7 +10,7 @@ autoupdate:
   nodes: https://thornode.ninerealms.com/thorchain/nodes
 
 recover: false
-newGenesis: true
+newGenesis: false
 
 signer:
   name: thorchain
