@@ -55,8 +55,6 @@ bitcoinDaemon:
   testnet: bitcoin-daemon:18332
   mocknet: bitcoin-daemon:18443
   stagenet: bitcoin-daemon:8332
-  username: mayachain
-  password: password
 
 litecoinDaemon:
   enabled: false
