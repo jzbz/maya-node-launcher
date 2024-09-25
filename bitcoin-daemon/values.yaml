@@ -14,7 +14,6 @@ image:
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
-hashedPassword: mayachain:d8fb9f4b5ac5e99dce5f3b4d89d12bea$86d80993816d355e118fde58e439716dd1e2e0a9b6973287858c7cac85896eb3
 
 persistence:
   enabled: true
