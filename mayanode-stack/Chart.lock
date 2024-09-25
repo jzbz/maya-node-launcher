@@ -56,3 +56,5 @@ dependencies:
 - name: cardano-daemon
   repository: file://../cardano-daemon
   version: 0.1.0
+digest: sha256:833e622c52f43adea61a0536f437d34b664947095c355b20f53b6066960297a4
+generated: "2024-09-22T19:33:24.21909-05:00"
