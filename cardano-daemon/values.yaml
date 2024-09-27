@@ -8,8 +8,8 @@ replicaCount: 1
 
 image:
   name: ghcr.io/intersectmbo/cardano-node
-  tag: "8.9.2"
-  hash: "afa42f9ecdfe254b6ae8a999ce83912395caf83936adfa5e5589495a83e73022"
+  tag: "9.2.0"
+  hash: "eaef180e80e87b97a75aa9d0e7050f5c9a74f721497856c7fa4e6b584825d7d2"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -37,9 +37,9 @@ nodeArgs:
   - --topology
   - /root/cardano/config/topology.json
   - --database-path
-  - /data/db/
+  - /root/cardano/data/db/
   - --socket-path
-  - /data/db/node.socket
+  - /root/cardano/data/db/node.socket
   - --config
   - /root/cardano/config/config.json
   - --host-addr
