@@ -33,6 +33,8 @@ spec:
           args:
             - -txindex=1
             - -rpcallowip=0.0.0.0/0
+            - -rpcuser=mayachain
+            - -rpcpassword=password
             - -rpc.host=zcashd
             - -rpcport=18242
             - -rpcallowip=0.0.0.0/0
@@ -41,7 +43,7 @@ spec:
             - -experimentalfeatures=1
           volumeMounts:
             - name: data
-              mountPath: /home/zcash/.zcash
+              mountPath: /srv/zcashd/.zcash
           env:
             - name: NET
               value: {{ include "zcash-daemon.net" . }}
