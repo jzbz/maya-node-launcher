@@ -47,14 +47,8 @@ service:
   type: ClusterIP
   port:
     mainnet:
-      p2p: 8333
-      rpc: 8332
-    testnet:
-      p2p: 18333
-      rpc: 18332
-    stagenet:
-      p2p: 8333
-      rpc: 8332
+      p2p: 8233
+      rpc: 8232
 
 ingress:
   enabled: false
