@@ -36,7 +36,6 @@ spec:
             - -rpcuser=mayachain
             - -rpcpassword=password
             - -rpc.host=zcashd
-            - -rpcport=18242
             - -rpcallowip=0.0.0.0/0
             - -lightwalletd=1
             - -insightexplorer=1
@@ -48,9 +47,36 @@ spec:
             - name: NET
               value: {{ include "zcash-daemon.net" . }}
           ports:
+            - name: p2p
+              containerPort: {{ include "zcash-daemon.p2p" . }}
+              protocol: TCP
             - name: rpc
               containerPort: {{ include "zcash-daemon.rpc" . }}
               protocol: TCP
+          startupProbe:
+            failureThreshold: 60
+            timeoutSeconds: 5
+            periodSeconds: 10
+            exec:
+              command:
+                - zcash-cli
+                - -rpcuser=mayachain
+                - -rpcpassword=password
+                - ping
+          livenessProbe:
+            exec:
+              command:
+                - zcash-cli
+                - -rpcuser=mayachain
+                - -rpcpassword=password
+                - ping
+          readinessProbe:
+            exec:
+              command:
+                - zcash-cli
+                - -rpcuser=mayachain
+                - -rpcpassword=password
+                - ping
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
