@@ -59,5 +59,3 @@ dependencies:
 - name: zcash-daemon
   repository: file://../zcash-daemon
   version: 0.1.0
-digest: sha256:79a84d2d48d1a42b2735273906d4e42a0096d2938df3b316b0114345f68048cc
-generated: "2024-09-24T20:51:27.677669-05:00"
