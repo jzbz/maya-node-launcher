@@ -96,6 +96,8 @@ spec:
               value: {{ include "thornode-daemon.chainID" . }}
             - name: THOR_AUTO_STATE_SYNC_ENABLED
               value: "{{ .Values.statesync.auto }}"
+            - name: THOR_COSMOS_GRPC_ENABLE
+              value: "true"
             - name: THOR_COSMOS_STATE_SYNC_SNAPSHOT_INTERVAL
               value: "{{ .Values.statesync.snapshotInterval }}"
             - name: THOR_TENDERMINT_LOG_FORMAT
