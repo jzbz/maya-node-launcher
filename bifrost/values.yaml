@@ -130,8 +130,8 @@ avaxDaemon:
 
 radixDaemon:
   enabled: true 
-  mainnet: radix-daemon:3333
-  stagenet: radix-daemon:3333
+  mainnet: http://radix-daemon:3333/core
+  stagenet: http://radix-daemon:3333/core
 
 replicaCount: 1
 
