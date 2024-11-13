@@ -12,7 +12,7 @@ NET=mainnet
 
 source ./scripts/core.sh
 
-# get_node_info_short
+get_node_info_short
 
 # trunk-ignore(shellcheck/SC2310)
 # if ! node_exists; then
