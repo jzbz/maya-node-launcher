@@ -57,7 +57,7 @@ EOF
 echo "waiting for recover pod to be ready..."
 kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1
 
-if [[ "$PREFIX" == "pruned" && "$NAME" -gt 8481732 ]]; then
+if [[ $PREFIX == "pruned" && $NAME -gt 8481732 ]]; then
   echo "installing dependencies..."
   kubectl exec -n "${NAME}" -it recover-mayanode -- sh -c 'amazon-linux-extras enable epel && yum install -y epel-release && yum install -y pv tar gzip aria2 pigz'
 
@@ -75,7 +75,7 @@ if [[ "$PREFIX" == "pruned" && "$NAME" -gt 8481732 ]]; then
   kubectl exec -n "${NAME}" -it recover-mayanode -- rm -rf "/root/${HEIGHT}.tar.gz"
 else
 
-# recover maya snapshot
+  # recover maya snapshot
   echo "pulling maya snapshot..."
   kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp "s3://public-snapshots-mayanode/$PREFIX/$HEIGHT" /root/.mayanode/data/ --recursive --no-sign-request
 fi
