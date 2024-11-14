@@ -12,12 +12,9 @@ data:
     TARGET_DIRECTORY="${RADIXDLT_HOME}/RADIXDB"
 
     # Check if the target directory exists
-    if [ -d "${TARGET_DIRECTORY}" ]; then
-      echo " target directory exits (${TARGET_DIRECTORY}):"
-      ls "${TARGET_DIRECTORY}"
-      exit 0
-    else
-      echo "Target directory (${TARGET_DIRECTORY}) does not exist."
+    if [ -f "${TARGET_DIRECTORY}/executed_genesis" ]; then
+        echo "Target directory exists and 'executed_genesis' file found at (${TARGET_DIRECTORY})."
+        exit 0
     fi
 
     cd "${TARGET_DIRECTORY}"
@@ -25,10 +22,10 @@ data:
     apt update -qq
     apt install wget curl aria2 zstd sudo -y
 
-    wget https://snapshots.radix.live/latest-snapshot-INDEX.sh
+    SNAPSHOT_URL=$(wget -qO- https://snapshots.radix.live/latest-snapshot-INDEX.sh | grep -oP 'ftp://\S+')
 
     echo "Starting snapshot download"
-    bash latest-snapshot-INDEX.sh
+    aria2c -x3 -s16 -k4M --piece-length=4M --disk-cache=256M ${SNAPSHOT_URL}
 
     echo "Download completed. Starting extraction"
     tar --use-compress-program=zstdmt -xvf RADIXDB-INDEX.tar.zst --exclude=./address_book -C .
