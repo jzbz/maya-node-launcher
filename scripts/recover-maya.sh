@@ -57,25 +57,23 @@ EOF
 echo "waiting for recover pod to be ready..."
 kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1
 
-if [[ $PREFIX == "pruned" && $NAME -gt 8481732 ]]; then
+if [[ "$PREFIX" == "pruned" && "$HEIGHT" -gt 8481732 ]]; then
   echo "installing dependencies..."
   kubectl exec -n "${NAME}" -it recover-mayanode -- sh -c 'amazon-linux-extras enable epel && yum install -y epel-release && yum install -y pv tar gzip aria2 pigz'
 
   #kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp "s3://public-snapshots-mayanode/$PREFIX/$HEIGHT/$HEIGHT.tar.gz" /root/${HEIGHT}.tar.gz  --no-sign-request
-
+  echo "downloading snapshot..."
   kubectl exec -n "${NAME}" -it recover-mayanode -- aria2c \
     --split=16 --max-concurrent-downloads=16 --max-connection-per-server=16 \
     --continue --min-split-size=100M --out="/root/${HEIGHT}.tar.gz" \
     "https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/$PREFIX/$HEIGHT/$HEIGHT.tar.gz"
 
   echo "extracting snapshot..."
-  kubectl exec -n "${NAME}" -it recover-mayanode -- sh -c "pigz -d -p 32 -c \"/root/${HEIGHT}.tar.gz\" | tar xzf - -C /root/.mayanode/"
+  kubectl exec -n "${NAME}" -it recover-mayanode -- sh -c "pigz -d -p 32 -c /aws/root/${HEIGHT}.tar.gz | tar xvf - -C /root/.mayanode/"
 
   echo "removing snapshot..."
-  kubectl exec -n "${NAME}" -it recover-mayanode -- rm -rf "/root/${HEIGHT}.tar.gz"
+  kubectl exec -n "${NAME}" -it recover-mayanode -- rm -rf "/aws/root/${HEIGHT}.tar.gz"
 else
-
-  # recover maya snapshot
   echo "pulling maya snapshot..."
   kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp "s3://public-snapshots-mayanode/$PREFIX/$HEIGHT" /root/.mayanode/data/ --recursive --no-sign-request
 fi
