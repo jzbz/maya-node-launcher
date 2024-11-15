@@ -61,8 +61,6 @@ if [[ $PREFIX == "pruned" && $NAME -gt 8481732 ]]; then
   echo "installing dependencies..."
   kubectl exec -n "${NAME}" -it recover-mayanode -- sh -c 'amazon-linux-extras enable epel && yum install -y epel-release && yum install -y pv tar gzip aria2 pigz'
 
-  #kubectl exec -n "$NAME" -it recover-mayanode -- aws s3 cp "s3://public-snapshots-mayanode/$PREFIX/$HEIGHT/$HEIGHT.tar.gz" /root/${HEIGHT}.tar.gz  --no-sign-request
-
   kubectl exec -n "${NAME}" -it recover-mayanode -- aria2c \
     --split=16 --max-concurrent-downloads=16 --max-connection-per-server=16 \
     --continue --min-split-size=100M --out="/root/${HEIGHT}.tar.gz" \
