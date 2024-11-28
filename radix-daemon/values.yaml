@@ -8,7 +8,7 @@ image:
 
   # -- Default version of radix node. Refer this link for latest releases https://github.com/radixdlt/babylon-node/releases/latest
   tag: "v1.3.0"
-  hash: "b945806adc661115945613d4b5f3bafe77e06aad2cf0ea2f52a70bc67e91e77e"
+  hash: "e06e34c856aaa3744ec8d3c1a82269b820c14bf410cad11675f59ba8b6959938"
 
 nameOverride: ""
 
