@@ -7,9 +7,8 @@ image:
   repository: docker.io/radixdlt/babylon-node
 
   # -- Default version of radix node. Refer this link for latest releases https://github.com/radixdlt/babylon-node/releases/latest
-  tag: "v1.2.1"
-  hash: "b945806adc661115945613d4b5f3bafe77e06aad2cf0ea2f52a70bc67e91e77e"
-
+  tag: "v1.3.0"
+  hash: "e06e34c856aaa3744ec8d3c1a82269b820c14bf410cad11675f59ba8b6959938"
 
 nameOverride: ""
 
@@ -52,14 +51,13 @@ ingress:
     # - secretName: midgard-tls
     #   hosts:
     #     - midgard.example.com
-    
 
 podSecurityContext: {}
 
 securityContext: {}
 
 # -- The minimum recommendation is 16GB of RAM.
-# -- Refer https://docs.radixdlt.com/docs/node-setup#hardware-requirements for exact hardware requirements 
+# -- Refer https://docs.radixdlt.com/docs/node-setup#hardware-requirements for exact hardware requirements
 resources:
   limits:
     memory: 16Gi
@@ -69,7 +67,7 @@ resources:
 
 nodeSelector: {}
 
-# -- Optionally use toleration to ensure, no other pods get scheduled on the node group that is specific to radix daemon 
+# -- Optionally use toleration to ensure, no other pods get scheduled on the node group that is specific to radix daemon
 tolerations: []
 # -  effect : NoExecute
 #    key : radix-daemon
@@ -82,7 +80,7 @@ persistence:
   enabled: true
   size: 500Gi
   accessMode: ReadWriteOnce
-  #storageClass: "-" 
+  #storageClass: "-"
 
 environment:
   # -- The home of the application
@@ -97,7 +95,7 @@ environment:
   RADIXDLT_VALIDATOR_KEY_LOCATION: /home/radixdlt/conf/node-keystore.ks
   # -- Automatically create the keys if not present.
   RADIXDLT_NODE_KEY_CREATE_IF_MISSING: true
-  # -- Java environment options. Default value is set for what is required for production. 
+  # -- Java environment options. Default value is set for what is required for production.
   JAVA_OPTS: --enable-preview -server -Xms12g -Xmx12g  -XX:MaxDirectMemorySize=2048m -XX:+HeapDumpOnOutOfMemoryError -XX:+UseCompressedOops -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=jks -Djava.security.egd=file:/dev/urandom -DLog4jContextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector
   # -- If present, and the ledger directory is empty, it will fetch the mainnet ledger during boot.
   RADIXDLT_NODE_FETCH_LEDGER_IF_MISSING: true
@@ -108,4 +106,3 @@ readinessProbe:
   timeoutSeconds: 10
   httpGet:
     path: /core
-    
