@@ -30,6 +30,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       initContainers:
+      {{- if .Values.snapshot }}
         - name: init-ledger
           image: docker.io/library/ubuntu:22.04
           command: 
@@ -45,6 +46,7 @@ spec:
             - mountPath: "/home/radixdlt/RADIXDB"
               name: pv-radix-data
             {{- end }}
+      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           securityContext:
