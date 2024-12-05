@@ -30,6 +30,7 @@ hostNetwork: false
 service:
   type: ClusterIP
   port:
+    api: 1317
     mainnet:
       p2p: 26656
       rpc: 26657

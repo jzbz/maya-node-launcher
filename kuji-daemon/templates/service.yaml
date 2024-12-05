@@ -7,6 +7,10 @@ metadata:
 spec:
   type: {{ .Values.service.type }}
   ports:
+    - name: api
+      port: {{ .Values.service.port.api }}
+      targetPort: api
+      protocol: TCP
     - name: rpc
       port: {{ include "kuji-daemon.rpc" . }}
       targetPort: rpc
