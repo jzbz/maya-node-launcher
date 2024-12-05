@@ -129,7 +129,7 @@ avaxDaemon:
   stagenet: http://avalanche-daemon:9650/ext/bc/C/rpc
 
 radixDaemon:
-  enabled: true 
+  enabled: true
   mainnet: http://radix-daemon:3333/core
   stagenet: http://radix-daemon:3333/core
 
@@ -192,10 +192,10 @@ securityContext:
 
 resources:
   requests:
-    cpu: 7
-    memory: 2Gi
+    cpu: 2
+    memory: 3Gi
   limits:
-    memory: 4Gi
+    memory: 16Gi
 
 nodeSelector: {}
 
