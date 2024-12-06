@@ -11,6 +11,7 @@ image:
   hash: "e06e34c856aaa3744ec8d3c1a82269b820c14bf410cad11675f59ba8b6959938"
 
 nameOverride: ""
+snapshot: false
 
 # -- Prometheus metrics configuration
 monitoring:
