@@ -1,6 +1,6 @@
 global:
-  tag: mainnet-1.113.0
-  hash: 4443c090cfcceb0458753384a88e62432f5845f8b3501283c065a62a83df6d1a
+  tag: mainnet-1.114.0
+  hash: bdf76abcd75eb869f179141a86215f1703c99a3649831db599a8bca52043bbe4
 
 mayanode:
   haltHeight:
@@ -55,4 +55,3 @@ radix-daemon:
 
 cardano-daemon:
   enabled: false
-
