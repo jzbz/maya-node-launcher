@@ -17,7 +17,8 @@ debug: false
 
 # provide custom environment variables to override config defaults:
 # https://gitlab.com/mayachain/mayanode/-/blob/develop/config/default.yaml
-env: {}
+env:
+BIFROST_CHAINS_BTC_SCANNER_LEVELDB_COMPACTION_TABLE_SIZE_MULTIPLIER: "1"
 
 mayaApi: mayanode:1317
 chainID:
@@ -192,7 +193,7 @@ securityContext:
 
 resources:
   requests:
-    cpu: 2
+    cpu: 4
     memory: 3Gi
   limits:
     memory: 16Gi
