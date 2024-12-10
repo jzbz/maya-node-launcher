@@ -111,4 +111,11 @@ case $SERVICE in
     kubectl run -n "$NAME" -it reset-cardano --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /root/cardano"], "name": "reset-cardano", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/root/cardano", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "cardano-daemon"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/cardano-daemon --timeout=5m
     ;;
+
+  bitcoin-daemon)
+    kubectl scale -n "${NAME}" --replicas=0 deploy/bitcoin-daemon --timeout=5m
+    kubectl wait --for=delete pods -l app.kubernetes.io/name=bitcoin-daemon -n "${NAME}" --timeout=5m >/dev/null 2>&1 || true
+    kubectl run -n "${NAME}" -it reset-bitcoin --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/bitcoin/.bitcoin/*"], "name": "reset-bitcoin", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/bitcoin/.bitcoin", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "bitcoin-daemon"}}]}}'
+    kubectl scale -n "${NAME}" --replicas=1 deploy/bitcoin-daemon --timeout=5m
+    ;;
 esac
