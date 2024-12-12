@@ -1,5 +1,5 @@
 #!/bin/bash
-# trunk-ignore(shellcheck/SC3040)
+
 set -o pipefail
 
 export SIGNER_NAME="${SIGNER_NAME:=thorchain}"
