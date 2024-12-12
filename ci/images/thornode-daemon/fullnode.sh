@@ -1,5 +1,4 @@
-#!/bin/sh
-
+#!/bin/bash
 # trunk-ignore(shellcheck/SC3040)
 set -o pipefail
 
