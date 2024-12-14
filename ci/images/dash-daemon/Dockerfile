@@ -1,4 +1,4 @@
-FROM dashpay/dashd:21.1.1
+FROM dashpay/dashd:22.0.0
 USER root
 RUN apt-get update -y && apt-get upgrade -y
 RUN apt-get install -y jq curl iputils-ping net-tools vim socat
