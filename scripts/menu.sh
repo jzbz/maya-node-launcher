@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 # set -eu
 
-MENU_LOG=/tmp/menu.sh.log
 MENU_INDEX=-1
 MENU_COUNT=0
-MENU_ACTIVE=""
 MENU_OPTIONS=()
 
 MENU_COLOR_OPTIONS=${MENU_COLOR_OPTIONS:-2}
@@ -49,10 +47,8 @@ menu.select() {
 
   ### Boundary checks
   if [ "$index" -ge $MENU_COUNT ]; then
-    # echo "Max reached" >> $MENU_LOG
     index=$((MENU_COUNT - 1))
-  elif [ $index -lt 0 ]; then
-    # echo "Min reached" >> $MENU_LOG
+  elif [ "$index" -lt 0 ]; then
     index=0
   fi
 
@@ -63,7 +59,7 @@ menu.select() {
 }
 
 menu() {
-  MENU_SELECTED=${1:-}
+  MENU_SELECTED=${1-}
   MENU_COUNT=$(($# - 1))
   MENU_OPTIONS=("${@:2}")
 
@@ -111,4 +107,9 @@ menu() {
         ;;
     esac
   done
+}
+
+# menu_default creates a menu assuming the first option is the default
+menu_default() {
+  menu "$1" "$@"
 }
