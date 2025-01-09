@@ -18,8 +18,11 @@ net: mainnet
 
 blockstore:
   enabled: false
-  remote: https://storage.googleapis.com/public-snapshots-ninerealms/midgard-blockstore/v2/
+  remote: https://snapshots.mayachain.info/midgard-blockstore/
   size: 50Gi
+
+backups:
+  enabled: false
 
 replicaCount: 1
 
