@@ -10,4 +10,4 @@ echo "${TXIDS}"
 echo
 confirm
 
-kubectl exec -it -n "${NAME}" -c mayanode deploy/mayanode -- /kube-scripts/observe-tx-ins.sh "${TXIDS}"
+kubectl exec -it -n "${NAME}" -c mayanode deploy/mayanode -- /kube-scripts/retry.sh /kube-scripts/observe-tx-ins.sh "${TXIDS}"
