@@ -10,7 +10,7 @@ image:
   eth:
     name: ethereum/client-go
     tag: "" # When tag is empty it defaults to the chart appVersion.
-    hash: 27e62432904ef12d9d689e662decb03461e12bb2b3563250bcb0742bb10fcb51
+    hash: 631e7ed225c7f56c97d0b9fa3f533d4f8b42c1ecc9509ce0cf1225fecd47c708
   prysm:
     name: gcr.io/prysmaticlabs/prysm/beacon-chain
     tag: v5.0.4
