@@ -56,8 +56,6 @@ nitro:
   # -- Extra labels to attach to the Pod for matching against
   extraLabels: {}
 
-  # -- URL for snapshot to download and extract to restore state
-  snapshotUrl: "https://snapshot.arbitrum.foundation/arb1/nitro-pruned.tar"
 
 podSecurityContext:
   fsGroup: 1000
