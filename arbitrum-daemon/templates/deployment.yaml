@@ -49,7 +49,8 @@ spec:
                  --http.vhosts={{ .Values.nitro.config.httpRpc.vhosts }} \
                  --http.corsdomain={{ .Values.nitro.config.httpRpc.cors }} \
                  --metrics \
-                 --metrics-server.addr={{ .Values.nitro.config.metrics.addr }}
+                 --metrics-server.addr={{ .Values.nitro.config.metrics.addr }} \
+                 --node.bold.enable
 
           volumeMounts:
             - name: data
