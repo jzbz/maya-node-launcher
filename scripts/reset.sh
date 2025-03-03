@@ -4,7 +4,7 @@ source ./scripts/core.sh
 
 get_node_info_short
 echo "=> Select a MAYANode service to reset"
-menu midgard midgard binance-daemon mayanode thornode-daemon dash-daemon gaia-daemon kuji-daemon arbitrum-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon cardano-daemon radix-daemon
+menu midgard midgard midgard-blockstore binance-daemon mayanode thornode-daemon dash-daemon gaia-daemon kuji-daemon arbitrum-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon cardano-daemon radix-daemon
 SERVICE=$MENU_SELECTED
 
 if node_exists; then
@@ -26,6 +26,14 @@ case $SERVICE in
     kubectl run -n "$NAME" -it reset-midgard --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["rm", "-rf", "/var/lib/postgresql/data/pgdata"], "name": "reset-midgard", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/var/lib/postgresql/data", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "data-midgard-timescaledb-0"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 sts/midgard-timescaledb --timeout=5m
     kubectl delete -n "$NAME" pod -l app.kubernetes.io/name=midgard
+    ;;
+
+  midgard-blockstore)
+    kubectl scale -n "${NAME}" --replicas=0 sts/midgard --timeout=5m
+    kubectl wait --for=delete pods midgard-0 -n "${NAME}" --timeout=5m >/dev/null 2>&1 || true
+    kubectl run -n "${NAME}" -it reset-midgard --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /blockstore/*"], "name": "reset-midgard", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/blockstore", "name":"blockstore"}]}], "volumes": [{"name": "blockstore", "persistentVolumeClaim": {"claimName": "blockstore-midgard-0"}}]}}'
+    kubectl scale -n "${NAME}" --replicas=1 sts/midgard --timeout=5m
+    kubectl delete -n "${NAME}" pod -l app.kubernetes.io/name=midgard
     ;;
 
   mayanode)
