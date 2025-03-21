@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -o pipefail
+#set -o pipefail
 
 export SIGNER_NAME="${SIGNER_NAME:=thorchain}"
 export SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
