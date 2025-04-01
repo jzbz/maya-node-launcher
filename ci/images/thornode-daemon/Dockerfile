@@ -1,4 +1,4 @@
-FROM registry.gitlab.com/thorchain/thornode:mainnet-3.4.0@sha256:da85a8e7df0ef93a705a974f50f9bba9db8508f200d1dd4b29d609e23687d6bf
+FROM registry.gitlab.com/thorchain/thornode:mainnet-3.4.0@sha256:56a85d68d7b1ba817a38cbd176479a6b064e8ef882216c29bc03f3e55a620a6f
 
 COPY fullnode.sh /scripts
 
