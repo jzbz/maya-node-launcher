@@ -1,5 +1,4 @@
-#!/bin/bash
-
+#!/bin/bash 
 
 export SIGNER_NAME="${SIGNER_NAME:=thorchain}"
 export SIGNER_PASSWD="${SIGNER_PASSWD:=password}"
