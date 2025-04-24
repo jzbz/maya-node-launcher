@@ -8,8 +8,8 @@ net: mainnet
 
 image:
   name: electriccoinco/zcashd
-  tag: "v6.0.0"
-  hash: "cd3d6d3576c31efd6e4c1b017beac5585d236aefb27b6cb90a9f1142e94337eb"
+  tag: "v6.2.0"
+  hash: "54e6702b42e2484d5686b20534e6987d62726dbcc0a3b4ef98ccc063d7805820"
 
 imagePullSecrets: []
 nameOverride: ""
