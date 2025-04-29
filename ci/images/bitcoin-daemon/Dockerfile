@@ -4,6 +4,7 @@ FROM debian:11-slim AS installer
 RUN apt-get update && \
   apt-get -y install --no-install-recommends \
   ca-certificates=20210119 \
+  jq=1.6-2.1 \
   git=1:2.30.2-1+deb11u2 \
   gnupg=2.2.27-2+deb11u2 \
   wget=1.21-1+deb11u1
@@ -12,7 +13,7 @@ RUN apt-get update && \
 WORKDIR /keys
 RUN git init && \
   git remote add origin https://github.com/bitcoin-core/guix.sigs.git && \
-  git fetch --depth 1 origin 441d5ea969991203e2a01fe82b4aa8a3c3fc1ddc && \
+  git fetch --depth 1 origin 256ae73a4847e16e627d868c2057bfdc8bef8950 && \
   git checkout FETCH_HEAD && \
   for file in builder-keys/*; do gpg --import "$file"; done
 
@@ -34,6 +35,14 @@ FROM debian:11-slim
 COPY --from=installer /work/bitcoin/bin/* /usr/local/bin/
 COPY --from=installer /work/bitcoin/lib/* /usr/local/lib/
 COPY --from=installer /work/bitcoin/share/* /usr/local/share/
+COPY --from=installer /usr/bin/jq /usr/local/bin/
+
+# Copy JQ dependencies
+COPY --from=installer /usr/lib/*/libjq.so* /usr/local/lib/
+COPY --from=installer /usr/lib/*/libonig.so* /usr/local/lib/
+
+# Update the library cache
+RUN ldconfig
 
 COPY ./scripts /scripts
 
