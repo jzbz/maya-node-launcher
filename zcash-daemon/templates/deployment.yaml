@@ -31,15 +31,18 @@ spec:
           image: {{ .Values.image.name }}:{{ .Values.image.tag }}@sha256:{{ .Values.image.hash }}
           imagePullPolicy: IfNotPresent
           args:
-            - -txindex=1
+            - -txindex
+            - -experimentalfeatures=1
+            - -lightwalletd=1
             - -rpcallowip=0.0.0.0/0
             - -rpcuser=mayachain
             - -rpcpassword=password
-            - -rpc.host=zcashd
             - -rpcallowip=0.0.0.0/0
-            - -lightwalletd=1
+            - -rpc.host=zcashd
             - -insightexplorer=1
-            - -experimentalfeatures=1
+            - -rpcbind=0.0.0.0
+            - -rpcbind="$(hostname)"
+            - -i-am-aware-zcashd-will-be-replaced-by-zebrad-and-zallet-in-2025=1 
           volumeMounts:
             - name: data
               mountPath: /srv/zcashd/.zcash
