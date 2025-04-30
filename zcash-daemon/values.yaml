@@ -20,8 +20,8 @@ persistence:
   enabled: true
   size:
     testnet: 200Gi
-    stagenet: 1000Gi
-    mainnet: 1000Gi
+    stagenet: 500Gi
+    mainnet: 500Gi
   accessMode: ReadWriteOnce
   # storageClass: "-"
 

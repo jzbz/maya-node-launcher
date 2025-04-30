@@ -10,7 +10,6 @@ red="$bold$(tput setaf 1)"      # bright red text
 green=$(tput setaf 2)           # dim green text
 boldgreen="$bold$green"         # bright green text
 fawn=$(tput setaf 3)            # dark yellow text
-beige="$fawn"                   # dark yellow text
 yellow="$bold$fawn"             # bright yellow text
 boldyellow="$bold$yellow"       # bright yellow text
 darkblue=$(tput setaf 4)        # dim blue text
