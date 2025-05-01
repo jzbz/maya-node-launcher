@@ -49,6 +49,9 @@ service:
     mainnet:
       p2p: 8233
       rpc: 8232
+    stagenet:
+      p2p: 8233
+      rpc: 8232
 
 ingress:
   enabled: false

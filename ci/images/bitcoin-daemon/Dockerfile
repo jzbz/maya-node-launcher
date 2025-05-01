@@ -1,5 +1,8 @@
 FROM debian:11-slim AS installer
 
+# Set shell options
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
 # install dependencies
 RUN apt-get update && \
   apt-get -y install --no-install-recommends \
