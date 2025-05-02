@@ -4,7 +4,7 @@ source ./scripts/core.sh
 
 get_node_info_short
 echo "=> Select a MAYANode service to reset"
-menu midgard midgard midgard-blockstore binance-daemon mayanode thornode-daemon dash-daemon gaia-daemon kuji-daemon arbitrum-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon cardano-daemon radix-daemon
+menu midgard midgard binance-daemon mayanode thornode-daemon dash-daemon gaia-daemon kuji-daemon arbitrum-daemon ethereum-daemon-execution ethereum-daemon-beacon avalanche-daemon cardano-daemon radix-daemon zcash-daemon
 SERVICE=$MENU_SELECTED
 
 if node_exists; then
@@ -125,5 +125,12 @@ case $SERVICE in
     kubectl wait --for=delete pods -l app.kubernetes.io/name=bitcoin-daemon -n "${NAME}" --timeout=5m >/dev/null 2>&1 || true
     kubectl run -n "${NAME}" -it reset-bitcoin --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/bitcoin/.bitcoin/*"], "name": "reset-bitcoin", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/bitcoin/.bitcoin", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "bitcoin-daemon"}}]}}'
     kubectl scale -n "${NAME}" --replicas=1 deploy/bitcoin-daemon --timeout=5m
+    ;;
+
+  zcash-daemon)
+    kubectl scale -n "$NAME" --replicas=0 deploy/zcash-daemon --timeout=5m
+    kubectl wait --for=delete pods -l app.kubernetes.io/name=zcash-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
+    kubectl run -n "$NAME" -it reset-zcash --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /srv/zcashd/.zcash/*"], "name": "reset-zcash", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/srv/zcashd/.zcash", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "zcash-daemon"}}]}}'
+    kubectl scale -n "$NAME" --replicas=1 deploy/zcash-daemon --timeout=5m
     ;;
 esac

@@ -51,3 +51,6 @@ radix-daemon:
 
 cardano-daemon:
   enabled: false
+
+zcash-daemon:
+  enabled: true

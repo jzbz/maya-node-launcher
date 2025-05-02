@@ -4,25 +4,24 @@ source ./scripts/menu.sh
 source ./scripts/votes.sh
 
 # reset=$(tput sgr0)              # normal text
-reset=$'\e[0m'                  # (works better sometimes)
-bold=$(tput bold)               # make colors bold/bright
-red="$bold$(tput setaf 1)"      # bright red text
-green=$(tput setaf 2)           # dim green text
-boldgreen="$bold$green"         # bright green text
-fawn=$(tput setaf 3)            # dark yellow text
-beige="$fawn"                   # dark yellow text
-yellow="$bold$fawn"             # bright yellow text
-boldyellow="$bold$yellow"       # bright yellow text
-darkblue=$(tput setaf 4)        # dim blue text
-blue="$bold$darkblue"           # bright blue text
-purple=$(tput setaf 5)          # magenta text
-magenta="$purple"               # magenta text
-pink="$bold$purple"             # bright magenta text
-darkcyan=$(tput setaf 6)        # dim cyan text
-cyan="$bold$darkcyan"           # bright cyan text
-gray=$(tput setaf 7)            # dim white text
-darkgray="$bold"$(tput setaf 0) # bold black = dark gray text
-white="$bold$gray"              # bright white text
+reset=$'\e[0m'             # (works better sometimes)
+bold=$(tput bold)          # make colors bold/bright
+red="$bold$(tput setaf 1)" # bright red text
+green=$(tput setaf 2)      # dim green text
+boldgreen="$bold$green"    # bright green text
+fawn=$(tput setaf 3)       # dark yellow text
+yellow="$bold$fawn"        # bright yellow text
+boldyellow="$bold$yellow"  # bright yellow text
+# darkblue=$(tput setaf 4)        # dim blue text
+# blue="$bold$darkblue"           # bright blue text
+# purple=$(tput setaf 5)          # magenta text
+# magenta="$purple"               # magenta text
+# pink="$bold$purple"             # bright magenta text
+# darkcyan=$(tput setaf 6)        # dim cyan text
+# cyan="$bold$darkcyan"           # bright cyan text
+# gray=$(tput setaf 7)            # dim white text
+# darkgray="$bold"$(tput setaf 0) # bold black = dark gray text
+# white="$bold$gray"              # bright white text
 
 warn() {
   echo >&2 "$boldyellow:: $*$reset"
@@ -137,7 +136,7 @@ get_node_info_short() {
 get_node_service() {
   [ "$SERVICE" != "" ] && return
   echo "=> Select MAYANode service"
-  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon cardano-daemon dogecoin-daemon gaia-daemon kuji-daemon avalanche-daemon arbitrum-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb radix-daemon
+  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon cardano-daemon dogecoin-daemon gaia-daemon kuji-daemon avalanche-daemon arbitrum-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb radix-daemon zcash-daemon
   SERVICE=$MENU_SELECTED
   echo
 }
@@ -449,7 +448,7 @@ deploy_fullnode() {
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
     --set avalanche-daemon.enabled=false,cardano-daemon.enabled=false \
-    --set radix-daemon.enabled=false \
+    --set radix-daemon.enabled=false,zcash-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
   echo -e "=> Changes for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
@@ -465,7 +464,7 @@ deploy_fullnode() {
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
     --set avalanche-daemon.enabled=false,cardano-daemon.enabled=false \
-    --set radix-daemon.enabled=false \
+    --set radix-daemon.enabled=false,zcash-daemon=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
 
   echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
