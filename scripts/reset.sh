@@ -81,7 +81,7 @@ case $SERVICE in
   arbitrum-daemon)
     kubectl scale -n "$NAME" --replicas=0 deploy/arbitrum-daemon --timeout=5m
     kubectl wait --for=delete pods -l app.kubernetes.io/name=arbitrum-daemon -n "$NAME" --timeout=5m >/dev/null 2>&1 || true
-    kubectl run -n "$NAME" -it reset-arbitrum --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/user/.arbitrum/data"], "name": "reset-arbitrum", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/user/.arbitrum", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "arbitrum-daemon"}}]}}'
+    kubectl run -n "$NAME" -it reset-arbitrum --rm --restart=Never --image=busybox --overrides='{"apiVersion": "v1", "spec": {"containers": [{"command": ["sh", "-c", "rm -rf /home/user/.arbitrum"], "name": "reset-arbitrum", "stdin": true, "stdinOnce": true, "tty": true, "image": "busybox", "volumeMounts": [{"mountPath": "/home/user/", "name":"data"}]}], "volumes": [{"name": "data", "persistentVolumeClaim": {"claimName": "arbitrum-daemon"}}]}}'
     kubectl scale -n "$NAME" --replicas=1 deploy/arbitrum-daemon --timeout=5m
     ;;
 
