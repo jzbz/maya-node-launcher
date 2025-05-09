@@ -17,7 +17,7 @@ fi
 echo "=> Select snapshot type"
 menu pruned pruned full
 PREFIX=$MENU_SELECTED
-HEIGHTS=$(curl -s https://public-snapshots-mayanode.s3.amazonaws.com/\?delimiter=%2F\&prefix="${PREFIX}"/ | grep -oP "(?<=<Prefix>${PREFIX}/)\d+")
+HEIGHTS=$(curl -s "https://public-snapshots-mayanode.s3.amazonaws.com/?delimiter=%2F&prefix=${PREFIX}/" | grep -oP "(?<=<Prefix>${PREFIX}/)\d+" | sort -nr | head -n 5 | sort -n)
 echo "=> Select snapshot height"
 # trunk-ignore(shellcheck/SC2046,shellcheck/SC2086): Intentional word splitting
 menu $(echo $HEIGHTS | awk '{print $NF}') $HEIGHTS
