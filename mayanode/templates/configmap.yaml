@@ -184,7 +184,7 @@ data:
     echo "new image $NEW_IMAGE"
     kubectl set image deployment/mayanode {{ .Chart.Name }}=$NEW_IMAGE
 
-  make_status.sh: |
+  status.sh: |
     #!/bin/bash
 
     set -o pipefail
