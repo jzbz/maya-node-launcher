@@ -75,6 +75,8 @@ spec:
             - mountPath: /etc/bifrost
               name: data
               subPath: etc
+            - mountPath: /kube-scripts/
+              name: scripts
           env:
             - name: EXTERNAL_IP
               valueFrom:
