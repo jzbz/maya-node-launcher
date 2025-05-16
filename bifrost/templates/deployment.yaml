@@ -75,6 +75,8 @@ spec:
             - mountPath: /etc/bifrost
               name: data
               subPath: etc
+            - mountPath: /kube-scripts/
+              name: scripts
           env:
             - name: EXTERNAL_IP
               valueFrom:
@@ -208,6 +210,8 @@ spec:
             - name: XRD_DISABLED
               value: "true"
             {{- end}}
+            - name: ZCASH_HOST
+              value: {{ include "bifrost.zcashDaemon" . }}
             - name: PEER
               value: {{ default .Values.peer .Values.global.peer }}
             - name: SIGNER_NAME
