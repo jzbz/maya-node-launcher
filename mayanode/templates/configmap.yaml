@@ -220,6 +220,7 @@ data:
     AVALANCHE_ENDPOINT="${AVAX_HOST:-http://avalanche-daemon:9650/ext/bc/C/rpc}"
     ARBITRUM_ENDPOINT="${ARB_HOST:-http://arbitrum-daemon:${ARBITRUM_DAEMON_SERVICE_PORT_RPC:-8547}}"
     RADIX_ENDPOINT="${XRD_HOST:-http://radix:${XRD_DAEMON_SERVICE_PORT_RPC:-3333}}"
+    ZCASH_ENDPOINT="${ZCASH_HOST:-http://zcash-daemon:${ZCASH_DAEMON_SERVICE_PORT_RPC:-8232}}"
 
     ADDRESS=$(echo "$SIGNER_PASSWD" | mayanode keys show "$SIGNER_NAME" -a --keyring-backend file)
     JSON=$(curl -sL --fail -m 10 "$API/mayachain/node/$ADDRESS")
@@ -335,6 +336,16 @@ data:
         XRD_PROGRESS=$(calc_progress "$XRD_SYNC_HEIGHT" "$XRD_HEIGHT")
       fi
 
+      # calculate ZCASH chain sync progress
+      if [ -z "$ZCASH_DISABLED" ]; then
+        ZCASH_RESULT=$(curl -sL --fail -m 10 --data-binary '{"jsonrpc": "1.0", "id": "zcash-sync", "method": "getblockchaininfo", "params": []}' \
+          -H 'content-type: text/plain;' http://mayachain:password@"$ZCASH_ENDPOINT")
+        ZCASH_HEIGHT=$(echo "$ZCASH_RESULT" | jq -r ".result.headers")
+        ZCASH_SYNC_HEIGHT=$(echo "$ZCASH_RESULT" | jq -r ".result.blocks")
+        ZCASH_PROGRESS_RAW=$(echo "$ZCASH_RESULT" | jq -r ".result.verificationprogress")
+        ZCASH_PROGRESS=$(calc_progress "$ZCASH_SYNC_HEIGHT" "$ZCASH_HEIGHT" "$ZCASH_PROGRESS_RAW")
+      fi
+
       # calculate THOR chain sync progress
       if [ -z "$THORNODE_DISABLED" ]; then
         # calculate THOR chain sync progress
@@ -408,6 +419,8 @@ data:
     ARB_SYNC_HEIGHT=${ARB_SYNC_HEIGHT:=0}
     XRD_HEIGHT=${XRD_HEIGHT:=0}
     XRD_SYNC_HEIGHT=${XRD_SYNC_HEIGHT:=0}
+    ZCASH_HEIGHT=${ZCASH_HEIGHT:=0}
+    ZCASH_SYNC_HEIGHT=${ZCASH_SYNC_HEIGHT:=0}
 
     echo
     printf "%-10s %-10s %-14s %-10s\n" CHAIN SYNC BEHIND TIP
@@ -435,6 +448,9 @@ data:
       fi
       if [ -z "$XRD_DISABLED" ]; then
         printf "%-10s %-10s %-14s %-10s\n" XRD "$XRD_PROGRESS" "$(format_int $((XRD_SYNC_HEIGHT - XRD_HEIGHT)))" "$(format_int "$XRD_HEIGHT")"
+      fi
+      if [ -z "$ZCASH_DISABLED" ]; then
+        printf "%-10s %-10s %-14s %-10s\n" ZCASH "$ZCASH_PROGRESS" "$(format_int $((ZCASH_SYNC_HEIGHT - ZCASH_HEIGHT)))" "$(format_int "$ZCASH_HEIGHT")"
       fi
     fi
     # skip unbond eta calculation if not within 100 blocks of tip
