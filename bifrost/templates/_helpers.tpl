@@ -276,6 +276,13 @@ Radix
 {{- end -}}
 
 {{/*
+Zcash
+*/}}
+{{- define "bifrost.zcashDaemon" -}}
+{{ index .Values.zcashDaemon (include "bifrost.net" .) }}
+{{- end -}}
+
+{{/*
 chainID
 */}}
 {{- define "bifrost.chainID" -}}

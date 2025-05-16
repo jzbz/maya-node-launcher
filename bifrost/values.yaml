@@ -134,6 +134,10 @@ radixDaemon:
   mainnet: http://radix-daemon:3333/core
   stagenet: http://radix-daemon:3333/core
 
+zcashDaemon:
+  enabled: true
+  mainnet: http://zcash-daemon:8232
+
 replicaCount: 1
 
 strategyType: Recreate

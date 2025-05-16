@@ -202,14 +202,12 @@ data:
       fi
 
       # calculate ZCASH chain sync progress
-      if [ -z "$ZCASH_DISABLED" ]; then
-        ZCASH_RESULT=$(curl -sL --fail -m 10 --data-binary '{"jsonrpc": "1.0", "id": "zcash-sync", "method": "getblockchaininfo", "params": []}' \
-          -H 'content-type: text/plain;' http://mayachain:password@"$ZCASH_ENDPOINT")
-        ZCASH_HEIGHT=$(echo "$ZCASH_RESULT" | jq -r ".result.headers")
-        ZCASH_SYNC_HEIGHT=$(echo "$ZCASH_RESULT" | jq -r ".result.blocks")
-        ZCASH_PROGRESS_RAW=$(echo "$ZCASH_RESULT" | jq -r ".result.verificationprogress")
-        ZCASH_PROGRESS=$(calc_progress "$ZCASH_SYNC_HEIGHT" "$ZCASH_HEIGHT" "$ZCASH_PROGRESS_RAW")
-      fi
+      ZCASH_RESULT=$(curl -sL --fail -m 10 --data-binary '{"jsonrpc": "1.0", "id": "zcash-sync", "method": "getblockchaininfo", "params": []}' \
+        -H 'content-type: text/plain;' http://mayachain:password@"$ZCASH_ENDPOINT")
+      ZCASH_HEIGHT=$(echo "$ZCASH_RESULT" | jq -r ".result.headers")
+      ZCASH_SYNC_HEIGHT=$(echo "$ZCASH_RESULT" | jq -r ".result.blocks")
+      ZCASH_PROGRESS_RAW=$(echo "$ZCASH_RESULT" | jq -r ".result.verificationprogress")
+      ZCASH_PROGRESS=$(calc_progress "$ZCASH_SYNC_HEIGHT" "$ZCASH_HEIGHT" "$ZCASH_PROGRESS_RAW")
 
       # calculate THOR chain sync progress
       if [ -z "$THORNODE_DISABLED" ]; then
