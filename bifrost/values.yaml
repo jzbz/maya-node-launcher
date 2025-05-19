@@ -19,6 +19,9 @@ debug: false
 # https://gitlab.com/mayachain/mayanode/-/blob/develop/config/default.yaml
 env:
   BIFROST_CHAINS_BTC_SCANNER_LEVELDB_COMPACTION_TABLE_SIZE_MULTIPLIER: "1"
+  BIFROST_CHAINS_ZEC_DISABLED: "false"
+  BIFROST_CHAINS_ZEC_RPC_HOST: "http://zcash-daemon:8232"
+  BIFROST_CHAINS_ZEC_BLOCK_SCANNER_RPC_HOST: "http://zcash-daemon:8232"
 
 mayaApi: mayanode:1317
 chainID:
