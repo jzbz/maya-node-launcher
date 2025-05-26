@@ -57,6 +57,9 @@ EOF
 echo "waiting for recover pod to be ready..."
 kubectl wait --for=condition=ready pods/recover-mayanode -n "$NAME" --timeout=5m >/dev/null 2>&1
 
+echo "clearing existing data directory..."
+kubectl exec -n "${NAME}" -it recover-mayanode -- rm -rf /root/.mayanode/data/
+
 if [[ $PREFIX == "pruned" && $HEIGHT -gt 8481732 ]]; then
   echo "installing dependencies..."
   kubectl exec -n "${NAME}" -it recover-mayanode -- sh -c 'amazon-linux-extras enable epel && yum install -y epel-release && yum install -y pv tar gzip aria2 pigz'
