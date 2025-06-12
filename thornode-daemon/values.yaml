@@ -44,8 +44,8 @@ strategyType: Recreate
 
 image:
   repository: registry.gitlab.com/mayachain/devops/node-launcher
-  tag: thornode-daemon-3.6.1
-  hash: 65419e8302dbe69125ed11c08644859e2483e814deed406e7c64fb63d242e6bc
+  tag: thornode-daemon-3.7.0
+  hash: be8d9ef4cb8bbb43bf331967399a3b15d01b25ae24f9cb9faa2442b02f86359f
   pullPolicy: Always
 
 imagePullSecrets: []
