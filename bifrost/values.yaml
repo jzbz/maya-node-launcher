@@ -52,7 +52,7 @@ binanceDaemon:
   testnet: http://binance-daemon:26657
   stagenet: http://binance-daemon:27147
 
-# bitcoinStartBlockHeight: "788779"
+bitcoinStartBlockHeight: "902536"
 bitcoinDaemon:
   enabled: true
   mainnet: bitcoin-daemon:8332
@@ -120,6 +120,7 @@ kujiDaemon:
     grpcTLS: false
   testnet: {}
 
+dashStartBlockHeight: "2293724"
 dashDaemon:
   enabled: true
   mainnet: dash-daemon:9998
