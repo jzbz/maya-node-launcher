@@ -1,3 +1,3 @@
-FROM registry.gitlab.com/thorchain/thornode:mocknet-3.8.0@sha256:d51e117e0d02294f98df42da839dd1ef64f83dfc83996d132ed5842a5b548814
+FROM registry.gitlab.com/thorchain/thornode:mocknet-3.8.1@sha256:68546a1e3ed0c083b0078d82e35391a163512fd76a3494dc227cc8d90bc06ead
 
 CMD ["/scripts/fullnode.sh"]
