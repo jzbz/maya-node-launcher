@@ -35,8 +35,8 @@ image:
 
 timescaleDbImage:
   repository: timescale/timescaledb
-  tag: 2.13.0-pg15
-  hash: 6c0bb004b53a00ad4422b18123bce5fe7bf33c37b017b055338d07719be76730
+  tag: 2.20.2-pg17
+  hash: a6fc1097505260ecfaa056639cf19595f67f64286ff0aa4634e26594defea401
 
 service:
   type: ClusterIP
