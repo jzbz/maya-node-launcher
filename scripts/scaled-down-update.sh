@@ -15,5 +15,4 @@ source ./scripts/install.sh
 echo
 echo "=> Waiting for MAYANode daemon to be ready"
 kubectl rollout status -w deployment/mayanode -n "$NAME" --timeout=5m
-
 kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
