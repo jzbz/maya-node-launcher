@@ -66,6 +66,9 @@ recycle: pull update-dependencies ## Destroy and recreate a MAYANode recycling e
 update: pull update-dependencies ## Update a MAYANode to latest version
 	@./scripts/update.sh
 
+scaled-down-update: pull update-dependencies ## Update a MAYANode to latest version
+	@./scripts/scaled-down-update.sh
+
 status: ## Display current status of your MAYANode
 	@./scripts/status.sh
 
