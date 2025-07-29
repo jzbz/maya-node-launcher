@@ -39,7 +39,7 @@ metadata:
 spec:
   containers:
   - name: recover
-    image: amazon/aws-cli:latest
+    image: amazon/aws-cli:2.27.0
     command:
       - tail
       - -f
