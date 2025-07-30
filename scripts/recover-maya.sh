@@ -19,7 +19,7 @@ PREFIX=$MENU_SELECTED
 
 HEIGHTS=$(curl -s "https://public-snapshots-mayanode.s3.amazonaws.com/?delimiter=%2F&prefix=${PREFIX}/" | grep -oP "(?<=<Prefix>${PREFIX}/)\d+" | sort -nr | head -n 5 | sort -n)
 echo "=> Select snapshot height"
-menu $(echo "$HEIGHTS" | awk '{print $NF}') "$HEIGHTS"
+menu "$(echo "$HEIGHTS" | awk '{print $NF}')" "$HEIGHTS"
 HEIGHT=$MENU_SELECTED
 
 echo "=> Using snapshot: $PREFIX / $HEIGHT"
