@@ -114,6 +114,9 @@ shell: ## Open a shell for a selected MAYANode service
 debug: ## Open a shell for MAYANode service mounting volume to debug
 	@./scripts/debug.sh
 
+scaled-down-debug: ## Open a shell for MAYANode service mounting volume to debug
+	@./scripts/scaled-down-debug.sh
+
 recover-maya: ## Recover MAYANode from Maya snapshot
 	@./scripts/recover-maya.sh
 
