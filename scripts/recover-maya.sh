@@ -59,23 +59,18 @@ spec:
             echo "clearing existing data directory..."
             rm -rf /root/.mayanode/data/
 
-            if [[ "$PREFIX" == "pruned" && "$HEIGHT" -gt 8481732 ]]; then
-              echo "Downloading snapshot..."
-              aria2c \
-                --split=16 --max-concurrent-downloads=16 --max-connection-per-server=16 \
-                --continue --min-split-size=100M \
-                --out="/root/\${HEIGHT}.tar.gz" \
-                "https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/\${PREFIX}/\${HEIGHT}/\${HEIGHT}.tar.gz"
+            echo "Downloading snapshot..."
+            aria2c \
+              --split=16 --max-concurrent-downloads=16 --max-connection-per-server=16 \
+              --continue --min-split-size=100M \
+              --out="/root/\${HEIGHT}.tar.gz" \
+              "https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/\${PREFIX}/\${HEIGHT}/\${HEIGHT}.tar.gz"
 
-              echo "Extracting snapshot..."
-              pigz -d -p 16 -c "/root/\${HEIGHT}.tar.gz" | tar xvf - -C /root/.mayanode/
+            echo "Extracting snapshot..."
+            pigz -d -p 16 -c "/root/\${HEIGHT}.tar.gz" | tar xvf - -C /root/.mayanode/
 
-              echo "Removing archive..."
-              rm -f "/root/\${HEIGHT}.tar.gz"
-            else
-              echo "Pulling full snapshot from S3..."
-              aws s3 cp "s3://public-snapshots-mayanode/\${PREFIX}/\${HEIGHT}" /root/.mayanode/data/ --recursive --no-sign-request
-            fi
+            echo "Removing archive..."
+            rm -f "/root/\${HEIGHT}.tar.gz"
         env:
           - name: PREFIX
             value: "$PREFIX"
