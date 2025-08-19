@@ -51,6 +51,9 @@ mnemonic: ## Retrieve and display current mnemonic for backup from your MAYANode
 password: ## Retrieve and display current password for backup from your MAYANode
 	@./scripts/password.sh
 
+recover-keyshares: ## Recover keyshare backup for a vault member
+	@./scripts/recover-keyshares.sh
+
 pods: ## Get MAYANode Kubernetes pods
 	@./scripts/pods.sh
 
