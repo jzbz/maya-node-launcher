@@ -87,7 +87,7 @@ EOF
 
 # Wait and cleanup
 echo "Waiting for recovery Job to complete..."
-kubectl wait --for=condition=complete job/recover-mayanode -n "$NAME" --timeout=15m
+kubectl wait --for=condition=complete job/recover-mayanode -n "$NAME" --timeout=-1s
 
 echo "Cleaning up recovery job..."
 kubectl delete job recover-mayanode -n "$NAME"
