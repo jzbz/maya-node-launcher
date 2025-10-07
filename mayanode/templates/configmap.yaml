@@ -8,7 +8,7 @@ data:
 
     TRY=0
 
-    while [ $TRY -lt 5 ]
+    while [ $TRY -lt 15 ]
     do
       "$@" 2>/tmp/retry-out
 
