@@ -23,7 +23,7 @@ warn "!!! Make sure your got your BOND back before recycling your MAYANode !!!"
 confirm
 
 # delete gateway resources
-echo -e "$yellow=> Recycling MAYANode - deleting gateway resources...$reset"
+echo -e "$beige=> Recycling MAYANode - deleting gateway resources...$reset"
 kubectl -n "$NAME" delete deployment gateway
 kubectl -n "$NAME" delete service gateway
 kubectl -n "$NAME" delete configmap gateway-external-ip
