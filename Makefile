@@ -159,6 +159,9 @@ relay: ## Send a message that is relayed to a public Discord channel
 mimir: ## Send a mimir command to set a key/value
 	@./scripts/mimir.sh
 
+scanner: ## Display bifrost scanner status
+	@./scripts/scanner.sh
+
 ban: ## Send a ban command with a node address
 	@./scripts/ban.sh
 
