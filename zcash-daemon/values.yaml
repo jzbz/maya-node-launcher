@@ -1,10 +1,12 @@
-# Default values for bitcoin-daemon.
+# Default values for zcash-daemon.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
 replicaCount: 1
 
 net: mainnet
+
+queueWorkers: 16 
 
 image:
   name: electriccoinco/zcashd
