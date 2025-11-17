@@ -32,7 +32,7 @@ HEIGHTS=$(
     xmllint --xpath '//*[local-name()="Contents"]/*[local-name()="Key"]/text()' - |
     grep -oE '[0-9]+' |
     sort -nr |
-    head -n 10
+    head -n 20
 )
 readarray -t HEIGHTS <<<"${HEIGHTS}"
 
