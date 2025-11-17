@@ -28,7 +28,8 @@ statesync:
 
 # provide custom environment variables to override config defaults:
 # https://gitlab.com/thorchain/thornode/-/blob/develop/config/default.yaml
-env: {}
+env: 
+  THOR_API_QUOTE_MAX_LAG: '96h'
 
 debug: true
 chainID:
