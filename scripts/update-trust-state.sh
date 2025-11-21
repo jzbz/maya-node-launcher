@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-MIDGARD_HASHES="https://snapshots.mayachain.info/hashes"
+MIDGARD_HASHES="https://maya-midgard.s3.us-east-2.amazonaws.com/hashes"
 
 # update mainnet midgard hashes with latest
 sed -i.bak '/mayachain-blockstore-hashes/q' midgard/templates/configmap.yaml && rm -f midgard/templates/configmap.yaml.bak
