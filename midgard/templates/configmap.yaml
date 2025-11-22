@@ -58,62 +58,6 @@ data:
       }
     }
 
-  backup-blockstore.sh: |
-    #!/bin/sh
-    set -e
-
-    # Install dependencies
-    yum install -y jq
-
-    # Create S3 bucket if it doesn't exist (using the new bucket)
-    aws s3 ls s3://public-snapshots-mayanode/midgard/ --region us-east-2
-
-    # Update the URLs in config.json
-    echo "Updating config.json with Kubernetes service names..."
-    sed -i 's|"tendermint_url": ".*"|"tendermint_url": "http://mayanode.fullnode.svc.cluster.local:27147/websocket"|' /app/config/config.json
-    sed -i 's|"thornode_url": ".*"|"thornode_url": "http://mayanode.fullnode.svc.cluster.local:1317/mayachain"|' /app/config/config.json
-    sed -i 's|"host": ".*"|"host": "midgard-timescaledb.fullnode.svc.cluster.local"|' /app/config/config.json
-    sed -i 's|"port": [0-9]*|"port": 5432|' /app/config/config.json
-
-    # Add the blockstore entry outside the thorchain section
-    sed -i '/^.*"blockstore":{/,/^.*}/{s/^.*"blockstore":{.*$/  "blockstore": {\n    "local": "\/tmp\/blockstore"\n  },/}' /app/config/config.json
-
-    # Create blockstore directory
-    mkdir -p /tmp/blockstore
-
-    cat /app/config/config.json
-
-    echo "Syncing existing blockstore from S3..."
-    # Determine the current block height from the node
-    CURRENT_HEIGHT=$(curl https://tendermint.mayachain.info/block | jq '.result.block.last_commit.height | tonumber')
-    BLOCK_FOLDER="midgard/${CURRENT_HEIGHT}"
-
-    echo "Current block height: ${CURRENT_HEIGHT}"
-
-    # Always sync from the old bucket for now to ensure we have all data
-    aws s3 sync s3://maya-midgard/midgard-blockstore/ /tmp/blockstore/
-
-    # Run blockstore dump
-    echo "Running blockstore dump..."
-    /app/dump /app/config/config.json
-
-    # Generate hashes
-    echo "Generating hashes..."
-    (cd /tmp/blockstore && sha256sum * > /tmp/hashes)
-
-    # Upload to the new bucket with the block height folder
-    echo "Uploading to S3 bucket at path: $BLOCK_FOLDER"
-    aws s3 sync /tmp/blockstore s3://public-snapshots-mayanode/$BLOCK_FOLDER/ --exclude "*.tmp"
-    aws s3 cp /tmp/hashes s3://public-snapshots-mayanode/midgard/hashes
-
-    # Also copy to the old bucket for backwards compatibility during transition
-    aws s3 sync /tmp/blockstore s3://maya-midgard/midgard-blockstore/ --exclude "*.tmp"
-    aws s3 cp /tmp/hashes s3://maya-midgard/hashes
-
-    # Exit successfully
-    echo "Script completed successfully."
-    exit 0
-
   nukedb: |
     #!/bin/sh
     go run ./cmd/nukedb/ config.json
