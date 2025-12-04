@@ -135,6 +135,7 @@ spec:
             - --grpc-gateway-host=0.0.0.0  # used by node status
             # abr needs expired l1 blobs to sync the node https://github.com/OffchainLabs/nitro/issues/2191
             - --enable-experimental-backfill
+            - --subscribe-all-data-subnets
         {{- if .Values.checkpoint_url }}
             - --checkpoint-sync-url={{ .Values.checkpoint_url }}
             - --genesis-beacon-api-url={{ .Values.checkpoint_url }}
