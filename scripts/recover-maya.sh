@@ -6,6 +6,7 @@ source ./scripts/core.sh
 echo "Maya only provides mainnet snapshots. Continue?"
 confirm
 NET="mainnet"
+BASE_URL="https://snapshots.mayadefi.io"
 
 get_node_info_short
 
@@ -17,11 +18,12 @@ echo "=> Select snapshot type"
 menu pruned pruned full
 PREFIX=$MENU_SELECTED
 
-HEIGHTS=$(curl -s "https://public-snapshots-mayanode.s3.amazonaws.com/?delimiter=%2F&prefix=${PREFIX}/" | grep -oP "(?<=<Prefix>${PREFIX}/)\d+" | sort -nr | head -n 5 | sort -n)
-echo "=> Select snapshot height"
-# trunk-ignore(shellcheck/SC2046,shellcheck/SC2086): Intentional word splitting
-menu $(echo $HEIGHTS | awk '{print $NF}') $HEIGHTS
-HEIGHT=$MENU_SELECTED
+# Fetch latest height (e.g., https://snapshots.mayadefi.io/pruned/index)
+echo "=> Fetching latest snapshot height"
+HEIGHT=$(curl -fsSL "${BASE_URL}/${PREFIX}/index" | grep -oE '[0-9]+' | sort -nr | head -n 1)
+if [ -z "$HEIGHT" ]; then
+  die "No snapshot heights found at ${BASE_URL}/${PREFIX}/index"
+fi
 
 echo "=> Using snapshot: $PREFIX / $HEIGHT"
 
@@ -64,7 +66,7 @@ spec:
               --split=16 --max-concurrent-downloads=16 --max-connection-per-server=16 \
               --continue --min-split-size=100M \
               --out="/root/\${HEIGHT}.tar.gz" \
-              "https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com/\${PREFIX}/\${HEIGHT}/\${HEIGHT}.tar.gz"
+              "\${BASE_URL}/\${PREFIX}/\${HEIGHT}/\${HEIGHT}.tar.gz"
 
             echo "Extracting snapshot..."
             pigz -d -p 16 -c "/root/\${HEIGHT}.tar.gz" | tar xvf - -C /root/.mayanode/
@@ -76,6 +78,8 @@ spec:
             value: "$PREFIX"
           - name: HEIGHT
             value: "$HEIGHT"
+          - name: BASE_URL
+            value: "$BASE_URL"
         volumeMounts:
           - mountPath: /root
             name: data
