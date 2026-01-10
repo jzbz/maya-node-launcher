@@ -10,8 +10,8 @@ queueWorkers: 16
 
 image:
   name: electriccoinco/zcashd
-  tag: "v6.10.0"
-  hash: "351e13a06c74cc1967b944ebffcc95bebc6204a641baeb9b7621b480c130f8cd"
+  tag: "v6.11.0"
+  hash: "f8972b3638c2eafe74f501511168d64000870cc9502872b58c31ebf060e9d557"
 
 imagePullSecrets: []
 nameOverride: ""
