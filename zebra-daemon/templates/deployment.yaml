@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "zebra-daemon.fullname" . }}
+  labels:
+    {{- include "zebra-daemon.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "zebra-daemon.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        network-policy: external-egress-only
+        {{- include "zebra-daemon.selectorLabels" . | nindent 8 }}
+    spec:
+    {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      serviceAccountName: {{ include "zebra-daemon.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: {{ .Values.image.name }}:{{ .Values.image.tag }}@sha256:{{ .Values.image.hash }}
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: data
+              mountPath: /home/zebra/.cache/zebra
+          env:
+            - name: ZEBRA_RPC__ENABLE_COOKIE_AUTH
+              value: "{{ .Values.rpc.enableCookieAuth }}"
+            - name: ZEBRA_NETWORK__NETWORK
+              value: {{ include "zebra-daemon.zebraNetwork" . | quote }}
+            - name: ZEBRA_NETWORK__LISTEN_ADDR
+              value: {{ printf "0.0.0.0:%s" (include "zebra-daemon.p2p" .) | quote }}
+            - name: ZEBRA_RPC__LISTEN_ADDR
+              value: {{ printf "0.0.0.0:%s" (include "zebra-daemon.rpc" .) | quote }}
+          ports:
+            - name: p2p
+              containerPort: {{ include "zebra-daemon.p2p" . }}
+              protocol: TCP
+            - name: rpc
+              containerPort: {{ include "zebra-daemon.rpc" . }}
+              protocol: TCP
+          startupProbe:
+            failureThreshold: 60
+            timeoutSeconds: 5
+            periodSeconds: 10
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - >
+                  curl --fail --silent --show-error
+                  -H 'Content-Type: application/json'
+                  -d '{"jsonrpc":"2.0","id":1,"method":"getblockchaininfo"}'
+                  http://127.0.0.1:{{ include "zebra-daemon.rpc" . }}
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - >
+                  curl --fail --silent --show-error
+                  -H 'Content-Type: application/json'
+                  -d '{"jsonrpc":"2.0","id":1,"method":"getblockchaininfo"}'
+                  http://127.0.0.1:{{ include "zebra-daemon.rpc" . }}
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - >
+                  curl --fail --silent --show-error
+                  -H 'Content-Type: application/json'
+                  -d '{"jsonrpc":"2.0","id":1,"method":"getblockchaininfo"}'
+                  http://127.0.0.1:{{ include "zebra-daemon.rpc" . }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+      - name: data
+      {{- if and .Values.persistence.enabled (not .Values.persistence.hostPath) }}
+        persistentVolumeClaim:
+          claimName: {{ if .Values.persistence.existingClaim }}{{ .Values.persistence.existingClaim }}{{- else }}{{ template "zebra-daemon.fullname" . }}{{- end }}
+      {{- else if and .Values.persistence.enabled .Values.persistence.hostPath }}
+        hostPath:
+          path: {{ .Values.persistence.hostPath }}
+          type: DirectoryOrCreate
+      {{- else }}
+        emptyDir: {}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

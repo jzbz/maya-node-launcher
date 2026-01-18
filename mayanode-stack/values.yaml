@@ -87,3 +87,7 @@ cardano-daemon:
 zcash-daemon:
   enabled: false
   fullnameOverride: zcash-daemon
+
+zebra-daemon:
+  enabled: false
+  fullnameOverride: zebra-daemon

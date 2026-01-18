@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "zebra-daemon.fullname" . }}
+  labels:
+    {{- include "zebra-daemon.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - name: p2p
+      port: {{ include "zebra-daemon.p2p" . }}
+      targetPort: p2p
+      protocol: TCP
+      {{ if eq .Values.service.type "NodePort" }}
+      nodePort: {{.Values.service.port.p2p}}
+      {{ end }}
+    - name: rpc
+      port: {{ include "zebra-daemon.rpc" . }}
+      targetPort: rpc
+      protocol: TCP
+      {{ if eq .Values.service.type "NodePort" }}
+      nodePort: {{.Values.service.port.rpc}}
+      {{ end }}
+  selector:
+    {{- include "zebra-daemon.selectorLabels" . | nindent 4 }}

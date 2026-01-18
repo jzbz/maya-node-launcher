@@ -59,5 +59,8 @@ dependencies:
 - name: zcash-daemon
   repository: file://../zcash-daemon
   version: 0.1.0
-digest: sha256:79a84d2d48d1a42b2735273906d4e42a0096d2938df3b316b0114345f68048cc
-generated: "2025-05-01T17:46:55.415458414-06:00"
+- name: zebra-daemon
+  repository: file://../zebra-daemon
+  version: 0.1.0
+digest: sha256:5181fabff2663bb3818ddad37b19560617b76b403f92ac4ee133502c45fc5629
+generated: "2026-01-18T22:37:17.173190956+01:00"
