@@ -5,7 +5,7 @@ for OP_RETURN standardness support.
 
 Source repo: `https://github.com/zlyzol/zebra.git`
 
-Commit: `b7f3dc67c7c2b35296264f2f7e7d3c15a9b54f03`
+Commit: `607fd82c4250a85dbfcb977ceefb0ed102a57647`
 
 ## Building
 
