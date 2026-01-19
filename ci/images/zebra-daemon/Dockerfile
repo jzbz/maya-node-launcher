@@ -1,7 +1,7 @@
 FROM rust:1.89.0-trixie AS builder
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG ZEBRA_COMMIT=b7f3dc67c7c2b35296264f2f7e7d3c15a9b54f03
+ARG ZEBRA_COMMIT=607fd82c4250a85dbfcb977ceefb0ed102a57647
 ARG FEATURES="default-release-binaries"
 
 # hadolint ignore=DL3008
