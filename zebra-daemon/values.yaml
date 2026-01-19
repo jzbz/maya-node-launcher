@@ -10,7 +10,7 @@ image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
   tag: "zebra-daemon-607fd82c4"
   # Image digest; placeholder to satisfy lint until the image is built/pushed.
-  hash: "0000000000000000000000000000000000000000000000000000000000000000"
+  hash: "90dfd443b5525510feb756b9240ab9b35bbc768d2694e52e7192b1c2c43f5814"
 
 imagePullSecrets: []
 nameOverride: ""
