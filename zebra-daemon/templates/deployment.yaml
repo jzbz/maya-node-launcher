@@ -17,6 +17,9 @@ spec:
         network-policy: external-egress-only
         {{- include "zebra-daemon.selectorLabels" . | nindent 8 }}
     spec:
+    # Disable automatic injection of Service environment variables to prevent
+    # Zebra from interpreting them as configuration (e.g. DAEMON_PORT_8232_TCP_ADDR)
+    enableServiceLinks: false
     {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
