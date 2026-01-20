@@ -52,39 +52,6 @@ spec:
             - name: rpc
               containerPort: {{ include "zebra-daemon.rpc" . }}
               protocol: TCP
-          startupProbe:
-            failureThreshold: 60
-            timeoutSeconds: 5
-            periodSeconds: 10
-            exec:
-              command:
-                - /bin/sh
-                - -c
-                - >
-                  curl --fail --silent --show-error
-                  -H 'Content-Type: application/json'
-                  -d '{"jsonrpc":"2.0","id":1,"method":"getblockchaininfo"}'
-                  http://127.0.0.1:{{ include "zebra-daemon.rpc" . }}
-          livenessProbe:
-            exec:
-              command:
-                - /bin/sh
-                - -c
-                - >
-                  curl --fail --silent --show-error
-                  -H 'Content-Type: application/json'
-                  -d '{"jsonrpc":"2.0","id":1,"method":"getblockchaininfo"}'
-                  http://127.0.0.1:{{ include "zebra-daemon.rpc" . }}
-          readinessProbe:
-            exec:
-              command:
-                - /bin/sh
-                - -c
-                - >
-                  curl --fail --silent --show-error
-                  -H 'Content-Type: application/json'
-                  -d '{"jsonrpc":"2.0","id":1,"method":"getblockchaininfo"}'
-                  http://127.0.0.1:{{ include "zebra-daemon.rpc" . }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       volumes:
