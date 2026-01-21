@@ -20,11 +20,11 @@ debug: false
 env:
   BIFROST_CHAINS_BTC_SCANNER_LEVELDB_COMPACTION_TABLE_SIZE_MULTIPLIER: "1"
   BIFROST_CHAINS_ZEC_DISABLED: "false"
-#  BIFROST_CHAINS_ZEC_RPC_HOST: "http://zcash-daemon:8232"
-#  BIFROST_CHAINS_ZEC_BLOCK_SCANNER_RPC_HOST: "http://zcash-daemon:8232"
-  BIFROST_CHAINS_ZEC_RPC_HOST: "http://zebra-daemon:8232"
-  BIFROST_CHAINS_ZEC_BLOCK_SCANNER_RPC_HOST: "http://zebra-daemon:8232"
-  BIFROST_CHAINS_BTC_BLOCK_SCANNER_START_HEIGHT: "903735"
+BIFROST_CHAINS_ZEC_RPC_HOST: "http://zcash-daemon:8232"
+
+BIFROST_CHAINS_ZEC_BLOCK_SCANNER_RPC_HOST: "http://zcash-daemon:8232"
+
+BIFROST_CHAINS_BTC_BLOCK_SCANNER_START_HEIGHT: "903735"
   BIFROST_CHAINS_DASH_BLOCK_SCANNER_START_HEIGHT: "2298289"
 
 mayaApi: mayanode:1317
@@ -144,8 +144,7 @@ radixDaemon:
 
 zcashDaemon:
   enabled: true
-#  mainnet: http://zcash-daemon:8232
-  mainnet: http://zebra-daemon:8232
+  mainnet: http://zcash-daemon:8232
 
 replicaCount: 1
 
