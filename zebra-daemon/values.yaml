@@ -1,0 +1,98 @@
+# Default values for zebra-daemon.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+net: mainnet
+
+image:
+  name: registry.gitlab.com/mayachain/devops/node-launcher
+  tag: "zebra-daemon-607fd82c4"
+  # Image digest; placeholder to satisfy lint until the image is built/pushed.
+  hash: "90dfd443b5525510feb756b9240ab9b35bbc768d2694e52e7192b1c2c43f5814"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+hashedPassword: mayachain:d8fb9f4b5ac5e99dce5f3b4d89d12bea$86d80993816d355e118fde58e439716dd1e2e0a9b6973287858c7cac85896eb3
+
+persistence:
+  enabled: true
+  size:
+    testnet: 200Gi
+    stagenet: 500Gi
+    mainnet: 500Gi
+  accessMode: ReadWriteOnce
+  # storageClass: "-"
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name:
+
+rpc:
+  # Zebra enables cookie auth by default, we disable it so Bifrost can use basic auth.
+  enableCookieAuth: false
+
+podSecurityContext:
+  fsGroup: 1000
+
+securityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port:
+    mainnet:
+      p2p: 8233
+      rpc: 8232
+    stagenet:
+      p2p: 8233
+      rpc: 8232
+    testnet:
+      p2p: 18233
+      rpc: 18232
+    regtest:
+      p2p: 18233
+      rpc: 18232
+
+ingress:
+  enabled: false
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # cert-manager.io/cluster-issuer: letsencrypt-production
+  hosts: []
+    # - host: midgard.example.com
+    #   paths:
+    #   - path: /
+    #     backend:
+    #       serviceName: gateway
+    #       servicePort: midgard
+  tls: []
+    # - secretName: midgard-tls
+    #   hosts:
+    #     - midgard.example.com
+
+resources:
+  limits:
+    # cpu: 1
+    memory: 5Gi
+  requests:
+    cpu: 1
+    memory: 5Gi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+global: {}
