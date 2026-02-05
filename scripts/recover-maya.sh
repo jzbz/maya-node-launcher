@@ -22,18 +22,23 @@ echo "=> Select snapshot type"
 menu pruned pruned full
 PREFIX=$MENU_SELECTED
 
-echo "=> Fetching latest snapshot height"
+echo "=> Fetching available snapshots"
 if [ "$PREFIX" = "pruned" ]; then
   BASE_URL="$BASE_URL_R2"
-  HEIGHT=$(curl -fsSL "${BASE_URL_R2}/${PREFIX}/index.txt" | grep -oE '[0-9]+' | sort -nr | head -n 1)
+  HEIGHTS=$(curl -fsSL "${BASE_URL_R2}/${PREFIX}/index.txt" | grep -oE '[0-9]+' | sort -nr | head -n 5)
 else
   BASE_URL="$BASE_URL_S3"
-  HEIGHT=$(curl -s "${LISTING_URL_S3}/?delimiter=%2F&prefix=${PREFIX}/" | grep -oP "(?<=<Prefix>${PREFIX}/)\d+" | sort -nr | head -n 1)
+  HEIGHTS=$(curl -s "${LISTING_URL_S3}/?delimiter=%2F&prefix=${PREFIX}/" | grep -oP "(?<=<Prefix>${PREFIX}/)\d+" | sort -nr | head -n 5)
 fi
 
-if [ -z "$HEIGHT" ]; then
+if [ -z "$HEIGHTS" ]; then
   die "No snapshot heights found for ${PREFIX}"
 fi
+
+echo "=> Select snapshot height"
+# trunk-ignore(shellcheck/SC2046,SC2086): Intentional word splitting
+menu $(echo $HEIGHTS | awk '{print $1}') $HEIGHTS
+HEIGHT=$MENU_SELECTED
 
 echo "=> Using snapshot: $PREFIX / $HEIGHT"
 
