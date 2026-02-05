@@ -6,7 +6,11 @@ source ./scripts/core.sh
 echo "Maya only provides mainnet snapshots. Continue?"
 confirm
 NET="mainnet"
-BASE_URL="https://snapshots.mayadefi.io"
+
+# R2 for pruned, S3 for full (until full is migrated to R2)
+BASE_URL_R2="https://snapshots.mayadefi.io"
+BASE_URL_S3="https://public-snapshots-mayanode.s3.us-east-2.amazonaws.com"
+LISTING_URL_S3="https://public-snapshots-mayanode.s3.amazonaws.com"
 
 get_node_info_short
 
@@ -18,11 +22,17 @@ echo "=> Select snapshot type"
 menu pruned pruned full
 PREFIX=$MENU_SELECTED
 
-# Fetch latest height (e.g., https://snapshots.mayadefi.io/pruned/index)
 echo "=> Fetching latest snapshot height"
-HEIGHT=$(curl -fsSL "${BASE_URL}/${PREFIX}/index" | grep -oE '[0-9]+' | sort -nr | head -n 1)
+if [ "$PREFIX" = "pruned" ]; then
+  BASE_URL="$BASE_URL_R2"
+  HEIGHT=$(curl -fsSL "${BASE_URL_R2}/${PREFIX}/index.txt" | grep -oE '[0-9]+' | sort -nr | head -n 1)
+else
+  BASE_URL="$BASE_URL_S3"
+  HEIGHT=$(curl -s "${LISTING_URL_S3}/?delimiter=%2F&prefix=${PREFIX}/" | grep -oP "(?<=<Prefix>${PREFIX}/)\d+" | sort -nr | head -n 1)
+fi
+
 if [ -z "$HEIGHT" ]; then
-  die "No snapshot heights found at ${BASE_URL}/${PREFIX}/index"
+  die "No snapshot heights found for ${PREFIX}"
 fi
 
 echo "=> Using snapshot: $PREFIX / $HEIGHT"
