@@ -84,7 +84,7 @@ spec:
       restartPolicy: Never
       containers:
       - name: recover
-        image: amazonlinux:2
+        image: amazonlinux:2.0.20260120.1
         command:
           - /bin/bash
           - -c
