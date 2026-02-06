@@ -143,13 +143,22 @@ spec:
             claimName: mayanode
 EOF
 
-# Wait for job to complete or fail
-echo "Waiting for recovery Job to complete..."
-if ! kubectl wait --for=condition=complete job/recover-mayanode -n "$NAME" --timeout=-1s; then
+# Wait for pod to be ready and stream logs
+echo "Waiting for recovery pod to start..."
+kubectl wait --for=condition=ready pod -l job-name=recover-mayanode -n "$NAME" --timeout=5m
+
+echo "Streaming recovery job logs..."
+kubectl logs -f job/recover-mayanode -n "$NAME" &
+LOGS_PID=$!
+
+# Wait for job to complete or fail (6 hour timeout matches activeDeadlineSeconds)
+if ! kubectl wait --for=condition=complete job/recover-mayanode -n "$NAME" --timeout=21600s; then
+  kill $LOGS_PID 2>/dev/null || true
   echo "❌ Recovery job failed. Check logs with: kubectl logs -n $NAME job/recover-mayanode"
   kubectl delete job recover-mayanode -n "$NAME" --ignore-not-found=true
   exit 1
 fi
+kill $LOGS_PID 2>/dev/null || true
 
 echo "Cleaning up recovery job..."
 kubectl delete job recover-mayanode -n "$NAME"
