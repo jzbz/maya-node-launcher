@@ -63,8 +63,8 @@ if [ -n "${TC_NO_CONFIRM:-}" ]; then
   echo "=> Using latest snapshot height: $HEIGHT (non-interactive mode)"
 else
   echo "=> Select snapshot height"
-  # trunk-ignore(shellcheck/SC2046,SC2086): Intentional word splitting
-  menu $LATEST_HEIGHT $HEIGHTS
+  # shellcheck disable=SC2086
+  menu "$LATEST_HEIGHT" $HEIGHTS
   HEIGHT=$MENU_SELECTED
 fi
 
