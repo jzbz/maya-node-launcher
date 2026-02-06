@@ -88,13 +88,27 @@ spec:
           - -c
           - |
             set -e
+
+            # Restore backup on failure
+            cleanup() {
+              if [ -d /root/.mayanode/data.bak ]; then
+                echo "Restoring data from backup..."
+                rm -rf /root/.mayanode/data
+                mv /root/.mayanode/data.bak /root/.mayanode/data
+              fi
+            }
+            trap cleanup ERR
+
             echo "Installing dependencies..."
             amazon-linux-extras enable epel
             yum install -y epel-release
             yum install -y awscli pv tar gzip aria2 pigz
 
-            echo "clearing existing data directory..."
-            rm -rf /root/.mayanode/data/
+            echo "Backing up existing data directory..."
+            rm -rf /root/.mayanode/data.bak
+            if [ -d /root/.mayanode/data ]; then
+              mv /root/.mayanode/data /root/.mayanode/data.bak
+            fi
 
             echo "Downloading snapshot..."
             aria2c \
@@ -108,6 +122,9 @@ spec:
 
             echo "Removing archive..."
             rm -f "/root/\${HEIGHT}.tar.gz"
+
+            echo "Removing backup..."
+            rm -rf /root/.mayanode/data.bak
         env:
           - name: PREFIX
             value: "$PREFIX"
