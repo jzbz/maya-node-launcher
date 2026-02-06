@@ -50,17 +50,18 @@ if ! curl -fsSL --head "$SNAPSHOT_URL" >/dev/null 2>&1; then
 fi
 echo "   Snapshot verified"
 
+# Stop mayanode
+echo "Stopping mayanode..."
+kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
+kubectl wait --for=delete pods -l app.kubernetes.io/name=mayanode -n "$NAME" --timeout=5m || true
+
 # Ensure mayanode is restarted on exit (success, failure, or interruption)
+# Trap is set AFTER stopping mayanode to avoid restarting a node that was never stopped
 restart_mayanode() {
   echo "Restarting mayanode..."
   kubectl scale -n "$NAME" --replicas=1 deploy/mayanode --timeout=5m || true
 }
 trap restart_mayanode EXIT
-
-# Stop mayanode
-echo "Stopping mayanode..."
-kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
-kubectl wait --for=delete pods -l app.kubernetes.io/name=mayanode -n "$NAME" --timeout=5m || true
 
 # Delete existing job if present (avoids immutable field error)
 echo "Cleaning up any existing recovery job..."
