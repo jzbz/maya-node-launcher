@@ -77,6 +77,8 @@ metadata:
   namespace: ${NAME}
 spec:
   backoffLimit: 1
+  ttlSecondsAfterFinished: 600
+  activeDeadlineSeconds: 21600
   template:
     spec:
       restartPolicy: Never
