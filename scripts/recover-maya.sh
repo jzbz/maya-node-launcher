@@ -106,6 +106,15 @@ spec:
             yum install -y epel-release
             yum install -y awscli pv tar gzip aria2 pigz
 
+            echo "Checking available disk space..."
+            AVAILABLE_GB=\$(df -BG /root | tail -1 | awk '{print \$4}' | tr -d 'G')
+            REQUIRED_GB=250
+            if [ "\$AVAILABLE_GB" -lt "\$REQUIRED_GB" ]; then
+              echo "❌ Insufficient disk space: \${AVAILABLE_GB}GB available, \${REQUIRED_GB}GB required"
+              exit 1
+            fi
+            echo "   Disk space OK: \${AVAILABLE_GB}GB available"
+
             echo "Backing up existing data directory..."
             rm -rf /root/.mayanode/data.bak
             if [ -d /root/.mayanode/data ]; then
