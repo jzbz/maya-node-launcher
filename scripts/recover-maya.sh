@@ -3,6 +3,21 @@ set -e
 
 source ./scripts/core.sh
 
+# Parse arguments
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --no-confirm)
+      export TC_NO_CONFIRM=1
+      shift
+      ;;
+    *)
+      echo "Unknown option: $1"
+      echo "Usage: $0 [--no-confirm]"
+      exit 1
+      ;;
+  esac
+done
+
 echo "Maya only provides mainnet snapshots. Continue?"
 confirm
 NET="mainnet"
@@ -18,9 +33,14 @@ if ! node_exists; then
   die "No existing mayanode found, make sure this is the correct name"
 fi
 
-echo "=> Select snapshot type"
-menu pruned pruned full
-PREFIX=$MENU_SELECTED
+if [ -n "${TC_NO_CONFIRM:-}" ]; then
+  PREFIX="pruned"
+  echo "=> Using snapshot type: $PREFIX (non-interactive mode)"
+else
+  echo "=> Select snapshot type"
+  menu pruned pruned full
+  PREFIX=$MENU_SELECTED
+fi
 
 echo "=> Fetching available snapshots"
 if [ "$PREFIX" = "pruned" ]; then
@@ -35,10 +55,18 @@ if [ -z "$HEIGHTS" ]; then
   die "No snapshot heights found for ${PREFIX}"
 fi
 
-echo "=> Select snapshot height"
-# trunk-ignore(shellcheck/SC2046,SC2086): Intentional word splitting
-menu $(echo $HEIGHTS | awk '{print $1}') $HEIGHTS
-HEIGHT=$MENU_SELECTED
+# Get latest height (first in sorted list)
+LATEST_HEIGHT=$(echo "$HEIGHTS" | head -n 1)
+
+if [ -n "${TC_NO_CONFIRM:-}" ]; then
+  HEIGHT="$LATEST_HEIGHT"
+  echo "=> Using latest snapshot height: $HEIGHT (non-interactive mode)"
+else
+  echo "=> Select snapshot height"
+  # trunk-ignore(shellcheck/SC2046,SC2086): Intentional word splitting
+  menu $LATEST_HEIGHT $HEIGHTS
+  HEIGHT=$MENU_SELECTED
+fi
 
 SNAPSHOT_URL="${BASE_URL}/${PREFIX}/${HEIGHT}/${HEIGHT}.tar.gz"
 echo "=> Using snapshot: $PREFIX / $HEIGHT"
