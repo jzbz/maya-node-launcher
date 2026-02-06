@@ -40,12 +40,31 @@ echo "=> Select snapshot height"
 menu $(echo $HEIGHTS | awk '{print $1}') $HEIGHTS
 HEIGHT=$MENU_SELECTED
 
+SNAPSHOT_URL="${BASE_URL}/${PREFIX}/${HEIGHT}/${HEIGHT}.tar.gz"
 echo "=> Using snapshot: $PREFIX / $HEIGHT"
+
+# Verify snapshot exists before stopping mayanode
+echo "=> Verifying snapshot exists..."
+if ! curl -fsSL --head "$SNAPSHOT_URL" >/dev/null 2>&1; then
+  die "Snapshot not found: $SNAPSHOT_URL"
+fi
+echo "   Snapshot verified"
+
+# Ensure mayanode is restarted on exit (success, failure, or interruption)
+restart_mayanode() {
+  echo "Restarting mayanode..."
+  kubectl scale -n "$NAME" --replicas=1 deploy/mayanode --timeout=5m || true
+}
+trap restart_mayanode EXIT
 
 # Stop mayanode
 echo "Stopping mayanode..."
 kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
 kubectl wait --for=delete pods -l app.kubernetes.io/name=mayanode -n "$NAME" --timeout=5m || true
+
+# Delete existing job if present (avoids immutable field error)
+echo "Cleaning up any existing recovery job..."
+kubectl delete job recover-mayanode -n "$NAME" --ignore-not-found=true
 
 # Apply recovery job
 echo "Creating recovery Job..."
@@ -104,14 +123,15 @@ spec:
             claimName: mayanode
 EOF
 
-# Wait and cleanup
+# Wait for job to complete or fail
 echo "Waiting for recovery Job to complete..."
-kubectl wait --for=condition=complete job/recover-mayanode -n "$NAME" --timeout=-1s
+if ! kubectl wait --for=condition=complete job/recover-mayanode -n "$NAME" --timeout=-1s; then
+  echo "❌ Recovery job failed. Check logs with: kubectl logs -n $NAME job/recover-mayanode"
+  kubectl delete job recover-mayanode -n "$NAME" --ignore-not-found=true
+  exit 1
+fi
 
 echo "Cleaning up recovery job..."
 kubectl delete job recover-mayanode -n "$NAME"
-
-echo "Restarting mayanode..."
-kubectl scale -n "$NAME" --replicas=1 deploy/mayanode --timeout=5m
 
 echo "✅ Recovery complete and mayanode restarted"
