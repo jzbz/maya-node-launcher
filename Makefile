@@ -26,12 +26,11 @@ helm-plugins: ## Install Helm plugins
 repos: ## Add Helm repositories for dependencies
 	@echo "=> Installing Helm repos"
 	@helm repo add grafana https://grafana.github.io/helm-charts
-	@helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard
 	@helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 	@helm repo update
 	@echo
 
-tools: install-prometheus install-loki install-metrics install-dashboard ## Intall/Update Prometheus/Grafana, Loki, Metrics Server, Kubernetes dashboard
+tools: install-prometheus install-loki install-metrics ## Intall/Update Prometheus/Grafana, Loki, Metrics Server
 
 pull: ## Git pull node-launcher repository
 	@git clean -idf
@@ -177,7 +176,7 @@ observe-tx-ins: ## Manually observe missed inbound transactions.
 observe-tx-outs: ## Manually observe missed outbound transactions.
 	@./scripts/observe-tx-outs.sh
 
-destroy-tools: destroy-prometheus destroy-loki destroy-dashboard ## Uninstall Prometheus/Grafana, Loki, Kubernetes dashboard
+destroy-tools: destroy-prometheus destroy-loki ## Uninstall Prometheus/Grafana, Loki
 
 install-loki: repos ## Install/Update Loki logs management stack
 	@./scripts/install-loki.sh
@@ -204,17 +203,6 @@ destroy-metrics: ## Uninstall Metrics Server
 	@kubectl delete -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
 	@echo
 
-install-dashboard: repos ## Install/Update Kubernetes dashboard
-	@echo "=> Installing Kubernetes Dashboard"
-	@helm upgrade --install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard -n kube-system --wait -f ./kubernetes-dashboard/values.yaml
-	@kubectl apply -f ./kubernetes-dashboard/dashboard-admin.yaml
-	@echo
-
-destroy-dashboard: ## Uninstall Kubernetes dashboard
-	@echo "=> Deleting Kubernetes Dashboard"
-	@helm delete kubernetes-dashboard -n kube-system
-	@echo
-
 grafana: ## Access Grafana UI through port-forward locally
 	@echo User: admin
 	@echo Password: mayachain
@@ -229,13 +217,9 @@ alert-manager: ## Access Alert-Manager UI through port-forward locally
 	@echo Open your browser at http://localhost:9093
 	@kubectl -n prometheus-system port-forward service/prometheus-kube-prometheus-alertmanager 9093
 
-dashboard: ## Access Kubernetes Dashboard UI through port-forward locally
-	@echo Open your browser at http://localhost:8000
-	@kubectl -n kube-system port-forward service/kubernetes-dashboard 8000:443
-
 lint: ## Run linters (development)
 	./scripts/lint.sh
 
-.PHONY: help helm repo pull tools install-loki install-prometheus install-metrics install-dashboard export-state hard-fork destroy-tools destroy-loki destroy-prometheus destroy-metrics prometheus grafana dashboard alert-manager mnemonic update-dependencies reset restart pods deploy update destroy status shell watch logs set-node-keys set-ip-address set-version pause resume lint
+.PHONY: help helm repo pull tools install-loki install-prometheus install-metrics export-state hard-fork destroy-tools destroy-loki destroy-prometheus destroy-metrics prometheus grafana alert-manager mnemonic update-dependencies reset restart pods deploy update destroy status shell watch logs set-node-keys set-ip-address set-version pause resume lint
 
 .EXPORT_ALL_VARIABLES:
