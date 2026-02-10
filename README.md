@@ -351,7 +351,6 @@ you know what you are doing and want to run each chart separately (not recommend
 
 - prometheus: Prometheus stack for metrics
 - loki: Loki stack for logs
-- kubernetes-dashboard: Kubernetes dashboard
 
 ### Development
 
