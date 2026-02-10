@@ -26,7 +26,7 @@ data:
     #!/bin/sh
 
     NODE_PUB_KEY=$(echo "$SIGNER_PASSWD" | mayanode keys show mayachain --pubkey --keyring-backend file | mayanode pubkey)
-    NODE_PUB_KEY_ED25519=$(echo "$SIGNER_PASSWD" | mayanode ed25519)
+    NODE_PUB_KEY_ED25519=$(printf "%s\n" "$SIGNER_SEED_PHRASE" | mayanode ed25519)
     VALIDATOR=$(mayanode tendermint show-validator | mayanode pubkey --bech cons)
     printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | mayanode tx mayachain set-node-keys "$NODE_PUB_KEY" "$NODE_PUB_KEY_ED25519" "$VALIDATOR" --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$MAYANODE_SERVICE_PORT_RPC"
 
