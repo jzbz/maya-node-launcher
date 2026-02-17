@@ -57,7 +57,7 @@ cardano-daemon:
   enabled: false
 
 zcash-daemon:
-  enabled: true
+  enabled: false
 
 zebra-daemon:
   enabled: true
