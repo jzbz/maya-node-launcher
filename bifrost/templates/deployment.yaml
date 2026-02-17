@@ -211,7 +211,7 @@ spec:
               value: "true"
             {{- end}}
             - name: ZCASH_HOST
-              value: {{ include "bifrost.zcashDaemon" . }}
+              value: {{ include "bifrost.zebraDaemon" . }}
             - name: PEER
               value: {{ default .Values.peer .Values.global.peer }}
             - name: SIGNER_NAME

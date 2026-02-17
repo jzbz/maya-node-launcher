@@ -276,10 +276,10 @@ Radix
 {{- end -}}
 
 {{/*
-Zcash
+Zebra (Zcash)
 */}}
-{{- define "bifrost.zcashDaemon" -}}
-{{ index .Values.zcashDaemon (include "bifrost.net" .) }}
+{{- define "bifrost.zebraDaemon" -}}
+{{ index .Values.zebraDaemon (include "bifrost.net" .) }}
 {{- end -}}
 
 {{/*
