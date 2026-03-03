@@ -144,6 +144,12 @@ zebraDaemon:
   enabled: true
   mainnet: http://zebra-daemon:8232
 
+cardanoStartBlockHeight: ""
+cardanoDaemon:
+  enabled: true
+  mainnet: http://cardano-daemon:3631
+  stagenet: http://cardano-daemon:3631
+
 replicaCount: 1
 
 strategyType: Recreate

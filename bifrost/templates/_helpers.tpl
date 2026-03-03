@@ -283,6 +283,13 @@ Zebra (Zcash)
 {{- end -}}
 
 {{/*
+Cardano
+*/}}
+{{- define "bifrost.cardanoDaemon" -}}
+{{ index .Values.cardanoDaemon (include "bifrost.net" .) }}
+{{- end -}}
+
+{{/*
 chainID
 */}}
 {{- define "bifrost.chainID" -}}

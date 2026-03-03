@@ -93,6 +93,7 @@ data:
     ARBITRUM_ENDPOINT="${ARB_HOST:-http://arbitrum-daemon:${ARBITRUM_DAEMON_SERVICE_PORT_RPC:-8547}}"
     RADIX_ENDPOINT="${XRD_HOST:-http://radix:${XRD_DAEMON_SERVICE_PORT_RPC:-3333}}"
     ZCASH_ENDPOINT="${ZCASH_HOST:-http://zcash-daemon:${ZCASH_DAEMON_SERVICE_PORT_RPC:-8232}}"
+    CARDANO_ENDPOINT="${ADA_HOST:-http://cardano-daemon:${CARDANO_DAEMON_SERVICE_PORT_RPC:-3631}}"
 
     ADDRESS=$(echo "$SIGNER_PASSWD" | mayanode keys show "$SIGNER_NAME" -a --keyring-backend file)
     JSON=$(curl -sL --fail -m 10 "$API/mayachain/node/$ADDRESS")
@@ -216,6 +217,13 @@ data:
       ZCASH_PROGRESS_RAW=$(echo "$ZCASH_RESULT" | jq -r ".result.verificationprogress")
       ZCASH_PROGRESS=$(calc_progress "$ZCASH_SYNC_HEIGHT" "$ZCASH_HEIGHT" "$ZCASH_PROGRESS_RAW")
 
+      # calculate ADA chain sync progress
+      if [ -z "$ADA_DISABLED" ]; then
+        ADA_SYNC_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/height" | jq -r ".height // 0")
+        ADA_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/status" | jq -r ".tip.height // 0")
+        ADA_PROGRESS=$(calc_progress "$ADA_SYNC_HEIGHT" "$ADA_HEIGHT")
+      fi
+
       # calculate THOR chain sync progress
       if [ -z "$THORNODE_DISABLED" ]; then
         # calculate THOR chain sync progress
@@ -291,6 +299,8 @@ data:
     XRD_SYNC_HEIGHT=${XRD_SYNC_HEIGHT:=0}
     ZCASH_HEIGHT=${ZCASH_HEIGHT:=0}
     ZCASH_SYNC_HEIGHT=${ZCASH_SYNC_HEIGHT:=0}
+    ADA_HEIGHT=${ADA_HEIGHT:=0}
+    ADA_SYNC_HEIGHT=${ADA_SYNC_HEIGHT:=0}
 
     echo
     printf "%-10s %-10s %-14s %-10s\n" CHAIN SYNC BEHIND TIP
@@ -320,6 +330,9 @@ data:
         printf "%-10s %-10s %-14s %-10s\n" XRD "$XRD_PROGRESS" "$(format_int $((XRD_SYNC_HEIGHT - XRD_HEIGHT)))" "$(format_int "$XRD_HEIGHT")"
       fi
       printf "%-10s %-10s %-14s %-10s\n" ZCASH "$ZCASH_PROGRESS" "$(format_int $((ZCASH_SYNC_HEIGHT - ZCASH_HEIGHT)))" "$(format_int "$ZCASH_HEIGHT")"
+      if [ -z "$ADA_DISABLED" ]; then
+        printf "%-10s %-10s %-14s %-10s\n" ADA "$ADA_PROGRESS" "$(format_int $((ADA_SYNC_HEIGHT - ADA_HEIGHT)))" "$(format_int "$ADA_HEIGHT")"
+      fi
     fi
     # skip unbond eta calculation if not within 100 blocks of tip
     if [ "$((MAYA_SYNC_HEIGHT - MAYA_HEIGHT))" -gt 100 ]; then
