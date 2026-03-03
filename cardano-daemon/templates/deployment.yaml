@@ -102,7 +102,6 @@ spec:
           volumeMounts:
             - name: ipc
               mountPath: /ipc
-              readOnly: true
           startupProbe:
             exec:
               command:

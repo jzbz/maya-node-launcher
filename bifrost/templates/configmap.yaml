@@ -220,7 +220,7 @@ data:
       # calculate ADA chain sync progress
       if [ -z "$ADA_DISABLED" ]; then
         ADA_SYNC_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/height" | jq -r ".height // 0")
-        ADA_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/status" | jq -r ".tip.height // 0")
+        ADA_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/status" | jq -r ".nodeTip.height // 0")
         ADA_PROGRESS=$(calc_progress "$ADA_SYNC_HEIGHT" "$ADA_HEIGHT")
       fi
 

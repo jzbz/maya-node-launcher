@@ -1,7 +1,7 @@
 # Default values for cardano-daemon.
 # 3-container sidecar: cardano-node + socat bridge + cardano-rpc
 
-net: ""
+net: mainnet
 
 replicaCount: 1
 

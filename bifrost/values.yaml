@@ -149,6 +149,7 @@ cardanoDaemon:
   enabled: true
   mainnet: http://cardano-daemon:3631
   stagenet: http://cardano-daemon:3631
+  testnet: http://cardano-daemon:3631
 
 replicaCount: 1
 
