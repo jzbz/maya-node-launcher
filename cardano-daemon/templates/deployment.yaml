@@ -15,78 +15,180 @@ spec:
     metadata:
       labels:
         {{- include "cardano-daemon.selectorLabels" . | nindent 8 }}
+        network-policy: external-egress-only
     spec:
     {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
     {{- end }}
-
       serviceAccountName: {{ include "cardano-daemon.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
-      
+
       initContainers:
-        - name: genesis
+        - name: download-config
           image: alpine:{{ .Values.global.images.alpine.tag }}@sha256:{{ .Values.global.images.alpine.hash }}
           command:
             - /scripts/init.sh
           volumeMounts:
             - name: scripts
               mountPath: /scripts
-            - name: data
-              mountPath: /root/cardano
+            - name: config
+              mountPath: /config
 
       containers:
-        - name: {{ .Chart.Name }}
-          securityContext:
-            {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ .Values.image.name }}:{{ include "daemon.tag" . }}@sha256:{{ .Values.image.hash }}
+        # Container 1: cardano-node
+        - name: cardano-node
+          image: {{ include "cardano-daemon.nodeImage" . }}
           imagePullPolicy: IfNotPresent
-          {{if .Values.nodeCommand}}command:
-            {{range .Values.nodeCommand}}- {{. | quote}}
-            {{end}}
-          {{end}}
-          {{if .Values.nodeArgs}}args:
-            {{range .Values.nodeArgs}}- {{. | quote}}
-            {{end}}
-          {{end}}
-
+          command:
+            - cardano-node
+          args:
+            - run
+            - --config
+            - /config/config.json
+            - --topology
+            - /config/topology.json
+            - --database-path
+            - {{ .Values.dataPath }}/db
+            - --socket-path
+            - {{ .Values.socketPath }}
+            - --host-addr
+            - "0.0.0.0"
+            - --port
+            - {{ .Values.service.ports.p2p | quote }}
           env:
-          - name: "CARDANO_NODE_SOCKET_PATH"
-            value: /ipc/node.socket
+            - name: CARDANO_NODE_SOCKET_PATH
+              value: {{ .Values.socketPath }}
+          ports:
+            - name: p2p
+              containerPort: {{ .Values.service.ports.p2p }}
+              protocol: TCP
           volumeMounts:
             - name: data
-              mountPath: /root/cardano
-          ports:
-            - name: rpc
-              containerPort: {{ .Values.service.port }}
-              protocol: TCP
+              mountPath: {{ .Values.dataPath }}
+            - name: ipc
+              mountPath: /ipc
+            - name: config
+              mountPath: /config
+          startupProbe:
+            exec:
+              command: ["test", "-S", {{ .Values.socketPath | quote }}]
+            periodSeconds: 10
+            failureThreshold: 360
+          livenessProbe:
+            exec:
+              command: ["test", "-S", {{ .Values.socketPath | quote }}]
+            periodSeconds: 30
           lifecycle:
             preStop:
               exec:
                 command:
                   - sh
                   - -c
-                  - "killall5 2 && sleep 30" # SIGINT and give 30s for main process to terminate       
+                  - "killall5 2 && sleep 30"
           resources:
-            {{- toYaml .Values.resources | nindent 12 }}
+            {{- toYaml .Values.resources.node | nindent 12 }}
+
+        # Container 2: socat bridge (Unix socket -> TCP :3001)
+        - name: socat
+          image: {{ include "cardano-daemon.socatImage" . }}
+          imagePullPolicy: IfNotPresent
+          command:
+            - socat
+          args:
+            - TCP-LISTEN:3001,fork,reuseaddr
+            - UNIX-CONNECT:{{ .Values.socketPath }}
+          volumeMounts:
+            - name: ipc
+              mountPath: /ipc
+              readOnly: true
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - "test -S {{ .Values.socketPath }} && echo | socat - TCP:localhost:3001,connect-timeout=2"
+            periodSeconds: 10
+            failureThreshold: 120
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - "echo | socat - TCP:localhost:3001,connect-timeout=2"
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.resources.socat | nindent 12 }}
+
+        # Container 3: cardano-rpc (HTTP :3631)
+        - name: cardano-rpc
+          image: {{ include "cardano-daemon.rpcImage" . }}
+          imagePullPolicy: IfNotPresent
+          args:
+            - -rpchostport
+            - "0.0.0.0:{{ .Values.service.ports.rpc }}"
+            - -ntnhostport
+            - "localhost:{{ .Values.service.ports.p2p }}"
+            - -ntchostport
+            - "localhost:3001"
+            - -network
+            - {{ include "cardano-daemon.cardanoNet" . | trim }}
+            - -databasepath
+            - "{{ .Values.dataPath }}/cardano-rpc.db"
+            - -socketpath
+            - {{ .Values.socketPath }}
+            - -reorgwindow
+            - {{ .Values.reorgWindow | quote }}
+          ports:
+            - name: rpc
+              containerPort: {{ .Values.service.ports.rpc }}
+              protocol: TCP
+          volumeMounts:
+            - name: data
+              mountPath: {{ .Values.dataPath }}
+            - name: ipc
+              mountPath: /ipc
+          startupProbe:
+            httpGet:
+              path: /status
+              port: {{ .Values.service.ports.rpc }}
+            periodSeconds: 10
+            failureThreshold: 120
+          livenessProbe:
+            httpGet:
+              path: /status
+              port: {{ .Values.service.ports.rpc }}
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: {{ .Values.service.ports.rpc }}
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.resources.rpc | nindent 12 }}
 
       volumes:
-      - name: data
-      {{- if and .Values.persistence.enabled (not .Values.persistence.hostPath) }}
-        persistentVolumeClaim:
-          claimName: {{ if .Values.persistence.existingClaim }}{{ .Values.persistence.existingClaim }}{{- else }}{{ template "cardano-daemon.fullname" . }}{{- end }}
-      {{- else if and .Values.persistence.enabled .Values.persistence.hostPath }}
-        hostPath:
-          path: {{ .Values.persistence.hostPath }}
-          type: DirectoryOrCreate
-      {{- else }}
-        emptyDir: {}
-      {{- end }}
-      - name: scripts
-        configMap:
-          name: {{ include "cardano-daemon.fullname" . }}-scripts
-          defaultMode: 0777
+        - name: data
+        {{- if and .Values.persistence.enabled (not .Values.persistence.hostPath) }}
+          persistentVolumeClaim:
+            claimName: {{ if .Values.persistence.existingClaim }}{{ .Values.persistence.existingClaim }}{{- else }}{{ template "cardano-daemon.fullname" . }}{{- end }}
+        {{- else if and .Values.persistence.enabled .Values.persistence.hostPath }}
+          hostPath:
+            path: {{ .Values.persistence.hostPath }}
+            type: DirectoryOrCreate
+        {{- else }}
+          emptyDir: {}
+        {{- end }}
+        - name: ipc
+          emptyDir:
+            medium: Memory
+        - name: config
+          emptyDir: {}
+        - name: scripts
+          configMap:
+            name: {{ include "cardano-daemon.fullname" . }}-scripts
+            defaultMode: 0777
 
     {{- with .Values.nodeSelector }}
       nodeSelector:

@@ -37,7 +37,7 @@ Common labels
 {{- define "cardano-daemon.labels" -}}
 helm.sh/chart: {{ include "cardano-daemon.chart" . }}
 {{ include "cardano-daemon.selectorLabels" . }}
-app.kubernetes.io/version: {{ include "daemon.tag" . | quote }}
+app.kubernetes.io/version: {{ .Values.image.node.tag | default .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
 
@@ -61,29 +61,53 @@ Create the name of the service account to use
 {{- end -}}
 
 {{/*
-Tag
-*/}}
-{{- define "daemon.tag" -}}
-    {{ .Values.image.tag | default .Chart.AppVersion }}
-{{- end -}}
-
-{{- define "cardano-daemon.componentLabelFor" -}}
-app.kubernetes.io/component: {{ . }}
-{{- end }}
-{{/*
 Net
 */}}
 {{- define "cardano-daemon.net" -}}
 {{- default .Values.net .Values.global.net -}}
 {{- end -}}
 
-{{- define "cardano-daemon.secretName" -}}
-{{- printf "%s" (include "cardano-daemon.fullname" .) -}}
+{{/*
+Cardano network name (mainnet or preprod for testnet/stagenet)
+*/}}
+{{- define "cardano-daemon.cardanoNet" -}}
+{{- $net := include "cardano-daemon.net" . -}}
+{{- if eq $net "mainnet" -}}
+mainnet
+{{- else -}}
+preprod
+{{- end -}}
 {{- end -}}
 
 {{/*
-Get the configmap name.
+Node image
 */}}
-{{- define "cardano.configName" -}}
-{{- printf "%s-%s" .Chart.Name "configmap" }}
+{{- define "cardano-daemon.nodeImage" -}}
+{{- if .Values.image.node.hash -}}
+{{- .Values.image.node.repository -}}:{{ .Values.image.node.tag | default .Chart.AppVersion }}@sha256:{{ .Values.image.node.hash }}
+{{- else -}}
+{{- .Values.image.node.repository -}}:{{ .Values.image.node.tag | default .Chart.AppVersion }}
+{{- end -}}
+{{- end -}}
+
+{{/*
+RPC image
+*/}}
+{{- define "cardano-daemon.rpcImage" -}}
+{{- if .Values.image.rpc.hash -}}
+{{- .Values.image.rpc.repository -}}:{{ .Values.image.rpc.tag }}@sha256:{{ .Values.image.rpc.hash }}
+{{- else -}}
+{{- .Values.image.rpc.repository -}}:{{ .Values.image.rpc.tag }}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Socat image
+*/}}
+{{- define "cardano-daemon.socatImage" -}}
+{{- if .Values.image.socat.hash -}}
+{{- .Values.image.socat.repository -}}:{{ .Values.image.socat.tag }}@sha256:{{ .Values.image.socat.hash }}
+{{- else -}}
+{{- .Values.image.socat.repository -}}:{{ .Values.image.socat.tag }}
+{{- end -}}
 {{- end -}}

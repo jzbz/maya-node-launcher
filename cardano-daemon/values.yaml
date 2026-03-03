@@ -1,117 +1,81 @@
 # Default values for cardano-daemon.
-# This is a YAML-formatted file.
-# Declare variables to be passed into your templates.
+# 3-container sidecar: cardano-node + socat bridge + cardano-rpc
 
-net: mainnet
+net: ""
 
 replicaCount: 1
 
 image:
-  name: ghcr.io/intersectmbo/cardano-node
-  tag: "10.4.1"
-  hash: "e21e80c548469d83ac3a74ead81d3feff50a4031e57a3c01178c17c76634f451"
+  # cardano-node
+  node:
+    repository: ghcr.io/intersectmbo/cardano-node
+    tag: "10.1.4"
+    hash: ""
+  # cardano-rpc (cardano-go)
+  rpc:
+    repository: registry.gitlab.com/mayachain/cardano-go
+    tag: latest
+    hash: ""
+  # socat bridge (unix socket -> TCP)
+  socat:
+    repository: alpine/socat
+    tag: latest
+    hash: ""
 
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
 
 serviceAccount:
-  # Specifies whether a service account should be created
   create: true
-  # The name of the service account to use.
-  # If not set and create is true, a name is generated using the fullname template
   name:
 
+podSecurityContext: {}
 
-podSecurityContext:
-  fsGroup: 1000
-
-producer:
-  securityContext:
-    readOnlyRootFilesystem: true
-
-nodeCommand:
-  - cardano-node
-nodeArgs:
-  - run
-  - --topology
-  - /root/cardano/config/topology.json
-  - --database-path
-  - /root/cardano/data/db/
-  - --socket-path
-  - /root/cardano/data/db/node.socket
-  - --config
-  - /root/cardano/config/config.json
-  - --host-addr
-  - "0.0.0.0"
-  - --port
-  - "3001"
-
-vault:
-  csi:
-    # -- Enable private key access from a Vault
-    enabled: true
-    # -- Name of the Azure Key Vault that contains cold keys.
-    # Vault secrets are mounted read-only in the admin pod.
-    coldVaultName: "" 
-    # -- Name of the Azure Key Vault that contains hot keys.
-    # Vault secrets (kesSkey, vrfSkey, nodeCert) are mounted read-only in cardano-producer pod.
-    hotVaultName: "" 
-    # -- ClientId of the addon-created managed identity
-    userAssignedIdentityID: "" 
-    # -- Tenant ID containing the Azure Key Vault instance
-    tenantId: ""
-
-
-
-securityContext:
-  {}
-  # capabilities:
-  #   drop:
-  #   - ALL
-  # readOnlyRootFilesystem: true
-  # runAsNonRoot: true
-  # runAsUser: 1000
+securityContext: {}
 
 service:
   type: ClusterIP
-  port: 3001
-
-ingress:
-  enabled: false
-  annotations:
-    {}
-    # kubernetes.io/ingress.class: nginx
-    # cert-manager.io/cluster-issuer: letsencrypt-production
-  hosts:
-    []
-    # - host: midgard.example.com
-    #   paths:
-    #   - path: /
-    #     backend:
-    #       serviceName: gateway
-    #       servicePort: midgard
-  tls:
-    []
-    # - secretName: midgard-tls
-    #   hosts:
-    #     - midgard.example.com
+  ports:
+    rpc: 3631
+    p2p: 3000
 
 persistence:
   enabled: true
-  size: 1Ti
+  size:
+    mainnet: 300Gi
+    stagenet: 300Gi
+    testnet: 100Gi
   accessMode: ReadWriteOnce
   # storageClass: "-"
-  #
-  #
+
 resources:
-  limits:
-    # cpu: 12
-    # memory: 64Gi
-  requests:
-    # NOTE: Usage is dependent on how many Bifrosts leverage the daemon, nodes using shared daemons may require more.
-    cpu: 1.5
-    memory: 10Gi
+  node:
+    limits:
+      cpu: 4
+      memory: 16Gi
+    requests:
+      cpu: 2
+      memory: 8Gi
+  rpc:
+    limits:
+      cpu: 1
+      memory: 2Gi
+    requests:
+      cpu: 0.5
+      memory: 1Gi
+  socat:
+    limits:
+      cpu: 0.1
+      memory: 64Mi
+    requests:
+      cpu: 0.05
+      memory: 32Mi
+
+socketPath: /ipc/node.socket
+dataPath: /data
+
+reorgWindow: 6
 
 nodeSelector: {}
 
