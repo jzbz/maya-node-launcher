@@ -21,4 +21,11 @@ data:
       wget -q -O "${f}" "${BASE_URL}/${f}"
     done
 
+    # Remove unsupported PrometheusSimple tracing backend (incompatible with node 10.x)
+    sed -i '/PrometheusSimple/d' /config/config.json
+
+    # Enable P2P mode (upstream topology.json uses P2P format)
+    sed -i 's/^{/{"EnableP2P": true,/' /config/config.json
+
+    echo "Patched config.json."
     echo "Config download complete."
