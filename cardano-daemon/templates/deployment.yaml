@@ -64,6 +64,8 @@ spec:
           env:
             - name: CARDANO_NODE_SOCKET_PATH
               value: {{ .Values.socketPath }}
+            - name: GHCRTS
+              value: "-c -A16m -N2 -I0 -F1.5"
           ports:
             - name: p2p
               containerPort: {{ .Values.service.ports.p2p }}
