@@ -53,7 +53,7 @@ resources:
   node:
     limits:
       cpu: 4
-      memory: 20Gi
+      memory: 28Gi
     requests:
       cpu: 2
       memory: 10Gi
