@@ -167,16 +167,15 @@ spec:
             - name: ipc
               mountPath: /ipc
           startupProbe:
-            httpGet:
-              path: /status
+            tcpSocket:
               port: {{ .Values.service.ports.rpc }}
             periodSeconds: 10
             failureThreshold: 120
           livenessProbe:
-            httpGet:
-              path: /status
+            tcpSocket:
               port: {{ .Values.service.ports.rpc }}
             periodSeconds: 30
+            failureThreshold: 10
           readinessProbe:
             httpGet:
               path: /status
