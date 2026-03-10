@@ -42,9 +42,13 @@ spec:
           image: {{ include "cardano-daemon.nodeImage" . }}
           imagePullPolicy: IfNotPresent
           command:
-            - cardano-node
+            - sh
+            - -c
+            - |
+              rm -f {{ .Values.socketPath }}
+              exec cardano-node run "$@"
+            - --
           args:
-            - run
             - --config
             - /config/config.json
             - --topology
