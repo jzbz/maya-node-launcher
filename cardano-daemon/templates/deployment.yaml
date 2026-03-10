@@ -81,11 +81,12 @@ spec:
             exec:
               command: ["test", "-S", {{ .Values.socketPath | quote }}]
             periodSeconds: 10
-            failureThreshold: 360
+            failureThreshold: 720
           livenessProbe:
             exec:
               command: ["test", "-S", {{ .Values.socketPath | quote }}]
             periodSeconds: 30
+            failureThreshold: 240
           lifecycle:
             preStop:
               exec:
