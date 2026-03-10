@@ -9,7 +9,7 @@ image:
   # cardano-node
   node:
     repository: ghcr.io/intersectmbo/cardano-node
-    tag: "10.1.4"
+    tag: "10.6.2"
     hash: ""
   # cardano-rpc (cardano-go)
   rpc:
