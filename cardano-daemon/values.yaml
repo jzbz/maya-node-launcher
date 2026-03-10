@@ -53,10 +53,10 @@ resources:
   node:
     limits:
       cpu: 4
-      memory: 16Gi
+      memory: 20Gi
     requests:
       cpu: 2
-      memory: 8Gi
+      memory: 10Gi
   rpc:
     limits:
       cpu: 1
