@@ -125,7 +125,16 @@ spec:
           image: {{ include "cardano-daemon.rpcImage" . }}
           imagePullPolicy: IfNotPresent
           command:
-            - cardano-rpc
+            - sh
+            - -c
+            - |
+              echo "Waiting for cardano-node socket and socat bridge..."
+              until test -S {{ .Values.socketPath }} && echo | socat - TCP:localhost:3001,connect-timeout=2 2>/dev/null; do
+                sleep 5
+              done
+              echo "Node ready, starting cardano-rpc"
+              exec cardano-rpc "$@"
+            - --
           args:
             - -rpchostport
             - "0.0.0.0:{{ .Values.service.ports.rpc }}"
