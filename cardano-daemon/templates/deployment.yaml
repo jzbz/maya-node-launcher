@@ -38,10 +38,16 @@ spec:
               fi
               echo "No existing database found. Bootstrapping from Mithril snapshot..."
               export GENESIS_VERIFICATION_KEY=$(wget -q -O - https://raw.githubusercontent.com/input-output-hk/mithril/main/mithril-infra/configuration/release-mainnet/genesis.vkey)
-              mithril-client -vvv cardano-db download latest \
+              export ANCILLARY_VERIFICATION_KEY=$(wget -q -O - https://raw.githubusercontent.com/input-output-hk/mithril/main/mithril-infra/configuration/release-mainnet/ancillary.vkey)
+              if /app/bin/mithril-client -vvv cardano-db download latest \
                 --download-dir {{ .Values.dataPath }} \
-                --include-ancillary
-              echo "Mithril bootstrap complete."
+                --include-ancillary; then
+                echo "Mithril bootstrap complete."
+              else
+                echo "Mithril bootstrap failed, cleaning up partial data..."
+                rm -rf {{ .Values.dataPath }}/db
+                echo "Node will sync from scratch."
+              fi
           env:
             - name: AGGREGATOR_ENDPOINT
               value: "https://aggregator.release-mainnet.api.mithril.network/aggregator"
