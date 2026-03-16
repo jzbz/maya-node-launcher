@@ -89,7 +89,8 @@ environment:
   # -- The ID of the network to join. 1 is for mainnet
   RADIXDLT_NETWORK_ID: 1
   # -- Storage configuration. The default storage class should be updated.
-  RADIXDLT_NETWORK_SEEDS_REMOTE: "radix://node_rdx1qf2x63qx4jdaxj83kkw2yytehvvmu6r2xll5gcp6c9rancmrfsgfw0vnc65@52.212.35.209,radix://node_rdx1qgxn3eeldj33kd98ha6wkjgk4k77z6xm0dv7mwnrkefknjcqsvhuu4gc609@54.79.136.139,radix://node_rdx1qwrrnhzfu99fg3yqgk3ut9vev2pdssv7hxhff80msjmmcj968487uugc0t2@43.204.226.50,radix://node_rdx1q0gnmwv0fmcp7ecq0znff7yzrt7ggwrp47sa9pssgyvrnl75tvxmvj78u7t@52.21.106.232"
+  # -- Official seed nodes are down (Radix Foundation 2026 infra transition). Using StakeSafe community seed node.
+  RADIXDLT_NETWORK_SEEDS_REMOTE: "radix://node_rdx1qwsg60y9h6c0t0n93z70053jseygtd8n6ueg3tr7wn8krxv60fexc55h06j@seednode.stakesafe.net,radix://node_rdx1qf2x63qx4jdaxj83kkw2yytehvvmu6r2xll5gcp6c9rancmrfsgfw0vnc65@52.212.35.209,radix://node_rdx1qgxn3eeldj33kd98ha6wkjgk4k77z6xm0dv7mwnrkefknjcqsvhuu4gc609@54.79.136.139,radix://node_rdx1qwrrnhzfu99fg3yqgk3ut9vev2pdssv7hxhff80msjmmcj968487uugc0t2@43.204.226.50,radix://node_rdx1q0gnmwv0fmcp7ecq0znff7yzrt7ggwrp47sa9pssgyvrnl75tvxmvj78u7t@52.21.106.232"
   # -- Log level of the application
   RADIXDLT_LOG_LEVEL: info
   # -- Where the node keys should be stored.
