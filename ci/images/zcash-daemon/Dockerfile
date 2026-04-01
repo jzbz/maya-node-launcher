@@ -2,7 +2,7 @@ FROM debian:12
 
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends \
-  gnupg2 apt-transport-https curl \
+  ca-certificates gnupg2 apt-transport-https curl \
   && rm -rf /var/lib/apt/lists/*
 
 ARG ZCASH_SIGNING_KEY_ID=1D05FDC66B372CFE
