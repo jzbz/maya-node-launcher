@@ -3,6 +3,14 @@ kind: ConfigMap
 metadata:
   name: {{ template "cardano-daemon.fullname" . }}-scripts
 data:
+  probe.sh: |
+    #!/bin/sh
+
+    set -euo pipefail
+
+    TIP=$(cardano-cli query tip --socket-path /data/node.socket --mainnet) || exit 1
+    echo "$TIP"
+
   init.sh: |
     #!/bin/sh
     set -euo pipefail
@@ -12,7 +20,7 @@ data:
 
     echo "Downloading Cardano ${NETWORK} config files..."
 
-    apk add --no-cache wget
+    apk add --no-cache wget jq
 
     cd /config
 
@@ -26,6 +34,13 @@ data:
 
     # Enable P2P mode (upstream topology.json uses P2P format)
     sed -i 's/^{/{"EnableP2P": true,/' /config/config.json
+
+    # Increase protocol timeouts for local backfill NtN connections.
+    # Default ProtocolIdleTimeout (5s) is too aggressive — the node can
+    # pause >5s between chain-sync header batches when under load, killing
+    # the backfill connection.
+    jq '. + {"ProtocolIdleTimeout": 120, "ChainSyncIdleTimeout": 0}' \
+      /config/config.json > /config/config.tmp && mv /config/config.tmp /config/config.json
 
     echo "Patched config.json."
     echo "Config download complete."

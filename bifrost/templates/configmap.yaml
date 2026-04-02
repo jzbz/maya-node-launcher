@@ -220,8 +220,20 @@ data:
       # calculate ADA chain sync progress
       if [ -z "$ADA_DISABLED" ]; then
         ADA_SYNC_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/height" | jq -r ".height // 0")
-        ADA_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/status" | jq -r ".nodeTip.height // 0")
+        ADA_HEIGHT=$(curl -sL --fail -m 10 "https://api.koios.rest/api/v1/tip" | jq -r ".[0].block_no // 0")
         ADA_PROGRESS=$(calc_progress "$ADA_SYNC_HEIGHT" "$ADA_HEIGHT")
+        ADA_BKF=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/backfill/status")
+        ADA_BKF_STATUS=$(echo "$ADA_BKF" | jq -r ".status // empty")
+        if [ -n "$ADA_BKF_STATUS" ] && [ "$ADA_BKF_STATUS" != "complete" ] && [ "$ADA_BKF_STATUS" != "pending" ]; then
+          ADA_BKF_TOTAL=$(echo "$ADA_BKF" | jq -r ".total_headers // 0")
+          ADA_BKF_DONE=$(echo "$ADA_BKF" | jq -r ".processed_blocks // 0")
+          if [ "$ADA_BKF_TOTAL" -gt 0 ] 2>/dev/null; then
+            ADA_BKF_PCT=$(printf "%.0f%%" "$(jq -n "$ADA_BKF_DONE/$ADA_BKF_TOTAL*100" 2>/dev/null)")
+          else
+            ADA_BKF_PCT="$ADA_BKF_STATUS"
+          fi
+          ADA_BKF_LABEL=" [backfill: $ADA_BKF_PCT]"
+        fi
       fi
 
       # calculate THOR chain sync progress
@@ -331,7 +343,7 @@ data:
       fi
       printf "%-10s %-10s %-14s %-10s\n" ZCASH "$ZCASH_PROGRESS" "$(format_int $((ZCASH_SYNC_HEIGHT - ZCASH_HEIGHT)))" "$(format_int "$ZCASH_HEIGHT")"
       if [ -z "$ADA_DISABLED" ]; then
-        printf "%-10s %-10s %-14s %-10s\n" ADA "$ADA_PROGRESS" "$(format_int $((ADA_SYNC_HEIGHT - ADA_HEIGHT)))" "$(format_int "$ADA_HEIGHT")"
+        printf "%-10s %-10s %-14s %-10s%s\n" ADA "$ADA_PROGRESS" "$(format_int $((ADA_SYNC_HEIGHT - ADA_HEIGHT)))" "$(format_int "$ADA_HEIGHT")" "${ADA_BKF_LABEL:-}"
       fi
     fi
     # skip unbond eta calculation if not within 100 blocks of tip

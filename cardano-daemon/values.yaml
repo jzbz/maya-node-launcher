@@ -14,8 +14,8 @@ image:
   # cardano-rpc (cardano-go)
   rpc:
     repository: registry.gitlab.com/mayachain/cardano-go
-    tag: latest
-    hash: ""
+    tag: 61d80b8
+    hash: 34d63e9a98ac44cffdddc58cb02ed041ec8944374b337893655f389874cf7429
   # socat bridge (unix socket -> TCP)
   socat:
     repository: alpine/socat
@@ -24,7 +24,7 @@ image:
 
 imagePullSecrets: []
 nameOverride: ""
-fullnameOverride: ""
+fullnameOverride: "cardano-daemon"
 
 serviceAccount:
   create: true
@@ -59,11 +59,11 @@ resources:
       memory: 10Gi
   rpc:
     limits:
-      cpu: 1
-      memory: 2Gi
+      cpu: 6
+      memory: 8Gi
     requests:
       cpu: 0.5
-      memory: 1Gi
+      memory: 2Gi
   socat:
     limits:
       cpu: 0.1
@@ -83,9 +83,9 @@ tolerations: []
 
 affinity: {}
 
-# necessary for lint
 global:
   images:
     alpine:
-      tag: foo
-      hash: bar
+      tag: latest
+      hash: 4edbd2beb5f78b1014028f4fbb99f3237d9561100b6881aabbf5acce2c4f9454
+

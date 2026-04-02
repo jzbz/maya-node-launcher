@@ -14,9 +14,10 @@ spec:
   template:
     metadata:
       labels:
-        {{- include "cardano-daemon.selectorLabels" . | nindent 8 }}
         network-policy: external-egress-only
+        {{- include "cardano-daemon.selectorLabels" . | nindent 8 }}
     spec:
+      automountServiceAccountToken: false
     {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
@@ -186,6 +187,10 @@ spec:
             - {{ .Values.socketPath }}
             - -reorgwindow
             - {{ .Values.reorgWindow | quote }}
+            - -backfill-start-slot
+            - "133660800"
+            - -backfill-workers
+            - "3"
           ports:
             - name: rpc
               containerPort: {{ .Values.service.ports.rpc }}
@@ -207,9 +212,10 @@ spec:
             failureThreshold: 10
           readinessProbe:
             httpGet:
-              path: /status
+              path: /height
               port: {{ .Values.service.ports.rpc }}
             periodSeconds: 30
+            failureThreshold: 10
           resources:
             {{- toYaml .Values.resources.rpc | nindent 12 }}
 
@@ -238,7 +244,7 @@ spec:
     {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
-    {{- end }}
+      {{- end }}
     {{- with .Values.affinity }}
       affinity:
         {{- toYaml . | nindent 8 }}
@@ -247,3 +253,4 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
     {{- end }}
+     
