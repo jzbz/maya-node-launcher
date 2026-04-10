@@ -15,5 +15,9 @@ spec:
       targetPort: p2p
       protocol: TCP
       name: p2p
+    - port: {{ .Values.kupo.port }}
+      targetPort: kupo
+      protocol: TCP
+      name: kupo
   selector:
     {{- include "cardano-daemon.selectorLabels" . | nindent 4 }}

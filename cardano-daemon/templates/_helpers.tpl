@@ -112,3 +112,14 @@ Socat image
 {{- .Values.image.socat.repository -}}:{{ .Values.image.socat.tag }}
 {{- end -}}
 {{- end -}}
+
+{{/*
+Kupo image
+*/}}
+{{- define "cardano-daemon.kupoImage" -}}
+{{- if .Values.image.kupo.hash -}}
+{{- .Values.image.kupo.repository -}}:{{ .Values.image.kupo.tag }}@sha256:{{ .Values.image.kupo.hash }}
+{{- else -}}
+{{- .Values.image.kupo.repository -}}:{{ .Values.image.kupo.tag }}
+{{- end -}}
+{{- end -}}

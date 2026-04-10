@@ -76,6 +76,7 @@ spec:
             - -c
             - |
               rm -f {{ .Values.socketPath }}
+              (until test -S {{ .Values.socketPath }}; do sleep 1; done; chmod 777 {{ .Values.socketPath }}) &
               exec cardano-node run "$@"
             - --
           args:
@@ -191,6 +192,8 @@ spec:
             - "133660800"
             - -backfill-workers
             - "3"
+            - -kupo-host
+            - "http://localhost:{{ .Values.kupo.port }}"
           ports:
             - name: rpc
               containerPort: {{ .Values.service.ports.rpc }}
@@ -218,6 +221,53 @@ spec:
             failureThreshold: 10
           resources:
             {{- toYaml .Values.resources.rpc | nindent 12 }}
+
+        # Container 4: Kupo UTXO indexer (fast address-based UTXO queries)
+        - name: kupo
+          image: {{ include "cardano-daemon.kupoImage" . }}
+          imagePullPolicy: IfNotPresent
+          args:
+            - --host
+            - "0.0.0.0"
+            - --port
+            - {{ .Values.kupo.port | quote }}
+            - --node-socket
+            - {{ .Values.socketPath }}
+            - --node-config
+            - /config/config.json
+            - --workdir
+            - "{{ .Values.dataPath }}/kupo"
+            - --since
+            - {{ .Values.kupo.since | quote }}
+            {{- range .Values.kupo.matchPatterns }}
+            - --match
+            - {{ . | quote }}
+            {{- end }}
+          ports:
+            - name: kupo
+              containerPort: {{ .Values.kupo.port }}
+              protocol: TCP
+          volumeMounts:
+            - name: data
+              mountPath: {{ .Values.dataPath }}
+            - name: ipc
+              mountPath: /ipc
+            - name: config
+              mountPath: /config
+          startupProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.kupo.port }}
+            periodSeconds: 10
+            failureThreshold: 720
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.kupo.port }}
+            periodSeconds: 30
+            failureThreshold: 10
+          resources:
+            {{- toYaml .Values.resources.kupo | nindent 12 }}
 
       volumes:
         - name: data

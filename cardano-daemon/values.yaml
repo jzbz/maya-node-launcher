@@ -1,5 +1,5 @@
 # Default values for cardano-daemon.
-# 3-container sidecar: cardano-node + socat bridge + cardano-rpc
+# 4-container sidecar: cardano-node + socat bridge + cardano-rpc + kupo
 
 net: mainnet
 
@@ -14,12 +14,17 @@ image:
   # cardano-rpc (cardano-go)
   rpc:
     repository: registry.gitlab.com/mayachain/cardano-go
-    tag: 61d80b8
-    hash: 34d63e9a98ac44cffdddc58cb02ed041ec8944374b337893655f389874cf7429
+    tag: v0.2.3
+    hash: dff1b9f87c52e643215e64937620efe6f5e79348dff890df8f461882742f24bb
   # socat bridge (unix socket -> TCP)
   socat:
     repository: alpine/socat
     tag: latest
+    hash: ""
+  # kupo UTXO indexer
+  kupo:
+    repository: cardanosolutions/kupo
+    tag: "v2.9.0"
     hash: ""
 
 imagePullSecrets: []
@@ -55,7 +60,7 @@ resources:
       cpu: 4
       memory: 28Gi
     requests:
-      cpu: 2
+      cpu: 1500m
       memory: 10Gi
   rpc:
     limits:
@@ -71,11 +76,31 @@ resources:
     requests:
       cpu: 0.05
       memory: 32Mi
+  kupo:
+    limits:
+      cpu: "1"
+      memory: 2Gi
+    requests:
+      cpu: 50m
+      memory: 512Mi
 
 socketPath: /ipc/node.socket
 dataPath: /data
 
 reorgWindow: 6
+
+kupo:
+  # -- Kupo UTXO indexer sidecar. cardano-rpc queries Kupo instead of the slow
+  # NtC LocalStateQuery for UTXO lookups, eliminating the 25-40s linear scan
+  # that caused bifrost signing timeouts and panics.
+  port: 1442
+  # -- Slot to start indexing from. Use "origin" for full history or a specific
+  # "slot.block-hash" to skip pre-vault history and speed up initial sync.
+  since: "182732660.c9f369edcbc4596b20384bac41719245175be40dcaceb10f7b37b90927ee566d"
+  # -- Address patterns to index. Restrict to vault addresses to keep DB small
+  # and initial sync fast.
+  matchPatterns:
+    - "*"
 
 nodeSelector: {}
 
