@@ -2,28 +2,45 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ template "cardano-daemon.fullname" . }}-scripts
-
 data:
-  init.sh: |
+  probe.sh: |
     #!/bin/sh
 
     set -euo pipefail
 
-    echo "init data..."
+    TIP=$(cardano-cli query tip --socket-path /data/node.socket --mainnet) || exit 1
+    echo "$TIP"
 
-    apk add curl 
+  init.sh: |
+    #!/bin/sh
+    set -euo pipefail
 
-    mkdir -p /root/cardano/config
+    NETWORK={{ include "cardano-daemon.cardanoNet" . | trim }}
+    BASE_URL="https://book.world.dev.cardano.org/environments/${NETWORK}"
 
-    cd /root/cardano/config
+    echo "Downloading Cardano ${NETWORK} config files..."
 
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/config.json
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/db-sync-config.json
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/submit-api-config.json
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/topology.json
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/byron-genesis.json
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/shelley-genesis.json
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/alonzo-genesis.json
-    curl -O -J https://book.world.dev.cardano.org/environments/mainnet/conway-genesis.json
+    apk add --no-cache wget jq
 
+    cd /config
 
+    for f in config.json topology.json byron-genesis.json shelley-genesis.json alonzo-genesis.json conway-genesis.json checkpoints.json; do
+      echo "  ${f}..."
+      wget -q -O "${f}" "${BASE_URL}/${f}"
+    done
+
+    # Remove unsupported PrometheusSimple tracing backend (incompatible with node 10.x)
+    sed -i '/PrometheusSimple/d' /config/config.json
+
+    # Enable P2P mode (upstream topology.json uses P2P format)
+    sed -i 's/^{/{"EnableP2P": true,/' /config/config.json
+
+    # Increase protocol timeouts for local backfill NtN connections.
+    # Default ProtocolIdleTimeout (5s) is too aggressive — the node can
+    # pause >5s between chain-sync header batches when under load, killing
+    # the backfill connection.
+    jq '. + {"ProtocolIdleTimeout": 120, "ChainSyncIdleTimeout": 0}' \
+      /config/config.json > /config/config.tmp && mv /config/config.tmp /config/config.json
+
+    echo "Patched config.json."
+    echo "Config download complete."

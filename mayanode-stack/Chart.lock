@@ -55,7 +55,7 @@ dependencies:
   version: 0.1.0
 - name: cardano-daemon
   repository: file://../cardano-daemon
-  version: 0.1.0
+  version: 0.2.0
 - name: zcash-daemon
   repository: file://../zcash-daemon
   version: 0.1.0

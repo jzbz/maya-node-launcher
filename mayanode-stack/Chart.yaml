@@ -98,7 +98,7 @@ dependencies:
 
   - name: cardano-daemon
     repository: file://../cardano-daemon
-    version: 0.1.0
+    version: 0.2.0
     condition: cardano-daemon.enabled
 
   - name: zcash-daemon

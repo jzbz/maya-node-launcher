@@ -93,6 +93,7 @@ data:
     ARBITRUM_ENDPOINT="${ARB_HOST:-http://arbitrum-daemon:${ARBITRUM_DAEMON_SERVICE_PORT_RPC:-8547}}"
     RADIX_ENDPOINT="${XRD_HOST:-http://radix:${XRD_DAEMON_SERVICE_PORT_RPC:-3333}}"
     ZCASH_ENDPOINT="${ZCASH_HOST:-http://zcash-daemon:${ZCASH_DAEMON_SERVICE_PORT_RPC:-8232}}"
+    CARDANO_ENDPOINT="${ADA_HOST:-http://cardano-daemon:${CARDANO_DAEMON_SERVICE_PORT_RPC:-3631}}"
 
     ADDRESS=$(echo "$SIGNER_PASSWD" | mayanode keys show "$SIGNER_NAME" -a --keyring-backend file)
     JSON=$(curl -sL --fail -m 10 "$API/mayachain/node/$ADDRESS")
@@ -216,6 +217,25 @@ data:
       ZCASH_PROGRESS_RAW=$(echo "$ZCASH_RESULT" | jq -r ".result.verificationprogress")
       ZCASH_PROGRESS=$(calc_progress "$ZCASH_SYNC_HEIGHT" "$ZCASH_HEIGHT" "$ZCASH_PROGRESS_RAW")
 
+      # calculate ADA chain sync progress
+      if [ -z "$ADA_DISABLED" ]; then
+        ADA_SYNC_HEIGHT=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/height" | jq -r ".height // 0")
+        ADA_HEIGHT=$(curl -sL --fail -m 10 "https://api.koios.rest/api/v1/tip" | jq -r ".[0].block_no // 0")
+        ADA_PROGRESS=$(calc_progress "$ADA_SYNC_HEIGHT" "$ADA_HEIGHT")
+        ADA_BKF=$(curl -sL --fail -m 10 "$CARDANO_ENDPOINT/backfill/status")
+        ADA_BKF_STATUS=$(echo "$ADA_BKF" | jq -r ".status // empty")
+        if [ -n "$ADA_BKF_STATUS" ] && [ "$ADA_BKF_STATUS" != "complete" ] && [ "$ADA_BKF_STATUS" != "pending" ]; then
+          ADA_BKF_TOTAL=$(echo "$ADA_BKF" | jq -r ".total_headers // 0")
+          ADA_BKF_DONE=$(echo "$ADA_BKF" | jq -r ".processed_blocks // 0")
+          if [ "$ADA_BKF_TOTAL" -gt 0 ] 2>/dev/null; then
+            ADA_BKF_PCT=$(printf "%.0f%%" "$(jq -n "$ADA_BKF_DONE/$ADA_BKF_TOTAL*100" 2>/dev/null)")
+          else
+            ADA_BKF_PCT="$ADA_BKF_STATUS"
+          fi
+          ADA_BKF_LABEL=" [backfill: $ADA_BKF_PCT]"
+        fi
+      fi
+
       # calculate THOR chain sync progress
       if [ -z "$THORNODE_DISABLED" ]; then
         # calculate THOR chain sync progress
@@ -291,6 +311,8 @@ data:
     XRD_SYNC_HEIGHT=${XRD_SYNC_HEIGHT:=0}
     ZCASH_HEIGHT=${ZCASH_HEIGHT:=0}
     ZCASH_SYNC_HEIGHT=${ZCASH_SYNC_HEIGHT:=0}
+    ADA_HEIGHT=${ADA_HEIGHT:=0}
+    ADA_SYNC_HEIGHT=${ADA_SYNC_HEIGHT:=0}
 
     echo
     printf "%-10s %-10s %-14s %-10s\n" CHAIN SYNC BEHIND TIP
@@ -320,6 +342,9 @@ data:
         printf "%-10s %-10s %-14s %-10s\n" XRD "$XRD_PROGRESS" "$(format_int $((XRD_SYNC_HEIGHT - XRD_HEIGHT)))" "$(format_int "$XRD_HEIGHT")"
       fi
       printf "%-10s %-10s %-14s %-10s\n" ZCASH "$ZCASH_PROGRESS" "$(format_int $((ZCASH_SYNC_HEIGHT - ZCASH_HEIGHT)))" "$(format_int "$ZCASH_HEIGHT")"
+      if [ -z "$ADA_DISABLED" ]; then
+        printf "%-10s %-10s %-14s %-10s%s\n" ADA "$ADA_PROGRESS" "$(format_int $((ADA_SYNC_HEIGHT - ADA_HEIGHT)))" "$(format_int "$ADA_HEIGHT")" "${ADA_BKF_LABEL:-}"
+      fi
     fi
     # skip unbond eta calculation if not within 100 blocks of tip
     if [ "$((MAYA_SYNC_HEIGHT - MAYA_HEIGHT))" -gt 100 ]; then

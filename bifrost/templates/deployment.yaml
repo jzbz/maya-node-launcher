@@ -212,6 +212,14 @@ spec:
             {{- end}}
             - name: ZCASH_HOST
               value: {{ include "bifrost.zebraDaemon" . }}
+            - name: ADA_HOST
+              value: {{ include "bifrost.cardanoDaemon" . }}
+            - name: ADA_START_BLOCK_HEIGHT
+              value: "{{ .Values.cardanoStartBlockHeight }}"
+            {{- if not .Values.cardanoDaemon.enabled }}
+            - name: ADA_DISABLED
+              value: "true"
+            {{- end}}
             - name: PEER
               value: {{ default .Values.peer .Values.global.peer }}
             - name: SIGNER_NAME
