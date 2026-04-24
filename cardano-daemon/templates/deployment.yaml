@@ -191,7 +191,7 @@ spec:
             - -backfill-start-slot
             - "133660800"
             - -backfill-workers
-            - "3"
+            - "1"
             - -kupo-host
             - "http://localhost:{{ .Values.kupo.port }}"
           ports:

@@ -39,7 +39,7 @@ data:
     # Default ProtocolIdleTimeout (5s) is too aggressive — the node can
     # pause >5s between chain-sync header batches when under load, killing
     # the backfill connection.
-    jq '. + {"ProtocolIdleTimeout": 120, "ChainSyncIdleTimeout": 0}' \
+    jq '. + {"ProtocolIdleTimeout": 120, "ChainSyncIdleTimeout": 0, "AcceptedConnectionsLimit": {"hardLimit": 100, "softLimit": 50, "delay": 5}}' \
       /config/config.json > /config/config.tmp && mv /config/config.tmp /config/config.json
 
     echo "Patched config.json."
