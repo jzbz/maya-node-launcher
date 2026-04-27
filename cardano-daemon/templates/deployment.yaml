@@ -190,6 +190,10 @@ spec:
             - {{ .Values.reorgWindow | quote }}
             - -backfill-start-slot
             - "133660800"
+            # 1 worker reduces NtN connection pressure when serving multiple bifrost
+            # nodes. Trade-off: cold-start backfill takes ~12-18h instead of ~4-6h.
+            # After any pod replacement, monitor GET /backfill/status until
+            # {"status":"complete"} before retiring the previous pod.
             - -backfill-workers
             - "1"
             - -kupo-host
