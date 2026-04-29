@@ -6,8 +6,8 @@ net: mainnet
 type: fullnode
 
 autoupdate:
-  enabled: true
-  nodes: https://thornode.ninerealms.com/thorchain/nodes
+  enabled: false
+  nodes: https://gateway.liquify.com/chain/thorchain_api/thorchain/nodes
 
 recover: false
 newGenesis: false
