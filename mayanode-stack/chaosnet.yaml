@@ -24,7 +24,7 @@ ethereum-daemon:
   enabled: true
 
 kuji-daemon:
-  enabled: true
+  enabled: false
 
 thornode-daemon:
   enabled: true
@@ -51,7 +51,7 @@ avalanche-daemon:
   enabled: false
 
 radix-daemon:
-  enabled: true
+  enabled: false
 
 cardano-daemon:
   enabled: true
