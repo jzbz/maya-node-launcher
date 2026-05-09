@@ -112,7 +112,7 @@ spec:
             exec:
               command: ["test", "-S", {{ .Values.socketPath | quote }}]
             periodSeconds: 10
-            failureThreshold: 720
+            failureThreshold: 8640
           livenessProbe:
             exec:
               command: ["test", "-S", {{ .Values.socketPath | quote }}]
