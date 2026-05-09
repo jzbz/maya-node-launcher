@@ -9,7 +9,7 @@ image:
   # cardano-node
   node:
     repository: ghcr.io/intersectmbo/cardano-node
-    tag: "10.6.2"
+    tag: "11.0.1"
     hash: ""
   # cardano-rpc (cardano-go)
   rpc:
@@ -24,7 +24,7 @@ image:
   # kupo UTXO indexer
   kupo:
     repository: cardanosolutions/kupo
-    tag: "v2.9.0"
+    tag: "v2.11.0"
     hash: ""
 
 imagePullSecrets: []
