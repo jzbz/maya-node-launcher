@@ -4,6 +4,7 @@ source ./scripts/core.sh
 
 get_node_info_short
 
+# shellcheck disable=SC2016  # $SIGNER_PASSWD / $SIGNER_NAME expand inside the pod, not here
 NODE_ADDRESS=$(kubectl exec -n "$NAME" -c mayanode deploy/mayanode -- sh -c 'echo "$SIGNER_PASSWD" | mayanode keys show "$SIGNER_NAME" -a --keyring-backend file 2>/dev/null')
 
 if [ -z "$NODE_ADDRESS" ]; then
