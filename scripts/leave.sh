@@ -4,13 +4,15 @@ source ./scripts/core.sh
 
 get_node_info_short
 
-[ "$NODE_ADDRESS" != "" ] && unset NODE_ADDRESS
-read -r -p "=> Enter MAYANode address to leave: " node_address
-NODE_ADDRESS=${node_address:-$NODE_ADDRESS}
-echo
+NODE_ADDRESS=$(kubectl exec -n "$NAME" -c mayanode deploy/mayanode -- sh -c 'echo "$SIGNER_PASSWD" | mayanode keys show "$SIGNER_NAME" -a --keyring-backend file 2>/dev/null')
 
-echo "=> Sending leave for node address $boldyellow$NODE_ADDRESS$reset. The node will be marked to leave the active set on next churn."
+if [ -z "$NODE_ADDRESS" ]; then
+  echo "Could not resolve MAYANode address from pod $NAME" >&2
+  exit 1
+fi
+
+echo "=> Sending leave tx for node $boldyellow$NODE_ADDRESS$reset. The node will be marked to leave the active set on next churn."
 echo
 confirm
 
-kubectl exec -it -n "$NAME" -c mayanode deploy/mayanode -- /kube-scripts/retry.sh /kube-scripts/leave.sh "$NODE_ADDRESS"
+kubectl exec -it -n "$NAME" -c mayanode deploy/mayanode -- /kube-scripts/retry.sh /kube-scripts/leave.sh
