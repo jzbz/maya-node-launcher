@@ -87,6 +87,12 @@ data:
 
     printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | mayanode tx mayachain ban "$1" --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$MAYANODE_SERVICE_PORT_RPC"
 
+  leave.sh: |
+    #!/bin/sh
+
+    NODE_ADDRESS=${1:-$(echo "$SIGNER_PASSWD" | mayanode keys show "$SIGNER_NAME" -a --keyring-backend file)}
+    printf "%s\n%s\n" "$SIGNER_PASSWD" "$SIGNER_PASSWD" | mayanode tx mayachain deposit 1 CACAO "LEAVE:$NODE_ADDRESS" --from "$SIGNER_NAME" --keyring-backend file --chain-id "$CHAIN_ID" --yes --gas auto --gas-adjustment 2 --node "tcp://localhost:$MAYANODE_SERVICE_PORT_RPC"
+
   observe-tx-outs.sh: |
     #!/bin/sh
 

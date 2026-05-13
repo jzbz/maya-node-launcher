@@ -164,6 +164,9 @@ scanner: ## Display bifrost scanner status
 ban: ## Send a ban command with a node address
 	@./scripts/ban.sh
 
+leave: ## Send a leave command with a node address (node leaves active set on next churn)
+	@./scripts/leave.sh
+
 pause: ## Send a pause-chain transaction to your MAYANode
 	@./scripts/pause.sh
 
