@@ -1,7 +1,10 @@
-FROM rust:1.89.0-trixie AS builder
+FROM rust:1.91.0-trixie AS builder
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG ZEBRA_COMMIT=607fd82c4250a85dbfcb977ceefb0ed102a57647
+# ZcashFoundation/zebra PR #10633 head:
+# "fix(zebrad): retry explicit missing inventory without poisoning peers"
+# Fixes the mainnet sync stall affecting zebrad 4.4.1 (ZcashFoundation/zebra#5709).
+ARG ZEBRA_COMMIT=325ce88ce42c55dbd899ad2118c84939f24a6b11
 ARG FEATURES="default-release-binaries"
 
 # hadolint ignore=DL3008
@@ -14,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /src
 RUN git init && \
-    git remote add origin https://github.com/zlyzol/zebra.git && \
+    git remote add origin https://github.com/ZcashFoundation/zebra.git && \
     git fetch --depth 1 origin "${ZEBRA_COMMIT}" && \
     git checkout "${ZEBRA_COMMIT}"
 
@@ -45,7 +48,8 @@ ENV GID="${GID}"
 ENV USER="${USER}"
 ENV HOME="${HOME}"
 
-COPY --from=tianon/gosu:trixie /gosu /usr/local/bin/
+# Upstream entrypoint.sh drops privileges with setpriv (from util-linux, already
+# present in debian:trixie-slim), so no gosu is needed.
 COPY --from=builder /src/target/release/zebrad /usr/local/bin/
 COPY --from=builder /src/docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
