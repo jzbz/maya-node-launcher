@@ -8,8 +8,8 @@ net: mainnet
 
 image:
   name: zfnd/zebra
-  tag: "4.4.1"
-  hash: "96149af0257d1f52612544b68f160f8c1bd1d229a47aced203bfa35f4925137d"
+  tag: "4.5.1"
+  hash: "0a1f00e6847fa63990730a736c96651395251e262a078946cfc99dd483509695"
 
 imagePullSecrets: []
 nameOverride: ""
