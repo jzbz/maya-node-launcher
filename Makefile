@@ -122,7 +122,7 @@ scaled-down-debug: ## Open a shell for MAYANode service mounting volume to debu
 recover-maya: ## Recover MAYANode from Maya snapshot
 	@./scripts/recover-maya.sh
 
-recover-ninerealms: ## Recover THORNode from Thor snapshot
+recover-liquify: ## Recover THORNode from Liquify snapshot
 	@./scripts/recover-ninerealms.sh
 
 rescan-yggdrasil-utxo: ## Rescan Yggdrasil address for UTXO chains
