@@ -212,11 +212,28 @@ spec:
               port: {{ .Values.service.ports.rpc }}
             periodSeconds: 10
             failureThreshold: 120
+          # The chain follower can wedge ("block chain broken" after a reorg)
+          # while HTTP keeps returning 200 with a frozen height, so the probe
+          # must compare the follower tip against the node tip instead of just
+          # checking the port. Skipped while cold-start backfill is running
+          # (tip legitimately lags for hours during backfill).
+          # failureThreshold 30x60s also covers follower catch-up after a
+          # restart from a long freeze.
           livenessProbe:
-            tcpSocket:
-              port: {{ .Values.service.ports.rpc }}
-            periodSeconds: 30
-            failureThreshold: 10
+            exec:
+              command:
+                - sh
+                - -c
+                - |
+                  set -e
+                  s=$(curl -sf -m 5 http://localhost:{{ .Values.service.ports.rpc }}/status)
+                  bf=$(curl -sf -m 5 http://localhost:{{ .Values.service.ports.rpc }}/backfill/status | jq -r '.status' || echo unknown)
+                  bf=${bf:-unknown}
+                  if [ "$bf" != "complete" ] && [ "$bf" != "unknown" ]; then exit 0; fi
+                  echo "$s" | jq -e '(.nodeTip.height - .tip.height) <= {{ .Values.rpcMaxLagBlocks }}' >/dev/null
+            periodSeconds: 60
+            timeoutSeconds: 15
+            failureThreshold: 30
           readinessProbe:
             httpGet:
               path: /height

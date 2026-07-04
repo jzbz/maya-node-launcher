@@ -89,6 +89,13 @@ dataPath: /data
 
 reorgWindow: 6
 
+# -- Max blocks the cardano-rpc chain follower (tip) may lag behind
+# cardano-node (nodeTip) before the liveness probe fails and kubelet restarts
+# the container. The follower can wedge on "block chain broken" after a reorg
+# while HTTP keeps serving 200 with a frozen height; this probe is what
+# detects it. Must stay well above reorgWindow (~20s/block, 90 ≈ 30 min).
+rpcMaxLagBlocks: 90
+
 kupo:
   # -- Kupo UTXO indexer sidecar. cardano-rpc queries Kupo instead of the slow
   # NtC LocalStateQuery for UTXO lookups, eliminating the 25-40s linear scan
