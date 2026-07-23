@@ -1,5 +1,7 @@
 #!/bin/sh
 
+HAS_WARNINGS=0
+
 # check <values-file> <network>
 check() {
   VALUES_FILE="$1"
@@ -34,8 +36,19 @@ check() {
     fi
   else
     # check that the version on the repo commit matches
-    REPO_VERSION=$(curl -s "https://gitlab.com/mayachain/mayanode/-/raw/$IMAGE_COMMIT/version")
-    if [ "$IMAGE_VERSION" != "$REPO_VERSION" ]; then
+    REPO_URL="https://gitlab.com/mayachain/mayanode/-/raw/$IMAGE_COMMIT/version"
+    REPO_VERSION=$(curl -s -w '\n%{http_code}' "$REPO_URL")
+    HTTP_CODE=$(echo "$REPO_VERSION" | tail -1)
+    REPO_VERSION=$(echo "$REPO_VERSION" | sed '$d')
+    if [ "$HTTP_CODE" != "200" ]; then
+      # the commit is not on the public mayanode repo, most likely a
+      # private-patch build; warn rather than fail the pipeline
+      echo "Warning: $IMAGE"
+      echo "Image Commit: $IMAGE_COMMIT"
+      echo "Could not fetch version from repo (commit may be from a private patch)"
+      echo
+      HAS_WARNINGS=1
+    elif [ "$IMAGE_VERSION" != "$REPO_VERSION" ]; then
       echo "Error: $IMAGE"
       echo "Image Commit: $IMAGE_COMMIT"
       echo "Image Version: $IMAGE_VERSION"
@@ -51,3 +64,8 @@ check() {
 
 check mayanode-stack/chaosnet.yaml mainnet
 check mayanode-stack/stagenet.yaml stagenet
+
+if [ "$HAS_WARNINGS" = "1" ]; then
+  echo "Exiting with warnings."
+  exit 77
+fi

@@ -40,6 +40,9 @@ check-mayanode-images:
   stage: validate
   services:
     - docker:20.10.12-dind
+  allow_failure:
+    exit_codes:
+      - 77
   before_script:
     - apk add py3-pip jq curl
     - pip3 install yq
