@@ -14,8 +14,8 @@ image:
   # cardano-rpc (cardano-go)
   rpc:
     repository: registry.gitlab.com/mayachain/cardano-go
-    tag: v0.2.4
-    hash: 4e77cb026093a44591bd623abd2bf90821f072b662c9483169af45a5878251a2
+    tag: v0.2.7
+    hash: cf83f2bb0ef3a9fb7239791aa18d1bc0a2aead21f852d25b691f43064ccdf58a
   # socat bridge (unix socket -> TCP)
   socat:
     repository: alpine/socat
