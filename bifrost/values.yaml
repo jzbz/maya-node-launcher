@@ -18,6 +18,29 @@ debug: false
 # provide custom environment variables to override config defaults:
 # https://gitlab.com/mayachain/mayanode/-/blob/develop/config/default.yaml
 env:
+  # TSS keygen timeout. Default is 5m (mayanode config/default.yaml).
+  #
+  # At 38 Asgard members the tss-lib v3 round-2 barrier verifies 74 DLN proofs
+  # (2 per peer x 128 iterations = 9,472 modexps of 2048-bit numbers) behind a
+  # single wg.Wait(), on top of the O(n^2) share exchange. Mainnet keygens fail
+  # with exactly "fail to generate message with 5m0s", blaming the slower tail
+  # as non-participating. THORChain hit the same O(n^2) wall on a ~19-member
+  # vault and raised their equivalent timeouts network-wide; Maya runs roughly
+  # twice the party size, so ~4x the work.
+  #
+  # Must stay BELOW KEYGENRETRYINTERVAL (mimir, currently 100 blocks ~= 10 min)
+  # or bifrost re-attempts while the previous ceremony is still running, which
+  # produces overlapping keygens and duplicate vaults.
+  #
+  # Must be set NETWORK-WIDE: a single node waiting longer cannot rescue a
+  # ceremony whose other members still give up at 5m.
+  #
+  # Deliberately NOT raising party_timeout (45s): it feeds one PartyCoordinator
+  # shared by keygen and keysign (bifrost/tss/go-tss/tss/tss.go:113), and
+  # keysign_timeout is only 45s — a larger party window would let a keysign
+  # spend its entire budget forming a party. Keysign currently works.
+  BIFROST_SIGNER_KEYGEN_TIMEOUT: "8m"
+
   BIFROST_CHAINS_BTC_SCANNER_LEVELDB_COMPACTION_TABLE_SIZE_MULTIPLIER: "1"
   BIFROST_CHAINS_ZEC_DISABLED: "false"
   BIFROST_CHAINS_ZEC_RPC_HOST: "http://zebra-daemon:8232"
