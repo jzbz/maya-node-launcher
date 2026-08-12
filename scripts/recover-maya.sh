@@ -10,13 +10,29 @@ while [[ $# -gt 0 ]]; do
       export TC_NO_CONFIRM=1
       shift
       ;;
+    --timeout)
+      RECOVERY_TIMEOUT_SECONDS="$2"
+      shift 2
+      ;;
     *)
       echo "Unknown option: $1"
-      echo "Usage: $0 [--no-confirm]"
+      echo "Usage: $0 [--no-confirm] [--timeout <seconds>]"
       exit 1
       ;;
   esac
 done
+
+# Maximum time the recovery Job is allowed to run (download + extract).
+# A full snapshot over a slow link or onto a slow disk easily exceeds six
+# hours, so default to 24h and let the operator override it.
+RECOVERY_TIMEOUT_SECONDS="${RECOVERY_TIMEOUT_SECONDS:-86400}"
+if ! [[ $RECOVERY_TIMEOUT_SECONDS =~ ^[1-9][0-9]*$ ]]; then
+  die "Invalid timeout: '$RECOVERY_TIMEOUT_SECONDS' (expected seconds, e.g. 86400)"
+fi
+# Give the client some grace on top of the Job deadline, so a Job killed by
+# activeDeadlineSeconds is reported as a real failure instead of a
+# client-side timeout.
+WAIT_TIMEOUT_SECONDS=$((RECOVERY_TIMEOUT_SECONDS + 300))
 
 echo "Maya only provides mainnet snapshots. Continue?"
 confirm
@@ -83,9 +99,18 @@ echo "Stopping mayanode..."
 kubectl scale -n "$NAME" --replicas=0 deploy/mayanode --timeout=5m
 kubectl wait --for=delete pods -l app.kubernetes.io/name=mayanode -n "$NAME" --timeout=5m || true
 
-# Ensure mayanode is restarted on exit (success, failure, or interruption)
+# Ensure mayanode is restarted on exit (success or interruption)
 # Trap is set AFTER stopping mayanode to avoid restarting a node that was never stopped
+RECOVERY_FAILED=0
 restart_mayanode() {
+  if [ "$RECOVERY_FAILED" -eq 1 ]; then
+    # Starting on a half-extracted data directory only produces a crash loop
+    # ("failed to initialize database: file missing"), so leave it stopped.
+    echo "Leaving mayanode stopped: the data directory may be incomplete."
+    echo "Once the recovery job is sorted out, start it again with:"
+    echo "  kubectl scale -n $NAME --replicas=1 deploy/mayanode"
+    return
+  fi
   echo "Restarting mayanode..."
   kubectl scale -n "$NAME" --replicas=1 deploy/mayanode --timeout=5m || true
 }
@@ -105,8 +130,9 @@ metadata:
   namespace: ${NAME}
 spec:
   backoffLimit: 1
-  ttlSecondsAfterFinished: 600
-  activeDeadlineSeconds: 21600
+  # Keep a failed Job (and its logs) around long enough to be inspected
+  ttlSecondsAfterFinished: 3600
+  activeDeadlineSeconds: ${RECOVERY_TIMEOUT_SECONDS}
   template:
     spec:
       restartPolicy: Never
@@ -188,11 +214,38 @@ echo "Streaming recovery job logs..."
 kubectl logs -f job/recover-mayanode -n "$NAME" &
 LOGS_PID=$!
 
-# Wait for job to complete or fail (6 hour timeout matches activeDeadlineSeconds)
-if ! kubectl wait --for=condition=complete job/recover-mayanode -n "$NAME" --timeout=21600s; then
+# Poll the Job conditions instead of `kubectl wait`: a multi-hour watch can be
+# dropped by the API server or a load balancer and report a bogus timeout, and
+# `--for=condition=complete` never returns early when the Job actually fails.
+job_condition() {
+  kubectl get job recover-mayanode -n "$NAME" \
+    -o "jsonpath={.status.conditions[?(@.type=='$1')].status}" 2>/dev/null || true
+}
+
+wait_for_job() {
+  local deadline=$((SECONDS + WAIT_TIMEOUT_SECONDS))
+  while [ "$SECONDS" -lt "$deadline" ]; do
+    if [ "$(job_condition Complete)" = "True" ]; then
+      return 0
+    fi
+    if [ "$(job_condition Failed)" = "True" ]; then
+      return 1
+    fi
+    sleep 15
+  done
+  echo "Timed out after ${WAIT_TIMEOUT_SECONDS}s waiting for the recovery job."
+  return 1
+}
+
+echo "Waiting for the recovery job to complete (deadline: ${RECOVERY_TIMEOUT_SECONDS}s)..."
+if ! wait_for_job; then
   kill $LOGS_PID 2>/dev/null || true
-  echo "❌ Recovery job failed. Check logs with: kubectl logs -n $NAME job/recover-mayanode"
-  kubectl delete job recover-mayanode -n "$NAME" --ignore-not-found=true
+  RECOVERY_FAILED=1
+  echo "❌ Recovery job did not complete. Check logs with: kubectl logs -n $NAME job/recover-mayanode"
+  echo "   The job is left in place so it can be inspected. Remove it with:"
+  echo "     kubectl delete job recover-mayanode -n $NAME"
+  echo "   If it ran out of time, re-run with a longer deadline:"
+  echo "     ./scripts/recover-maya.sh --timeout $((RECOVERY_TIMEOUT_SECONDS * 2))"
   exit 1
 fi
 kill $LOGS_PID 2>/dev/null || true
