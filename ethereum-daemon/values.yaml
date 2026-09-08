@@ -32,6 +32,29 @@ fullnameOverride: ""
 # should be verified by running `make verify-ethereum` after beacon sync shows 100%.
 checkpoint_url:
 
+# Prysm libp2p (peer-to-peer) exposure.
+#
+# Without this the beacon advertises its pod IP in its ENR, which is not routable from
+# outside the cluster. It then holds outbound-dialled peers only (`Connected peers` logs
+# `inboundTCP=0 inboundQUIC=0`) and the gossipsub mesh eventually prunes it, so block
+# import stalls and only periodic range-sync recovers - which starves geth of consensus
+# updates and trips its "Not getting new blocks" probe. This is especially costly because
+# --subscribe-all-data-subnets makes the node a PeerDAS supernode that peers expect to
+# serve data columns back.
+#
+# hostIP is taken from the node's own address via the downward API. Set it explicitly only
+# to override, for example when the node's InternalIP is not the publicly reachable one.
+# The ports are bound with hostPort, so only one beacon per Kubernetes node.
+beacon:
+  p2p:
+    enabled: true
+    # Public IPv4 address to advertise in the ENR. Empty means use the node's address.
+    hostIP: ""
+    # TCP port for libp2p, and the UDP port for QUIC.
+    tcpPort: 13000
+    # UDP port for discv5 discovery.
+    udpPort: 12000
+
 serviceAccount:
   # Specifies whether a service account should be created
   create: true

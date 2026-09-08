@@ -136,6 +136,12 @@ spec:
             # abr needs expired l1 blobs to sync the node https://github.com/OffchainLabs/nitro/issues/2191
             - --enable-experimental-backfill
             - --subscribe-all-data-subnets
+        {{- if .Values.beacon.p2p.enabled }}
+            - --p2p-host-ip={{ .Values.beacon.p2p.hostIP | default "$(HOST_IP)" }}
+            - --p2p-tcp-port={{ .Values.beacon.p2p.tcpPort }}
+            - --p2p-quic-port={{ .Values.beacon.p2p.tcpPort }}
+            - --p2p-udp-port={{ .Values.beacon.p2p.udpPort }}
+        {{- end }}
         {{- if .Values.checkpoint_url }}
             - --checkpoint-sync-url={{ .Values.checkpoint_url }}
             - --genesis-beacon-api-url={{ .Values.checkpoint_url }}
@@ -150,6 +156,25 @@ spec:
             - name: beacon
               containerPort: 3500
               protocol: TCP
+        {{- if .Values.beacon.p2p.enabled }}
+            - name: p2p-tcp
+              containerPort: {{ .Values.beacon.p2p.tcpPort }}
+              hostPort: {{ .Values.beacon.p2p.tcpPort }}
+              protocol: TCP
+            - name: p2p-quic
+              containerPort: {{ .Values.beacon.p2p.tcpPort }}
+              hostPort: {{ .Values.beacon.p2p.tcpPort }}
+              protocol: UDP
+            - name: p2p-disc
+              containerPort: {{ .Values.beacon.p2p.udpPort }}
+              hostPort: {{ .Values.beacon.p2p.udpPort }}
+              protocol: UDP
+        {{- end }}
+          env:
+            - name: HOST_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
           volumeMounts:
             - name: data
               mountPath: /data
