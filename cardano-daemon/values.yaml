@@ -9,8 +9,8 @@ image:
   # cardano-node
   node:
     repository: ghcr.io/intersectmbo/cardano-node
-    tag: "11.0.1"
-    hash: ""
+    tag: "11.1.1"
+    hash: 5975df9724bbe7f81f8fed14666fa8f7566b21580b5347c624b8170f41664992
   # cardano-rpc (cardano-go)
   rpc:
     repository: registry.gitlab.com/mayachain/cardano-go

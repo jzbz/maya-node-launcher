@@ -24,7 +24,7 @@ data:
 
     cd /config
 
-    for f in config.json topology.json byron-genesis.json shelley-genesis.json alonzo-genesis.json conway-genesis.json checkpoints.json; do
+    for f in config.json topology.json byron-genesis.json shelley-genesis.json alonzo-genesis.json conway-genesis.json checkpoints.json peer-snapshot.json; do
       echo "  ${f}..."
       wget -q -O "${f}" "${BASE_URL}/${f}"
     done
