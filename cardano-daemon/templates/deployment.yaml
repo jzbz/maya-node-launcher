@@ -28,7 +28,7 @@ spec:
 
       initContainers:
         - name: mithril-bootstrap
-          image: ghcr.io/input-output-hk/mithril-client:latest
+          image: {{ include "cardano-daemon.mithrilImage" . }}
           command:
             - sh
             - -c

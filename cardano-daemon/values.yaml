@@ -19,13 +19,18 @@ image:
   # socat bridge (unix socket -> TCP)
   socat:
     repository: alpine/socat
-    tag: latest
-    hash: ""
+    tag: "1.8.1.3"
+    hash: e8a6e8868a8e6e01d9c2c321a8f8d4474d2d741d962462e5c5a124a8e66a0055
   # kupo UTXO indexer
   kupo:
     repository: cardanosolutions/kupo
     tag: "v2.11.0"
-    hash: ""
+    hash: e7671142cfea29f43faf1a549c85cf2b28938e77bceddbf0f0b5cca07d493465
+  # mithril-client (init container: bootstraps the db from a Mithril snapshot)
+  mithril:
+    repository: ghcr.io/input-output-hk/mithril-client
+    tag: "2617.0-2478748"
+    hash: 160846e8607bcf95f05c529993cc00cae87b0b331ed8894684ee662b4c30d137
 
 imagePullSecrets: []
 nameOverride: ""

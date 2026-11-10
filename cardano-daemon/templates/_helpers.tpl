@@ -123,3 +123,14 @@ Kupo image
 {{- .Values.image.kupo.repository -}}:{{ .Values.image.kupo.tag }}
 {{- end -}}
 {{- end -}}
+
+{{/*
+Mithril client image
+*/}}
+{{- define "cardano-daemon.mithrilImage" -}}
+{{- if .Values.image.mithril.hash -}}
+{{- .Values.image.mithril.repository -}}:{{ .Values.image.mithril.tag }}@sha256:{{ .Values.image.mithril.hash }}
+{{- else -}}
+{{- .Values.image.mithril.repository -}}:{{ .Values.image.mithril.tag }}
+{{- end -}}
+{{- end -}}

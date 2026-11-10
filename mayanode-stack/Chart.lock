@@ -62,5 +62,5 @@ dependencies:
 - name: zebra-daemon
   repository: file://../zebra-daemon
   version: 0.1.0
-digest: sha256:5181fabff2663bb3818ddad37b19560617b76b403f92ac4ee133502c45fc5629
-generated: "2026-01-18T22:37:17.173190956+01:00"
+digest: sha256:d212075ad5eafc1d01829ebba2f841e507ea0ba7340403a8b49e2f0087f90cde
+generated: "2026-11-10T14:48:17.734669752+00:00"
