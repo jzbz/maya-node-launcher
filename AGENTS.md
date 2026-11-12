@@ -71,22 +71,21 @@ scripts/                    install-helm.sh, update-trust-state.sh, recover-keys
 - Branch prefixes: `feat/`, `fix/`, `chore/`, `build/` (for chain version bumps).
 - MRs target `master`.
 - For chain-version bumps: title format `chore(<chain>): bump <daemon> to v<version>`.
-- Never push image hashes manually — CI builds and updates them.
+- Image hashes: CI only builds and pushes images, it never writes `values.yaml`. Set `image.hash` by hand in the chart MR to the digest of the image published by the merged `ci/*` MR (see "Bumping a chain daemon").
 
 ## Boundaries (do NOT touch)
 
 - **`<chain>-daemon/charts/`** — vendored chart deps populated by `helm dependencies update`. Don't hand-edit.
-- **Image hashes in `values.yaml`** — leave empty when bumping; CI populates after build.
+- **Image hashes in `values.yaml`** — never leave empty (the template renders `image@sha256:` and the pod fails to pull); only set them to a digest that is already published.
 - **Generated `requirements.lock` / `Chart.lock`** — output of `helm dependencies update`.
 
 ## Common patterns
 
-- **Bumping a chain daemon** (single source of truth flow):
-  1. Update `ci/images/<name>/version` (the version string)
-  2. Update `Chart.yaml`'s `appVersion` to match
-  3. Update `<chain>-daemon/values.yaml` image tag (`<daemon>-<new-version>`)
-  4. Leave the image hash empty — CI populates after the new image builds
-  5. **In `start-<chain>.sh`**: check the daemon's release notes for deprecated flags. Major-version bumps frequently retire CLI flags (e.g. Bitcoin Core 28+ removed BDB legacy wallet support, so `-deprecatedrpc=create_bdb` became invalid).
+- **Bumping a chain daemon** (two MRs, in order; for images built here under `ci/images/<name>/`):
+  1. **MR 1 — build (`ci/*` only):** update `ci/images/<name>/version` (and the `Dockerfile` if the source pin changes). Do **not** touch the chart in the same MR: `templates/deployment.yaml` pins `image.name:image.tag@sha256:image.hash`, so a values change that references a tag which is not published yet fails at deploy time. Merging MR 1 builds and publishes `registry.gitlab.com/mayachain/devops/node-launcher:<name>-<version>`.
+  2. **MR 2 — deploy (chart only), after MR 1 is merged and the image is published:** update `<chain>-daemon/values.yaml` `image.tag` (always the full `<name>-<new-version>`; most charts render it verbatim with no `appVersion` fallback, and the registry only publishes `<name>-<version>` tags) and `image.hash` (the published image's sha256 digest), and keep `Chart.yaml`'s `appVersion` in sync with the daemon version. Example pair: `931110e0 build(dash): update to 23.1.10` → `cc2a7b93 Update dash-daemon to 23.1.10 (values)`.
+  3. Upstream images (e.g. `offchainlabs/nitro-node`, `zfnd/zebra`, `nginx`, `registry.gitlab.com/mayachain/midgard`) have no `ci/` build: bump `values.yaml` directly in one MR.
+  4. **Entrypoint flags** live in `ci/images/<name>/scripts/entrypoint.sh` (part of MR 1): check the daemon's release notes for deprecated flags. Major-version bumps frequently retire CLI flags (e.g. Bitcoin Core 28+ removed BDB legacy wallet support, so `-deprecatedrpc=create_bdb` became invalid).
 - **Adding a new chain**: copy an existing `<chain>-daemon/` chart, adapt `values.yaml`, write a `start-<chain>.sh`, and add the dependency to `mayanode-stack/Chart.yaml`. Coordinate with `mayachain/mayanode` chain client and `mayachain/midgard` indexing.
 
 ## Cross-repo dependencies

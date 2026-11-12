@@ -1,0 +1,28 @@
+# .huginn-review.yaml — per-path review instructions for huginn-agent (mayachain/devops/node-launcher).
+
+project_context: >-
+  Helm/Kubernetes launcher for MAYAChain validators and chain daemons. CI image builds
+  live under ci/; chart values reference published image tags. An image must be built
+  and published by a merged ci/* change before any values file can reference its tag,
+  so image bumps are two MRs: ci/* first, values second.
+
+path_instructions:
+  - pattern: "ci/**"
+    instructions: >-
+      CI image build. Changes here must not be bundled with chart values or service
+      directory changes in the same MR. Check version/data bumps are consistent across
+      the Dockerfile and any version file in the same directory.
+
+  - pattern: "*/values.yaml"
+    instructions: >-
+      Chart values. Only images under registry.gitlab.com/mayachain/devops/node-launcher
+      are built here (ci/images/<name>/): a referenced tag (<name>-<version>) of that
+      registry must already be published by a previously merged ci/* MR, and an MR that
+      both builds and references a new tag of it will fail at deploy time; flag that as
+      blocking. Upstream images (e.g. offchainlabs/nitro-node, zfnd/zebra, nginx,
+      registry.gitlab.com/mayachain/midgard) have no ci/ build and are bumped directly.
+
+  - pattern: "bitcoin-daemon/**"
+    instructions: >-
+      Service chart. Never touched by CI/image-build fixes; if an MR scoped to ci/
+      modifies files here, flag it as out of scope.
