@@ -8,8 +8,8 @@ net: mainnet
 
 image:
   name: registry.gitlab.com/mayachain/devops/node-launcher
-  tag: "dash-daemon-23.1.10" # When tag is empty it defaults to the chart appVersion.
-  hash: "d4a405274f919db160964763dbe45bc14ba9a6c8c40f772ae5180a3525b36720"
+  tag: "dash-daemon-24.0.2" # When tag is empty it defaults to the chart appVersion.
+  hash: "2ebba99fb5bc6495df5bb205db95b051005fefc803fabddf3ac35cf714863739"
   pullPolicy: Always
 
 imagePullSecrets: []
