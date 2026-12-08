@@ -4,4 +4,4 @@ description: THORNode daemon application
 type: application
 version: 0.1.0
 
-appVersion: 3.21.6
+appVersion: 3.22.0
