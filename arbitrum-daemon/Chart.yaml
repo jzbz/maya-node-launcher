@@ -4,4 +4,4 @@ description: Arbitrum Daemon Component
 type: application
 version: 0.1.0
 
-appVersion: v3.12.4
+appVersion: v3.13.0

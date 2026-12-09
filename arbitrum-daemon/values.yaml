@@ -8,8 +8,8 @@ replicaCount: 1
 
 image:
   name: offchainlabs/nitro-node
-  tag: "v3.12.4-960ca0a"
-  hash: "bb490fc886460c57f8d10f0cd8df9fc2180ba790583f0c35d89302d954218017"
+  tag: "v3.13.0-b72783f"
+  hash: "5e4898631838d39156613bedaa0ed8aaff246597e113c7f12003f44a63bff608"
 
 imagePullSecrets: []
 nameOverride: ""
