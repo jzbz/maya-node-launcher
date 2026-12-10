@@ -1,4 +1,4 @@
-FROM dashpay/dashd:24.0.5@sha256:5483a22a0bc52dfc80308bdbfa5f5a251a5cd1e87d05cd5de26af2463d388d10
+FROM dashpay/dashd:24.0.6@sha256:89d7f16dc4f8b17ddf6b25b695d28adc15d51a8c95f30c670f1e0ffefd412e65
 USER root
 RUN apt-get update -y && apt-get upgrade -y
 RUN apt-get install -y jq curl iputils-ping net-tools vim socat
