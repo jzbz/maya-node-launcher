@@ -8,6 +8,11 @@ mayaDaemon:
   testnet: mayanode:26657
   stagenet: mayanode:27147
 
+# Timeout for each request Midgard makes to MAYANode (Tendermint RPC and API).
+# Midgard's built-in default is 8s; daily blocks (every 14400) can carry
+# multi-MB block_results and exceed it, making Midgard quit after 20 retries.
+readTimeout: 60s
+
 postgres:
   port: 5432
   database: midgard
