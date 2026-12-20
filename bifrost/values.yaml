@@ -100,6 +100,17 @@ bitcoinCashDaemon:
   mocknet: bitcoin-cash-daemon:18443
   stagenet: bitcoin-cash-daemon:8332
 
+decredStartBlockHeight: ""
+decredDaemon:
+  enabled: false
+  mainnet: https://decred-daemon:9109
+  testnet: https://decred-daemon:19109
+  mocknet: http://decred-daemon:18656
+  stagenet: https://decred-daemon:9109
+  # Optional Kubernetes Secret name containing dcrd's rpc.cert to verify TLS.
+  tlsSecretName: ""
+  tlsCertPath: /etc/decred-tls/rpc.cert
+
 dogecoinDaemon:
   enabled: false
   mainnet: dogecoin-daemon:22555

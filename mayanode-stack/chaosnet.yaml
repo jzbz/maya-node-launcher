@@ -61,3 +61,6 @@ zcash-daemon:
 
 zebra-daemon:
   enabled: true
+
+decred-daemon:
+  enabled: false

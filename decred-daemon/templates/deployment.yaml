@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "decred-daemon.fullname" . }}
+  labels:
+    {{- include "decred-daemon.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "decred-daemon.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        network-policy: external-egress-only
+        {{- include "decred-daemon.selectorLabels" . | nindent 8 }}
+    spec:
+    {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      serviceAccountName: {{ include "decred-daemon.serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          {{- if .Values.image.hash }}
+          image: {{ .Values.image.name }}:{{ .Values.image.tag }}@sha256:{{ .Values.image.hash }}
+          {{- else }}
+          image: {{ .Values.image.name }}:{{ .Values.image.tag }}
+          {{- end }}
+          imagePullPolicy: IfNotPresent
+          args:
+            - --appdata=/data
+            - --txindex
+            - --rpclisten=0.0.0.0:{{ include "decred-daemon.rpc" . }}
+            - --rpcuser={{ .Values.rpc.user }}
+            - --rpcpass={{ .Values.rpc.password }}
+          {{- if eq (include "decred-daemon.net" .) "mocknet" }}
+            - --regnet
+            - --notls
+            - --nolisten
+          {{- else if eq (include "decred-daemon.net" .) "testnet" }}
+            - --testnet
+          {{- end }}
+          {{- if .Values.rpc.tlsSecretName }}
+            - --rpccert=/certs/rpc.cert
+            - --rpckey=/certs/rpc.key
+          {{- end }}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          {{- if .Values.rpc.tlsSecretName }}
+            - name: rpc-tls
+              mountPath: /certs
+              readOnly: true
+          {{- end }}
+          ports:
+            - name: p2p
+              containerPort: {{ include "decred-daemon.p2p" . }}
+              protocol: TCP
+            - name: rpc
+              containerPort: {{ include "decred-daemon.rpc" . }}
+              protocol: TCP
+          startupProbe:
+            failureThreshold: 60
+            timeoutSeconds: 5
+            periodSeconds: 10
+            tcpSocket:
+              port: rpc
+          livenessProbe:
+            timeoutSeconds: 5
+            periodSeconds: 15
+            tcpSocket:
+              port: rpc
+          readinessProbe:
+            timeoutSeconds: 5
+            periodSeconds: 10
+            tcpSocket:
+              port: rpc
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+      - name: data
+      {{- if and .Values.persistence.enabled (not .Values.persistence.hostPath) }}
+        persistentVolumeClaim:
+          claimName: {{ if .Values.persistence.existingClaim }}{{ .Values.persistence.existingClaim }}{{- else }}{{ template "decred-daemon.fullname" . }}{{- end }}
+      {{- else if and .Values.persistence.enabled .Values.persistence.hostPath }}
+        hostPath:
+          path: {{ .Values.persistence.hostPath }}
+          type: DirectoryOrCreate
+      {{- else }}
+        emptyDir: {}
+      {{- end }}
+      {{- if .Values.rpc.tlsSecretName }}
+      - name: rpc-tls
+        secret:
+          secretName: {{ .Values.rpc.tlsSecretName }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

@@ -161,6 +161,21 @@ Bitcoin Cash
 {{- end -}}
 
 {{/*
+Decred
+*/}}
+{{- define "bifrost.decredDaemon" -}}
+{{- if eq (include "bifrost.net" .) "mainnet" -}}
+    {{ .Values.decredDaemon.mainnet }}
+{{- else if eq (include "bifrost.net" .) "stagenet" -}}
+    {{ .Values.decredDaemon.stagenet }}
+{{- else if eq (include "bifrost.net" .) "testnet" -}}
+    {{ .Values.decredDaemon.testnet }}
+{{- else -}}
+    {{ .Values.decredDaemon.mocknet }}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Litecoin
 */}}
 {{- define "bifrost.litecoinDaemon" -}}

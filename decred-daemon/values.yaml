@@ -1,0 +1,79 @@
+# Default values for decred-daemon.
+# Single-container official decred/dcrd full node (--txindex, TLS RPC).
+
+replicaCount: 1
+
+net: mainnet
+
+image:
+  name: decred/dcrd
+  tag: "v2.0.5"
+  # Pin @sha256 digest in production releases before flipping decred-daemon.enabled=true.
+  hash: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+persistence:
+  enabled: true
+  size:
+    testnet: 20Gi
+    stagenet: 50Gi
+    mainnet: 50Gi
+  accessMode: ReadWriteOnce
+  # storageClass: "-"
+
+rpc:
+  user: mayachain
+  password: password
+  # Optional Kubernetes Secret name containing rpc.cert and rpc.key for verifying
+  # dcrd HTTPS RPC from bifrost (mount the same Secret on bifrost.decredDaemon.tlsSecretName).
+  tlsSecretName: ""
+
+serviceAccount:
+  create: true
+  name:
+
+podSecurityContext:
+  fsGroup: 1000
+
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port:
+    mainnet:
+      p2p: 9108
+      rpc: 9109
+    stagenet:
+      p2p: 9108
+      rpc: 9109
+    testnet:
+      p2p: 19108
+      rpc: 19109
+    regnet:
+      p2p: 18655
+      rpc: 18656
+
+ingress:
+  enabled: false
+  annotations: {}
+  hosts: []
+  tls: []
+
+resources:
+  limits:
+    cpu: 4
+    memory: 6Gi
+  requests:
+    cpu: 500m
+    memory: 2Gi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+global: {}

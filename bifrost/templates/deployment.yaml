@@ -77,6 +77,11 @@ spec:
               subPath: etc
             - mountPath: /kube-scripts/
               name: scripts
+            {{- if .Values.decredDaemon.tlsSecretName }}
+            - mountPath: /etc/decred-tls
+              name: decred-tls
+              readOnly: true
+            {{- end }}
           env:
             - name: EXTERNAL_IP
               valueFrom:
@@ -138,6 +143,18 @@ spec:
             - name: BCH_DISABLED
               value: "true"
             {{- end}}
+            - name: DCR_HOST
+              value: {{ include "bifrost.decredDaemon" . }}
+            - name: DCR_START_BLOCK_HEIGHT
+              value: "{{ .Values.decredStartBlockHeight }}"
+            {{- if .Values.decredDaemon.tlsSecretName }}
+            - name: DCR_TLS_CERT_PATH
+              value: "{{ .Values.decredDaemon.tlsCertPath }}"
+            {{- end }}
+            {{- if not .Values.decredDaemon.enabled }}
+            - name: DCR_DISABLED
+              value: "true"
+            {{- end }}
             - name: DOGE_HOST
               value: {{ include "bifrost.dogecoinDaemon" . }}
             - name: DOGE_START_BLOCK_HEIGHT
@@ -275,6 +292,11 @@ spec:
         configMap:
           name: {{ include "bifrost.fullname" . }}-scripts
           defaultMode: 0777
+      {{- if .Values.decredDaemon.tlsSecretName }}
+      - name: decred-tls
+        secret:
+          secretName: {{ .Values.decredDaemon.tlsSecretName }}
+      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

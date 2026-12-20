@@ -91,3 +91,7 @@ zcash-daemon:
 zebra-daemon:
   enabled: false
   fullnameOverride: zebra-daemon
+
+decred-daemon:
+  enabled: false
+  fullnameOverride: decred-daemon

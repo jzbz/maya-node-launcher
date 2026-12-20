@@ -110,3 +110,8 @@ dependencies:
     repository: file://../zebra-daemon
     version: 0.1.0
     condition: zebra-daemon.enabled
+
+  - name: decred-daemon
+    repository: file://../decred-daemon
+    version: 0.1.0
+    condition: decred-daemon.enabled

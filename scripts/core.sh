@@ -136,7 +136,7 @@ get_node_info_short() {
 get_node_service() {
   [ "$SERVICE" != "" ] && return
   echo "=> Select MAYANode service"
-  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon cardano-daemon dogecoin-daemon gaia-daemon kuji-daemon avalanche-daemon arbitrum-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb radix-daemon zcash-daemon zebra-daemon
+  menu mayanode mayanode bifrost midgard gateway thornode-daemon binance-daemon cardano-daemon decred-daemon dogecoin-daemon gaia-daemon kuji-daemon avalanche-daemon arbitrum-daemon dash-daemon ethereum-daemon bitcoin-daemon litecoin-daemon bitcoin-cash-daemon midgard-timescaledb radix-daemon zcash-daemon zebra-daemon
   SERVICE=$MENU_SELECTED
   echo
 }
@@ -448,7 +448,7 @@ deploy_fullnode() {
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
     --set avalanche-daemon.enabled=false,cardano-daemon.enabled=false \
-    --set radix-daemon.enabled=false,zcash-daemon.enabled=false,zebra-daemon.enabled=false \
+    --set radix-daemon.enabled=false,zcash-daemon.enabled=false,zebra-daemon.enabled=false,decred-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
   echo -e "=> Changes for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
   confirm
@@ -464,7 +464,7 @@ deploy_fullnode() {
     --set thornode-daemon.enabled=false,kuji-daemon.enabled=false \
     --set dash-daemon.enabled=false,arbitrum-daemon.enabled=false \
     --set avalanche-daemon.enabled=false,cardano-daemon.enabled=false \
-    --set radix-daemon.enabled=false,zcash-daemon.enabled=false,zebra-daemon.enabled=false \
+    --set radix-daemon.enabled=false,zcash-daemon.enabled=false,zebra-daemon.enabled=false,decred-daemon.enabled=false \
     --set mayanode.type="fullnode",gateway.validator=false,gateway.midgard=true,gateway.rpc.limited=false,gateway.api=true
 
   echo -e "=> Restarting gateway for a $boldgreen$TYPE$reset MAYANode on $boldgreen$NET$reset named $boldgreen$NAME$reset"
