@@ -4,4 +4,4 @@ description: Decred (dcrd) full node daemon component for MAYANode Bifrost
 type: application
 version: 0.1.0
 
-appVersion: 2.0.5
+appVersion: 2.1.7

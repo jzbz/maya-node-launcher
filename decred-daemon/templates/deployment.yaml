@@ -38,11 +38,11 @@ spec:
             - --appdata=/data
             - --txindex
             - --rpclisten=0.0.0.0:{{ include "decred-daemon.rpc" . }}
+            - --altdnsnames=decred-daemon,localhost
             - --rpcuser={{ .Values.rpc.user }}
             - --rpcpass={{ .Values.rpc.password }}
           {{- if eq (include "decred-daemon.net" .) "mocknet" }}
             - --regnet
-            - --notls
             - --nolisten
           {{- else if eq (include "decred-daemon.net" .) "testnet" }}
             - --testnet

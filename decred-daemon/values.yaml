@@ -6,9 +6,9 @@ replicaCount: 1
 net: mainnet
 
 image:
-  name: decred/dcrd
-  tag: "v2.0.5"
-  # Pin @sha256 digest in production releases before flipping decred-daemon.enabled=true.
+  name: registry.gitlab.com/mayachain/devops/node-launcher
+  tag: "decred-daemon-2.1.7"
+  # Pin @sha256 digest once CI publishes registry.gitlab.com/mayachain/devops/node-launcher:decred-daemon-2.1.7.
   hash: ""
 
 imagePullSecrets: []
